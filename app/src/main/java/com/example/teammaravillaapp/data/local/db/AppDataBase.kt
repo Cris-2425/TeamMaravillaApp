@@ -2,6 +2,7 @@ package com.example.teammaravillaapp.data.local.db
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
+import com.example.teammaravillaapp.data.local.entity.ActiveAccountEntity
 import com.example.teammaravillaapp.data.local.dao.FavoritesDao
 import com.example.teammaravillaapp.data.local.dao.ListsDao
 import com.example.teammaravillaapp.data.local.dao.ProductDao
@@ -38,7 +39,7 @@ import com.example.teammaravillaapp.data.local.entity.RecipeIngredientsCrossRef
  */
 @Database(
     entities = [
-        com.example.teammaravillaapp.data.local.entity.ActiveAccountEntity::class,
+        ActiveAccountEntity::class,
         ProductEntity::class,
         ListEntity::class,
         ListItemEntity::class,
@@ -46,7 +47,7 @@ import com.example.teammaravillaapp.data.local.entity.RecipeIngredientsCrossRef
         RecipeEntity::class,
         RecipeIngredientsCrossRef::class
     ],
-    version = 10,
+    version = 11,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {

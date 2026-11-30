@@ -12,6 +12,12 @@ import org.json.JSONArray
  * al nuevo esquema sin perder datos.
  */
 object RoomMigrations {
+    val MIGRATION_10_11 = object : Migration(10, 11) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE recipes ADD COLUMN imageUrl TEXT")
+        }
+    }
+
     val MIGRATION_9_10 = object : Migration(9, 10) {
         override fun migrate(db: SupportSQLiteDatabase) {
             db.execSQL("ALTER TABLE user_lists ADD COLUMN ownerId TEXT")

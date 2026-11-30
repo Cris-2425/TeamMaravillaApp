@@ -1,4 +1,4 @@
-package com.example.teammaravillaapp.data.local.mapper
+    package com.example.teammaravillaapp.data.local.mapper
 
 import com.example.teammaravillaapp.data.local.entity.RecipeIngredientLineRoom
 import com.example.teammaravillaapp.data.local.entity.RecipeWithProductsRoom
@@ -37,9 +37,10 @@ fun RecipeWithProductsRoom.toDomain(): RecipeWithIngredients =
             title = recipe.title,
             imageRes = recipe.imageRes,
             instructions = recipe.instructions,
-            productIds = products.map { it.id }
+            imageUrl = recipe.imageUrl,
+            productIds = refs.sortedBy { it.position }.map { it.productId }
         ),
-        ingredients = products.map { it.toDomain() }
+        ingredients = refs.sortedBy { it.position }.mapNotNull { ref -> products.find { it.id == ref.productId }?.toDomain() }
     )
 
 /**

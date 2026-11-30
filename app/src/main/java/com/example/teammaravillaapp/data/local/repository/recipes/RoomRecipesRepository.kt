@@ -4,11 +4,14 @@ import com.example.teammaravillaapp.data.local.dao.RecipesDao
 import com.example.teammaravillaapp.data.local.entity.RecipeEntity
 import com.example.teammaravillaapp.data.local.entity.RecipeIngredientsCrossRef
 import com.example.teammaravillaapp.data.local.mapper.toDomain
+import com.example.teammaravillaapp.data.remote.dto.RecipeDto
 import com.example.teammaravillaapp.data.seed.RecipeData
 import com.example.teammaravillaapp.model.IngredientLine
 import com.example.teammaravillaapp.model.RecipeWithIngredients
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import com.example.teammaravillaapp.data.sync.mapper.toEntity
+import com.example.teammaravillaapp.data.sync.mapper.toRefs
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -32,6 +35,14 @@ import javax.inject.Singleton
 class RoomRecipesRepository @Inject constructor(
     private val dao: RecipesDao
 ) {
+
+    suspend fun saveRemote(dtos: List<RecipeDto>) {
+        val existing = dao.getAllRecipeEntities().associateBy { it.id }
+        val seed = RecipeData.recipes.associateBy { it.id }
+        require(dtos.map { it.id }.distinct().size == dtos.size)
+        val entities = dtos.map { dto -> dto.toEntity(seed[dto.id]?.imageRes ?: existing[dto.id]?.imageRes) }
+        dao.updateCatalog(entities, dtos.flatMap { it.toRefs() })
+    }
 
     /**
      * Observa todas las recetas como agregado de dominio (receta + ingredientes).

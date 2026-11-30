@@ -32,5 +32,7 @@ data class RecipeWithProductsRoom(
             entityColumn = "productId"
         )
     )
-    val products: List<ProductEntity>
+    val products: List<ProductEntity>,
+    @Relation(parentColumn = "id", entityColumn = "recipeId")
+    val refs: List<RecipeIngredientsCrossRef> = emptyList()
 )

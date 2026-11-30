@@ -40,7 +40,7 @@ object NetworkModule {
 
     @Provides @Singleton fun authApi(@Backend retrofit: Retrofit): AuthApi = retrofit.create(AuthApi::class.java)
     @Provides @Singleton fun productApi(@Backend retrofit: Retrofit): ProductApi = retrofit.create(ProductApi::class.java)
-    @Provides @Singleton fun recipesApi(retrofit: Retrofit): RecipesApi = retrofit.create(RecipesApi::class.java)
+    @Provides @Singleton fun recipesApi(@Backend retrofit: Retrofit): RecipesApi = retrofit.create(RecipesApi::class.java)
     @Provides @Singleton fun listsApi(retrofit: Retrofit): ListsApi = retrofit.create(ListsApi::class.java)
     @Provides @Singleton fun favoritesApi(retrofit: Retrofit): FavoritesApi = retrofit.create(FavoritesApi::class.java)
     @Provides @Singleton fun imageApi(retrofit: Retrofit): ImageApi = retrofit.create(ImageApi::class.java)

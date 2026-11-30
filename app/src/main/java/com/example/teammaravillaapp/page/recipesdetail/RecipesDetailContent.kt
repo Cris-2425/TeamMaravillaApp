@@ -1,5 +1,6 @@
 package com.example.teammaravillaapp.page.recipesdetail
 
+import coil.compose.AsyncImage
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -161,7 +162,17 @@ fun RecipesDetailContent(
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 val img = recipe.imageRes
-                                if (img != null && img != 0) {
+                                if (!recipe.imageUrl.isNullOrBlank()) {
+                                    val fallback = img?.takeIf { it != 0 }?.let { painterResource(it) }
+                                    AsyncImage(
+                                        model = recipe.imageUrl,
+                                        placeholder = fallback,
+                                        error = fallback,
+                                        contentDescription = stringResource(R.string.recipe_image_content_description),
+                                        modifier = Modifier.fillMaxWidth().height(190.dp).clip(MaterialTheme.shapes.extraLarge),
+                                        contentScale = ContentScale.Crop
+                                    )
+                                } else if (img != null && img != 0) {
                                     Image(
                                         painter = painterResource(img),
                                         contentDescription = stringResource(R.string.recipe_image_content_description),
