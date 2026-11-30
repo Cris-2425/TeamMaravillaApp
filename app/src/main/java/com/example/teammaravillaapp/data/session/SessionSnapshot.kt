@@ -5,7 +5,6 @@ import com.google.gson.JsonParser
 import java.util.Base64
 import java.util.UUID
 
-// La lectura del payload solo planifica caducidad; la firma la valida Spring Boot.
 data class SessionSnapshot(val userId: String, val username: String, val email: String,
     val accessToken: String?, val expiresAtMillis: Long, val rememberMe: Boolean) {
     fun usableToken(now: Long = System.currentTimeMillis()): String? = accessToken?.takeIf { now < expiresAtMillis }

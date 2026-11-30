@@ -30,7 +30,6 @@ object NetworkModule {
         .baseUrl(BuildConfig.BASE_URL).client(client)
         .addConverterFactory(GsonConverterFactory.create()).build()
 
-    // Compatibilidad de compilación: ningún cliente antiguo puede salir a la red.
     @Provides @Singleton
     fun legacyRetrofit(): Retrofit = Retrofit.Builder()
         .baseUrl("https://legacy.invalid/")
@@ -40,7 +39,7 @@ object NetworkModule {
         .addConverterFactory(GsonConverterFactory.create()).build()
 
     @Provides @Singleton fun authApi(@Backend retrofit: Retrofit): AuthApi = retrofit.create(AuthApi::class.java)
-    @Provides @Singleton fun productApi(retrofit: Retrofit): ProductApi = retrofit.create(ProductApi::class.java)
+    @Provides @Singleton fun productApi(@Backend retrofit: Retrofit): ProductApi = retrofit.create(ProductApi::class.java)
     @Provides @Singleton fun recipesApi(retrofit: Retrofit): RecipesApi = retrofit.create(RecipesApi::class.java)
     @Provides @Singleton fun listsApi(retrofit: Retrofit): ListsApi = retrofit.create(ListsApi::class.java)
     @Provides @Singleton fun favoritesApi(retrofit: Retrofit): FavoritesApi = retrofit.create(FavoritesApi::class.java)
