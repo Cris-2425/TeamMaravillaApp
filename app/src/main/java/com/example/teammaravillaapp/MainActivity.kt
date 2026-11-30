@@ -6,6 +6,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import com.example.teammaravillaapp.page.session.SessionState
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -57,15 +59,18 @@ class MainActivity : ComponentActivity() {
                 ThemeMode.LIGHT -> false
             }
 
-            val navController = rememberNavController()
-
             val sessionViewModel: SessionViewModel = hiltViewModel()
 
+            val session by sessionViewModel.sessionState.collectAsStateWithLifecycle()
+            // Un grafo por identidad: tampoco reutilizar backstacks guardados de otra cuenta.
+            key((session as? SessionState.LoggedIn)?.userId) {
+            val navController = rememberNavController()
             TeamMaravillaAppTheme(darkTheme = darkTheme) {
                 TeamMaravillaNavHost(
                     navController = navController,
                     sessionViewModel = sessionViewModel
                 )
+            }
             }
         }
     }

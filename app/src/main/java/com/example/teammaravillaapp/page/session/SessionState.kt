@@ -45,6 +45,8 @@ sealed interface SessionState {
      */
     data class LoggedIn(
         val username: String?,
-        val canAutoLogin: Boolean
+        val canAutoLogin: Boolean,
+        val userId: String,
+        val networkAuthenticated: Boolean
     ) : SessionState
 }

@@ -40,9 +40,9 @@ data class RegisterUiState(
      * Criterios:
      * - El usuario no está en blanco.
      * - El email no está en blanco.
-     * - La contraseña tiene longitud mínima de 4 caracteres.
+     * - La contraseña tiene longitud mínima de 12 caracteres y máximo 72 bytes UTF-8.
      * - No hay un registro en curso.
      */
     val isRegisterEnabled: Boolean
-        get() = username.isNotBlank() && email.isNotBlank() && password.length >= 4 && !isLoading
+        get() = username.isNotBlank() && email.isNotBlank() && com.example.teammaravillaapp.data.repository.users.AuthValidation.validPassword(password, true) && !isLoading
 }

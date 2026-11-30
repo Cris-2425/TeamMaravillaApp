@@ -21,6 +21,7 @@ package com.example.teammaravillaapp.data.repository.users
  * cómo se comunica con el backend.
  */
 interface UsersRepository {
+    suspend fun validateSession()
 
     /**
      * Inicia sesión de un usuario.
@@ -37,12 +38,12 @@ interface UsersRepository {
     ): Boolean
 
     /**
-     * Registra un nuevo usuario y crea una sesión activa si el registro es exitoso.
+     * Registra un usuario. El backend no devuelve token: requiere login posterior.
      *
      * @param username nombre de usuario.
      * @param email email del usuario.
      * @param password contraseña en texto plano.
-     * @param rememberMe indica si la sesión debe persistir.
+     * @param rememberMe conservado por compatibilidad del formulario; no crea sesión en registro.
      * @return `true` si el registro fue exitoso, `false` si falló.
      */
     suspend fun register(

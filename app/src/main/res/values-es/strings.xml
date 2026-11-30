@@ -386,4 +386,9 @@
     <string name="swipe_action_rename">Renombrar</string>
     <string name="swipe_action_delete">Borrar</string>
     <string name="stats_times_format">×%1$d</string>
+    <string name="backend_auth_validation">Usuario: 3–30 letras, números, punto, guion o guion bajo. Correo válido. Contraseña de registro: mínimo 12 caracteres y máximo 72 bytes UTF-8.</string>
+    <string name="backend_auth_duplicate">El usuario o el correo ya está registrado.</string>
+    <string name="backend_auth_server">No se pudo completar la operación. Inténtalo de nuevo.</string>
+    <string name="backend_auth_storage">No se pudo guardar la sesión de forma segura.</string>
+    <string name="backend_registered">Cuenta creada. Inicia sesión con tus credenciales.</string>
 </resources>

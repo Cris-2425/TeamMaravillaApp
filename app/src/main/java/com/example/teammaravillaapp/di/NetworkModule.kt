@@ -16,8 +16,10 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
+    @Provides @Singleton fun bearerSession(store: com.example.teammaravillaapp.data.session.SessionStore): com.example.teammaravillaapp.data.remote.BearerSession = store
     @Provides @Singleton @Backend
-    fun backendClient(): OkHttpClient = OkHttpClient.Builder()
+    fun backendClient(bearer: com.example.teammaravillaapp.data.remote.BearerInterceptor): OkHttpClient = OkHttpClient.Builder()
+        .addInterceptor(bearer)
         .connectTimeout(10, TimeUnit.SECONDS).readTimeout(20, TimeUnit.SECONDS)
         .writeTimeout(20, TimeUnit.SECONDS).callTimeout(30, TimeUnit.SECONDS)
         .followRedirects(false).followSslRedirects(false)
@@ -37,7 +39,7 @@ object NetworkModule {
         }.build())
         .addConverterFactory(GsonConverterFactory.create()).build()
 
-    @Provides @Singleton fun authApi(retrofit: Retrofit): AuthApi = retrofit.create(AuthApi::class.java)
+    @Provides @Singleton fun authApi(@Backend retrofit: Retrofit): AuthApi = retrofit.create(AuthApi::class.java)
     @Provides @Singleton fun productApi(retrofit: Retrofit): ProductApi = retrofit.create(ProductApi::class.java)
     @Provides @Singleton fun recipesApi(retrofit: Retrofit): RecipesApi = retrofit.create(RecipesApi::class.java)
     @Provides @Singleton fun listsApi(retrofit: Retrofit): ListsApi = retrofit.create(ListsApi::class.java)

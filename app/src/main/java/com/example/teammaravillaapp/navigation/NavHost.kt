@@ -1,5 +1,8 @@
 package com.example.teammaravillaapp.navigation
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Text
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -91,6 +94,8 @@ fun TeamMaravillaNavHost(
     val isLoggedIn = sessionState is SessionState.LoggedIn
     val username = (sessionState as? SessionState.LoggedIn)?.username
 
+    val notice by sessionViewModel.notice.collectAsState()
+    if (sessionState == SessionState.Loading) { CircularProgressIndicator(); return }
     val actions = rememberNavActions(navController)
 
     SessionNavEffect(
@@ -104,17 +109,22 @@ fun TeamMaravillaNavHost(
         modifier = modifier
     ) { innerModifier, onUiEvent ->
 
+        Column {
+        notice?.let { Text(it) }
+        if ((sessionState as? SessionState.LoggedIn)?.networkAuthenticated == false) {
+            Text("Sesión caducada: modo local. Cierra sesión y vuelve a entrar para conectar.")
+        }
         NavHost(
             navController = navController,
             startDestination = startDestination,
-            modifier = innerModifier
+            modifier = innerModifier.weight(1f)
         ) {
             composable(NavRoute.Splash.route) { SplashScreen() }
 
             composable(NavRoute.Login.route) {
                 Login(
                     onGoRegister = { actions.toRegister() },
-                    onLoggedIn = { actions.toHome() },
+                    onLoggedIn = { /* La sesión dirige la navegación. */ },
                     onUiEvent = onUiEvent
                 )
             }
@@ -122,7 +132,7 @@ fun TeamMaravillaNavHost(
             composable(NavRoute.Register.route) {
                 Register(
                     onBackToLogin = { actions.up() },
-                    onRegistered = { actions.toHome() },
+                    onRegistered = { actions.toLogin() },
                     onUiEvent = onUiEvent
                 )
             }
@@ -290,6 +300,7 @@ fun TeamMaravillaNavHost(
                     onUiEvent = onUiEvent
                 )
             }
+        }
         }
     }
 }

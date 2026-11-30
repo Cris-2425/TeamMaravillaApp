@@ -14,6 +14,9 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import com.example.teammaravillaapp.data.repository.users.AuthFailure
+import com.example.teammaravillaapp.data.repository.users.AuthProblem
+import kotlinx.coroutines.CancellationException
 import javax.inject.Inject
 
 /**
@@ -112,6 +115,7 @@ class RegisterViewModel @Inject constructor(
      */
     fun onRegisterClick(onRegistered: () -> Unit) {
         val st = _uiState.value
+        if (st.isLoading) return
         if (st.username.isBlank() || st.email.isBlank() || st.password.isBlank()) {
             _events.tryEmit(UiEvent.ShowSnackbar(R.string.register_error_required_fields))
             return
@@ -124,14 +128,22 @@ class RegisterViewModel @Inject constructor(
                 usersRepository.register(st.username, st.email, st.password, st.rememberMe)
             }
 
-            _uiState.update { it.copy(isLoading = false) }
+            _uiState.update { it.copy(isLoading = false, password = "") }
 
             result.onSuccess { ok ->
-                if (ok) onRegistered()
+                if (ok) { _events.tryEmit(UiEvent.ShowSnackbar(R.string.backend_registered)); onRegistered() }
                 else _events.tryEmit(UiEvent.ShowSnackbar(R.string.register_error_failed))
             }.onFailure {
-                it.printStackTrace()
-                _events.tryEmit(UiEvent.ShowSnackbar(R.string.login_error_network))
+                if (it is CancellationException) throw it
+                val message = when ((it as? AuthFailure)?.problem) {
+                    AuthProblem.VALIDATION -> R.string.backend_auth_validation
+                    AuthProblem.CREDENTIALS -> R.string.login_error_invalid_credentials
+                    AuthProblem.DUPLICATE -> R.string.backend_auth_duplicate
+                    AuthProblem.NETWORK -> R.string.login_error_network
+                    AuthProblem.STORAGE -> R.string.backend_auth_storage
+                    else -> R.string.backend_auth_server
+                }
+                _events.tryEmit(UiEvent.ShowSnackbar(message))
             }
         }
     }

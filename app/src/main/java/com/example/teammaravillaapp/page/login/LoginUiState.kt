@@ -37,5 +37,5 @@ data class LoginUiState(
      * - No hay un login en curso.
      */
     val isLoginButtonEnabled: Boolean
-        get() = username.isNotBlank() && password.length >= 4 && !isLoading
+        get() = username.isNotBlank() && com.example.teammaravillaapp.data.repository.users.AuthValidation.validPassword(password, false) && !isLoading
 }
