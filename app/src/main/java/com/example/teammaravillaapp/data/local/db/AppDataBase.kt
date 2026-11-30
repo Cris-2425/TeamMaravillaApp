@@ -38,6 +38,7 @@ import com.example.teammaravillaapp.data.local.entity.RecipeIngredientsCrossRef
  */
 @Database(
     entities = [
+        com.example.teammaravillaapp.data.local.entity.ActiveAccountEntity::class,
         ProductEntity::class,
         ListEntity::class,
         ListItemEntity::class,
@@ -45,10 +46,11 @@ import com.example.teammaravillaapp.data.local.entity.RecipeIngredientsCrossRef
         RecipeEntity::class,
         RecipeIngredientsCrossRef::class
     ],
-    version = 9,
+    version = 10,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
+    abstract fun accountDao(): com.example.teammaravillaapp.data.local.dao.AccountDao
 
     /**
      * DAO de **productos**.

@@ -9,6 +9,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import org.json.JSONArray
+import com.example.teammaravillaapp.data.session.AccountStore
+import androidx.datastore.preferences.core.stringPreferencesKey
+import kotlinx.coroutines.flow.combine
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -36,14 +39,14 @@ import javax.inject.Singleton
  */
 @Singleton
 class RecentListsPrefsStore @Inject constructor(
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context,
+    private val accounts: AccountStore
 ) {
 
     /** Flujo de IDs recientes, emitido en orden cronológico (más reciente primero) */
     fun observeIds(): Flow<List<String>> =
-        context.userPrefsDataStore.data
-            .map { prefs ->
-                val raw = prefs[PrefKeys.KEY_RECENT_LIST_IDS].orEmpty()
+        combine(accounts.owner, context.userPrefsDataStore.data) { owner, prefs ->
+                val raw = prefs[stringPreferencesKey("KEY_RECENT_LIST_IDS_" + owner)].orEmpty()
                 parseJsonArray(raw)
             }
             .distinctUntilChanged()
@@ -55,29 +58,32 @@ class RecentListsPrefsStore @Inject constructor(
      * @param max Cantidad máxima de elementos a mantener (por defecto 20).
      */
     suspend fun push(listId: String, max: Int = 20) {
+        val owner = accounts.current() ?: return
         context.userPrefsDataStore.edit { prefs ->
-            val current = parseJsonArray(prefs[PrefKeys.KEY_RECENT_LIST_IDS].orEmpty())
+            val current = parseJsonArray(prefs[stringPreferencesKey("KEY_RECENT_LIST_IDS_" + owner)].orEmpty())
                 .filter { it != listId }
                 .toMutableList()
 
             current.add(0, listId)
-            prefs[PrefKeys.KEY_RECENT_LIST_IDS] = toJsonArray(current.take(max))
+            prefs[stringPreferencesKey("KEY_RECENT_LIST_IDS_" + owner)] = toJsonArray(current.take(max))
         }
     }
 
     /** Elimina un ID específico del historial reciente */
     suspend fun remove(listId: String) {
+        val owner = accounts.current() ?: return
         context.userPrefsDataStore.edit { prefs ->
-            val current = parseJsonArray(prefs[PrefKeys.KEY_RECENT_LIST_IDS].orEmpty())
+            val current = parseJsonArray(prefs[stringPreferencesKey("KEY_RECENT_LIST_IDS_" + owner)].orEmpty())
                 .filter { it != listId }
-            prefs[PrefKeys.KEY_RECENT_LIST_IDS] = toJsonArray(current)
+            prefs[stringPreferencesKey("KEY_RECENT_LIST_IDS_" + owner)] = toJsonArray(current)
         }
     }
 
     /** Limpia completamente el historial de listas recientes */
     suspend fun clear() {
+        val owner = accounts.current() ?: return
         context.userPrefsDataStore.edit { prefs ->
-            prefs[PrefKeys.KEY_RECENT_LIST_IDS] = "[]"
+            prefs[stringPreferencesKey("KEY_RECENT_LIST_IDS_" + owner)] = "[]"
         }
     }
 

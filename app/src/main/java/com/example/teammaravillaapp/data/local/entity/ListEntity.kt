@@ -18,5 +18,6 @@ data class ListEntity(
     @PrimaryKey val id: String,
     val name: String,
     val background: String,
-    val createdAt: Long
+    val createdAt: Long,
+    val ownerId: String? = null
 )

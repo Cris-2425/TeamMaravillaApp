@@ -12,6 +12,18 @@ import org.json.JSONArray
  * al nuevo esquema sin perder datos.
  */
 object RoomMigrations {
+    val MIGRATION_9_10 = object : Migration(9, 10) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE user_lists ADD COLUMN ownerId TEXT")
+            db.execSQL("CREATE TABLE favorite_recipes_owned (recipeId INTEGER NOT NULL, ownerId TEXT NOT NULL, PRIMARY KEY(ownerId, recipeId))")
+            db.execSQL("INSERT INTO favorite_recipes_owned (recipeId, ownerId) SELECT recipeId, '' FROM favorite_recipes")
+            db.execSQL("DROP TABLE favorite_recipes")
+            db.execSQL("ALTER TABLE favorite_recipes_owned RENAME TO favorite_recipes")
+            db.execSQL("CREATE TABLE active_account (id INTEGER NOT NULL, userId TEXT, PRIMARY KEY(id))")
+            db.execSQL("INSERT INTO active_account (id, userId) VALUES (1, NULL)")
+        }
+    }
+
 
     /**
      * Migración de la versión 3 a 4:
