@@ -6,19 +6,25 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.teammaravillaapp.data.local.db.*
-import com.example.teammaravillaapp.data.local.entity.*
 import com.example.teammaravillaapp.data.local.repository.lists.RoomListsRepository
 import com.example.teammaravillaapp.data.local.repository.favorites.RoomFavoritesRepository
 import com.example.teammaravillaapp.data.local.repository.products.RoomProductRepository
 import com.example.teammaravillaapp.data.local.repository.recipes.RoomRecipesRepository
+import com.example.teammaravillaapp.data.remote.datasource.products.RemoteProductDataSource
 import com.example.teammaravillaapp.data.remote.dto.RecipeDto
+import com.example.teammaravillaapp.data.repository.products.DefaultProductRepository
 import com.example.teammaravillaapp.data.session.AccountStore
 import com.example.teammaravillaapp.model.*
+import kotlinx.coroutines.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.flow.first
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.io.IOException
 
 @RunWith(AndroidJUnit4::class)
 class RoomIsolationTests {
@@ -47,14 +53,14 @@ class RoomIsolationTests {
     }
     @Test fun failedRemoteRefreshAndInvalidRecipeBatchKeepCache() = runBlocking {
         val db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).build()
-        val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO)
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         try {
             val local = RoomProductRepository(db.productDao())
             local.saveProducts(listOf(Product("stable", "Conservado", imageRes = 123)))
-            val remote = object : com.example.teammaravillaapp.data.remote.datasource.products.RemoteProductDataSource {
-                override suspend fun fetchAll(): List<Product> = throw java.io.IOException("offline")
+            val remote = object : RemoteProductDataSource {
+                override suspend fun fetchAll(): List<Product> = throw IOException("offline")
             }
-            val repo = com.example.teammaravillaapp.data.repository.products.DefaultProductRepository(remote, local, scope)
+            val repo = DefaultProductRepository(remote, local, scope)
             assertTrue(repo.refreshProducts().isFailure)
             assertEquals("Conservado", local.getProducts().single().name)
             val recipes = RoomRecipesRepository(db.recipesDao())
@@ -64,7 +70,7 @@ class RoomIsolationTests {
                 fail("Expected invalid batch")
             } catch (_: IllegalArgumentException) { }
             assertEquals("Conservada", recipes.getById(1)!!.recipe.title)
-        } finally { scope.coroutineContext[kotlinx.coroutines.Job]?.cancel(); db.close() }
+        } finally { scope.coroutineContext[Job]?.cancel(); db.close() }
     }
     @Test fun catalogUpdateKeepsIdsDrawablesAndRelations() = runBlocking {
         val db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).build()

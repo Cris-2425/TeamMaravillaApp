@@ -10,7 +10,8 @@ class SessionSnapshotTests {
     private val id = "11111111-1111-4111-8111-111111111111"
     private fun response(subject: String = id, token: String? = null): AuthResponseDto {
         fun encode(s: String) = Base64.getUrlEncoder().withoutPadding().encodeToString(s.toByteArray())
-        val jwt = token ?: encode("{\"alg\":\"HS256\"}") + "." + encode("{\"sub\":\"$subject\",\"exp\":2000}") + ".synthetic-signature"
+        val jwt = token
+            ?: (encode("{\"alg\":\"HS256\"}") + "." + encode("{\"sub\":\"$subject\",\"exp\":2000}") + ".synthetic-signature")
         return AuthResponseDto(jwt, "Bearer", 300, BackendUserDto(id, "cris", "c@example.com"))
     }
     @Test fun separatesUserIdFromTokenAndUsesEarlierDeadline() {
