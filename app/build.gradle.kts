@@ -7,6 +7,14 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+val apiUrl = providers.gradleProperty("SPRING_API_URL").orElse("http://10.0.2.2:8080/").get()
+val releaseApiUrl = providers.gradleProperty("SPRING_RELEASE_API_URL").orElse("https://api.example.invalid/").get()
+require(apiUrl.endsWith("/") && releaseApiUrl.endsWith("/")) { "La URL debe terminar en /" }
+require(releaseApiUrl.startsWith("https://")) { "Release requiere HTTPS" }
+require(listOf(apiUrl, releaseApiUrl).all { it.matches(Regex("https?://[a-zA-Z0-9.:-]+/")) }) {
+    "Usa una URL de origen sin credenciales, query ni rutas"
+}
+
 android {
     namespace = "com.example.teammaravillaapp"
     compileSdk = 36
@@ -22,10 +30,10 @@ android {
 
     buildTypes {
         debug {
-            buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:5131/\"")
+            buildConfigField("String", "BASE_URL", "\"$apiUrl\"")
         }
         release {
-            buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:5131/\"")
+            buildConfigField("String", "BASE_URL", "\"$releaseApiUrl\"")
         }
     }
 
