@@ -12,6 +12,18 @@ import org.json.JSONArray
  * al nuevo esquema sin perder datos.
  */
 object RoomMigrations {
+    val MIGRATION_11_12 = object : Migration(11, 12) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE user_lists ADD COLUMN updatedAt INTEGER")
+            db.execSQL("CREATE TABLE pending_changes (sequence INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, ownerId TEXT NOT NULL, kind TEXT NOT NULL, resourceId TEXT NOT NULL, deleted INTEGER NOT NULL, payload TEXT, error TEXT)")
+            db.execSQL("CREATE UNIQUE INDEX index_pending_changes_ownerId_kind_resourceId ON pending_changes(ownerId, kind, resourceId)")
+            db.execSQL("CREATE TABLE sync_clock (ownerId TEXT NOT NULL PRIMARY KEY, revision INTEGER NOT NULL)")
+            db.execSQL("INSERT INTO pending_changes(ownerId, kind, resourceId, deleted) SELECT ownerId, 'LIST', id, 0 FROM user_lists WHERE ownerId IS NOT NULL AND ownerId != ''")
+            db.execSQL("INSERT INTO pending_changes(ownerId, kind, resourceId, deleted) SELECT ownerId, 'FAVORITE', CAST(recipeId AS TEXT), 0 FROM favorite_recipes WHERE ownerId != ''")
+            db.execSQL("INSERT INTO sync_clock(ownerId, revision) SELECT DISTINCT ownerId, 0 FROM pending_changes")
+        }
+    }
+
     val MIGRATION_10_11 = object : Migration(10, 11) {
         override fun migrate(db: SupportSQLiteDatabase) {
             db.execSQL("ALTER TABLE recipes ADD COLUMN imageUrl TEXT")
@@ -52,7 +64,6 @@ object RoomMigrations {
      */
     val MIGRATION_4_5 = object : Migration(4, 5) {
         override fun migrate(db: SupportSQLiteDatabase) {
-            // 1) Crear tabla list_items
             db.execSQL(
                 """
                 CREATE TABLE IF NOT EXISTS list_items (
@@ -65,7 +76,6 @@ object RoomMigrations {
                 """.trimIndent()
             )
 
-            // Crear tabla user_lists_new sin productIds
             db.execSQL(
                 """
                 CREATE TABLE IF NOT EXISTS user_lists_new (
@@ -78,7 +88,6 @@ object RoomMigrations {
                 """.trimIndent()
             )
 
-            // Copiar cabeceras
             db.execSQL(
                 """
                 INSERT INTO user_lists_new (id, name, background, createdAt)
@@ -87,7 +96,6 @@ object RoomMigrations {
                 """.trimIndent()
             )
 
-            // Transformar productIds a filas en list_items
             val cursor = db.query("SELECT id, createdAt, productIds FROM user_lists")
             cursor.use { c ->
                 val colId = c.getColumnIndex("id")
@@ -110,7 +118,6 @@ object RoomMigrations {
                 }
             }
 
-            // Reemplazar tabla antigua
             db.execSQL("DROP TABLE user_lists")
             db.execSQL("ALTER TABLE user_lists_new RENAME TO user_lists")
         }
@@ -119,7 +126,6 @@ object RoomMigrations {
         private fun parseProductIds(raw: String?): List<String> {
             if (raw.isNullOrBlank()) return emptyList()
 
-            // Intento parsear como JSON
             runCatching {
                 val arr = JSONArray(raw)
                 return buildList(arr.length()) {
@@ -127,7 +133,6 @@ object RoomMigrations {
                 }.filter { it.isNotBlank() }
             }
 
-            // Fallback: formato viejo separado por "|"
             return raw.split("|").filter { it.isNotBlank() }
         }
     }

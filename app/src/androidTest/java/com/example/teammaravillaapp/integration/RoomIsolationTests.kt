@@ -105,7 +105,7 @@ class RoomIsolationTests {
             old.version = 9
         }
         val db = Room.databaseBuilder(context, AppDatabase::class.java, name)
-            .addMigrations(RoomMigrations.MIGRATION_9_10, RoomMigrations.MIGRATION_10_11).build()
+            .addMigrations(RoomMigrations.MIGRATION_9_10, RoomMigrations.MIGRATION_10_11, RoomMigrations.MIGRATION_11_12).build()
         try {
             assertEquals(1, db.accountDao().legacyLists())
             assertEquals(1, db.accountDao().legacyFavorites())

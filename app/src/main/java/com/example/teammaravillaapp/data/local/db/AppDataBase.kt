@@ -14,6 +14,8 @@ import com.example.teammaravillaapp.data.local.entity.ListItemEntity
 import com.example.teammaravillaapp.data.local.entity.ProductEntity
 import com.example.teammaravillaapp.data.local.entity.RecipeEntity
 import com.example.teammaravillaapp.data.local.entity.RecipeIngredientsCrossRef
+import com.example.teammaravillaapp.data.sync.PendingChange
+import com.example.teammaravillaapp.data.sync.SyncClock
 
 /**
  * Base de datos Room de la app (capa local), fuente de verdad para caché y estado offline.
@@ -39,6 +41,8 @@ import com.example.teammaravillaapp.data.local.entity.RecipeIngredientsCrossRef
  */
 @Database(
     entities = [
+        PendingChange::class,
+        SyncClock::class,
         ActiveAccountEntity::class,
         ProductEntity::class,
         ListEntity::class,
@@ -47,10 +51,11 @@ import com.example.teammaravillaapp.data.local.entity.RecipeIngredientsCrossRef
         RecipeEntity::class,
         RecipeIngredientsCrossRef::class
     ],
-    version = 11,
+    version = 12,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
+    abstract fun syncDao(): com.example.teammaravillaapp.data.sync.SyncDao
     abstract fun accountDao(): com.example.teammaravillaapp.data.local.dao.AccountDao
 
     /**

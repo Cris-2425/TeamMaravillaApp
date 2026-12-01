@@ -19,5 +19,6 @@ data class ListEntity(
     val name: String,
     val background: String,
     val createdAt: Long,
-    val ownerId: String? = null
+    val ownerId: String? = null,
+    val updatedAt: Long? = null
 )

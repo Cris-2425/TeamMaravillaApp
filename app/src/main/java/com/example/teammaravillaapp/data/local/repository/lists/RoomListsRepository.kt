@@ -1,6 +1,7 @@
 package com.example.teammaravillaapp.data.local.repository.lists
 
 import androidx.room.withTransaction
+import com.example.teammaravillaapp.data.sync.LocalChanges
 import com.example.teammaravillaapp.data.local.db.AppDatabase
 import com.example.teammaravillaapp.data.local.entity.*
 import com.example.teammaravillaapp.data.local.mapper.toDomain
@@ -24,21 +25,28 @@ class RoomListsRepository @Inject constructor(private val db: AppDatabase) {
     suspend fun getItem(listId: String, productId: String) = dao.getItem(listId, productId)
     suspend fun seedIfEmpty() = Unit
     suspend fun add(list: UserList): String = owned { owner ->
+        require(list.name.isNotBlank() && list.name.trim().length <= 120) { "Nombre: entre 1 y 120 caracteres" }
         val id = UUID.randomUUID().toString()
         val now = System.currentTimeMillis()
         dao.upsert(ListEntity(id, list.name, list.background.name, now, owner))
         dao.replaceItemsPreserveMeta(id, list.productIds, now)
+        LocalChanges.list(db, owner, id)
         id
     }
-    private suspend fun change(id: String, block: suspend () -> Unit) = owned {
-        if (dao.getById(id) != null) block()
+    private suspend fun change(id: String, block: suspend () -> Unit) = owned { owner ->
+        if (dao.getById(id) != null) {
+            block()
+            dao.getById(id)?.let { dao.upsert(it.list.copy(updatedAt = System.currentTimeMillis())) }
+            LocalChanges.list(db, owner, id)
+        }
     }
     suspend fun updateProductIds(id: String, productIds: List<String>) = change(id) {
         dao.replaceItemsPreserveMeta(id, productIds, System.currentTimeMillis())
     }
     suspend fun deleteById(id: String) = change(id) { dao.deleteListCascade(id) }
     suspend fun rename(id: String, name: String) = change(id) {
-        dao.getById(id)?.let { dao.upsert(it.list.copy(name = name)) }
+        require(name.isNotBlank() && name.trim().length <= 120) { "Nombre: entre 1 y 120 caracteres" }
+        dao.getById(id)?.let { dao.upsert(it.list.copy(name = name.trim())) }
     }
     suspend fun addItem(listId: String, productId: String) = change(listId) {
         val existing = dao.getItems(listId)
