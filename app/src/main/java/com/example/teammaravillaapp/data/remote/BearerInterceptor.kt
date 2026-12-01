@@ -1,6 +1,8 @@
 package com.example.teammaravillaapp.data.remote
 
 import com.example.teammaravillaapp.BuildConfig
+import com.example.teammaravillaapp.data.session.SessionLease
+import com.example.teammaravillaapp.data.session.SyncSession
 import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
 import okhttp3.Response
@@ -21,8 +23,8 @@ class BearerInterceptor @Inject constructor(private val sessions: BearerSession)
             "Destino HTTP no permitido"
         }
         val public = request.url.encodedPath in setOf("/api/auth/login", "/api/auth/register")
-        val lease = request.tag(com.example.teammaravillaapp.data.session.SessionLease::class.java)
-        if (lease != null && (sessions as? com.example.teammaravillaapp.data.session.SyncSession)?.accepts(lease) != true) {
+        val lease = request.tag(SessionLease::class.java)
+        if (lease != null && (sessions as? SyncSession)?.accepts(lease) != true) {
             throw IOException("La sesión de esta operación ya no está activa")
         }
         // Nunca sustituir el token vinculado por el de una cuenta que acaba de entrar.
@@ -32,7 +34,7 @@ class BearerInterceptor @Inject constructor(private val sessions: BearerSession)
         if (token != null) builder.header("Authorization", "Bearer $token")
         val response = chain.proceed(builder.build())
         if (response.code == 401 && token != null) runBlocking {
-            if (lease != null) (sessions as com.example.teammaravillaapp.data.session.SyncSession).reject(lease)
+            if (lease != null) (sessions as SyncSession).reject(lease)
             else sessions.rejected(token)
         }
         return response

@@ -12,17 +12,22 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.util.UUID
+import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.time.Duration.Companion.milliseconds
 
 private val Context.backendSession by preferencesDataStore(name = "backend_session")
 private val Context.legacySession by preferencesDataStore(name = "session_prefs")
 
 @Singleton
-class SessionStore @Inject constructor(@ApplicationContext private val context: Context,
-    private val cipher: SessionCipher, private val accounts: AccountStore,
-    @ApplicationScope private val scope: CoroutineScope) : BoundBearerSession {
-    private val epoch = java.util.concurrent.atomic.AtomicLong()
+class SessionStore @Inject constructor(
+    @ApplicationContext private val context: Context,
+    private val cipher: SessionCipher,
+    private val accounts: AccountStore,
+    @ApplicationScope private val scope: CoroutineScope
+) : BoundBearerSession {
+    private val epoch = AtomicLong()
     override fun capture(owner: String): SessionLease? {
         val version = epoch.get()
         val value = session.value ?: return null
@@ -50,7 +55,6 @@ class SessionStore @Inject constructor(@ApplicationContext private val context: 
             mutex.withLock {
                 try {
                     accounts.activate(null)
-                    // Solo sesión antigua: no borra listas, favoritos ni preferencias personales.
                     context.legacySession.edit { it.clear() }
                     val encrypted = context.backendSession.data.first()[savedKey]
                     if (encrypted != null) {
@@ -94,7 +98,6 @@ class SessionStore @Inject constructor(@ApplicationContext private val context: 
         mutex.withLock {
             epoch.incrementAndGet()
             expiryJob?.cancel()
-            // Ocultar UI antes de cambiar el propietario; si falla IO no restaurar acceso en memoria.
             _session.value = null
             accounts.activate(null)
             context.backendSession.edit { it.clear() }
@@ -123,7 +126,7 @@ class SessionStore @Inject constructor(@ApplicationContext private val context: 
         expiryJob?.cancel()
         val token = value.accessToken ?: return
         expiryJob = scope.launch {
-            delay((value.expiresAtMillis - System.currentTimeMillis()).coerceAtLeast(0))
+            delay((value.expiresAtMillis - System.currentTimeMillis()).coerceAtLeast(0).milliseconds)
             invalidateIfCurrent(token)
         }
     }

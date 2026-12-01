@@ -38,7 +38,6 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
             else if (temporary(e.code())) SyncResult.RETRY else SyncResult.BLOCKED }
         catch (_: IOException) { if (sessions.accepts(lease)) SyncResult.RETRY else SyncResult.AUTH_REQUIRED }
         catch (_: IllegalArgumentException) { SyncResult.BLOCKED }
-        // No publicar el resultado de una cuenta anterior sobre una nueva sesión.
         if (sessions.accepts(lease)) _status.value = result else _status.value = SyncResult.IDLE
         result
     }
@@ -53,7 +52,6 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
                 val completed = pushList(lease, op)
                 if (completed) db.withTransaction {
                     active(lease)
-                    // La edición durante HTTP obtiene otro sequence y no se elimina aquí.
                     dao.acknowledge(lease.ownerId, op.sequence)
                 } else deferred = true
             } catch (e: HttpException) {
@@ -94,12 +92,10 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
             try { remote(lease) { api.create(lease, CreateListBody(op.resourceId, draft.name, draft.background)) } }
             catch (e: HttpException) {
                 if (e.code() !in setOf(409, 404)) throw e
-                // Respuesta de creación perdida o carrera: comprobar propiedad antes de continuar.
                 remote(lease) { api.get(lease, op.resourceId) }
             }
         }
         remote(lease) { api.update(lease, op.resourceId, UpdateListBody(draft.name, draft.background)) }
-        // Se conserva el pendiente hasta que la etapa de items complete el agregado.
         return false
     }
     private suspend fun pullLists(lease: SessionLease) {
@@ -117,13 +113,11 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
                 dao.clearItems(lease.ownerId, id); dao.removeList(lease.ownerId, id)
             }
             remote.forEach { row ->
-                // Nunca sobrescribir una lista heredada sin dueño ni una de otra cuenta.
                 require(dao.exists(row.id) == 0 || dao.ownerOf(row.id) == lease.ownerId)
                 val old = local[row.id]
                 dao.saveList(ListEntity(row.id, row.name, row.background,
                     old?.createdAt ?: Instant.parse(row.createdAt).toEpochMilli(), lease.ownerId,
                     Instant.parse(row.updatedAt).toEpochMilli()))
-                // ITEMS_APPLY
             }
         }
     }
