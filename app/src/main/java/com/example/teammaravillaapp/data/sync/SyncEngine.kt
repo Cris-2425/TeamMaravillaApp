@@ -22,7 +22,8 @@ class StaleSync : IOException("Sesión de sincronización sustituida")
 
 @Singleton
 class SyncEngine @Inject constructor(private val db: AppDatabase,
-    private val api: ShoppingSyncApi, private val sessions: SyncSession) {
+    private val api: ShoppingSyncApi, private val sessions: SyncSession,
+    private val favorites: FavoriteSyncApi) {
     private val mutex = Mutex()
     private val _status = MutableStateFlow(SyncResult.IDLE)
     val status = _status.asStateFlow()
@@ -38,6 +39,7 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
             else if (temporary(e.code())) SyncResult.RETRY else SyncResult.BLOCKED }
         catch (_: IOException) { if (sessions.accepts(lease)) SyncResult.RETRY else SyncResult.AUTH_REQUIRED }
         catch (_: IllegalArgumentException) { SyncResult.BLOCKED }
+        // No publicar el resultado de una cuenta anterior sobre una nueva sesión.
         if (sessions.accepts(lease)) _status.value = result else _status.value = SyncResult.IDLE
         result
     }
@@ -47,11 +49,15 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
         for (op in dao.pending(lease.ownerId)) {
             active(lease)
             if (op.error != null) continue
-            if (op.kind != "LIST") { deferred = true; continue }
             try {
-                val completed = pushList(lease, op)
+                val completed = when (op.kind) {
+                    "LIST" -> pushList(lease, op)
+                    "FAVORITE" -> pushFavorite(lease, op)
+                    else -> throw IllegalArgumentException("Tipo de operación no reconocido")
+                }
                 if (completed) db.withTransaction {
                     active(lease)
+                    // La edición durante HTTP obtiene otro sequence y no se elimina aquí.
                     dao.acknowledge(lease.ownerId, op.sequence)
                 } else deferred = true
             } catch (e: HttpException) {
@@ -62,11 +68,34 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
             }
         }
         pullLists(lease)
+        pullFavorites(lease)
         active(lease)
         return when {
             dao.pending(lease.ownerId).any { it.error != null } -> SyncResult.BLOCKED
             deferred || dao.pending(lease.ownerId).isNotEmpty() -> SyncResult.DEFERRED
             else -> SyncResult.DONE
+        }
+    }
+    private suspend fun pushFavorite(lease: SessionLease, op: PendingChange): Boolean {
+        val id = op.resourceId.toInt()
+        require(id > 0)
+        if (op.deleted) {
+            try { remote(lease) { favorites.delete(lease, id) } }
+            catch (e: HttpException) { if (e.code() != 404) throw e }
+        } else remote(lease) { favorites.put(lease, id) }
+        return true
+    }
+    private suspend fun pullFavorites(lease: SessionLease) {
+        active(lease)
+        if (dao.pending(lease.ownerId).any { it.kind == "FAVORITE" }) return
+        val revision = dao.revision(lease.ownerId) ?: 0
+        val ids = remote(lease) { favorites.all(lease).recipeIds }
+        require(ids.all { it > 0 } && ids.distinct().size == ids.size)
+        db.withTransaction {
+            active(lease)
+            if ((dao.revision(lease.ownerId) ?: 0) != revision || dao.pending(lease.ownerId).any { it.kind == "FAVORITE" }) return@withTransaction
+            dao.clearFavorites(lease.ownerId)
+            dao.saveFavorites(ids.map { FavoriteRecipeEntity(it, lease.ownerId) })
         }
     }
     private suspend fun pushList(lease: SessionLease, op: PendingChange): Boolean {
@@ -92,18 +121,19 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
             try { remote(lease) { api.create(lease, CreateListBody(op.resourceId, draft.name, draft.background)) } }
             catch (e: HttpException) {
                 if (e.code() !in setOf(409, 404)) throw e
+                // Respuesta de creación perdida o carrera: comprobar propiedad antes de continuar.
                 remote(lease) { api.get(lease, op.resourceId) }
             }
         }
         remote(lease) { api.update(lease, op.resourceId, UpdateListBody(draft.name, draft.background)) }
         val server = remote(lease) { api.get(lease, op.resourceId) }
         val desired = draft.items.map { it.productId }.toSet()
-        for ((productId) in server.items.filter { it.productId !in desired }) {
-            remote(lease) { api.deleteItem(lease, op.resourceId, productId) }
+        for (item in server.items.filter { it.productId !in desired }) {
+            remote(lease) { api.deleteItem(lease, op.resourceId, item.productId) }
         }
-        for ((productId, quantity, checked) in draft.items.sortedBy { it.position }) {
-            remote(lease) { api.putItem(lease, op.resourceId,
-                productId, PutItemBody(quantity, checked)) }
+        // Estados absolutos; repetir una respuesta perdida nunca vuelve a incrementar.
+        for (item in draft.items.sortedBy { it.position }) {
+            remote(lease) { api.putItem(lease, op.resourceId, item.productId, PutItemBody(item.quantity, item.checked)) }
         }
         return true
     }
@@ -122,6 +152,7 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
                 dao.clearItems(lease.ownerId, id); dao.removeList(lease.ownerId, id)
             }
             remote.forEach { row ->
+                // Nunca sobrescribir una lista heredada sin dueño ni una de otra cuenta.
                 require(dao.exists(row.id) == 0 || dao.ownerOf(row.id) == lease.ownerId)
                 val old = local[row.id]
                 dao.saveList(ListEntity(row.id, row.name, row.background,
@@ -130,6 +161,7 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
                 require(row.items.all { it.quantity >= 1 && it.productId.isNotBlank() })
                 require(row.items.map { it.productId }.distinct().size == row.items.size)
                 val previous = dao.items(lease.ownerId, row.id).associateBy { it.productId }
+                // Mantener orden/fecha locales conocidos; importar los del servidor para items nuevos.
                 val byId = row.items.associateBy { it.productId }
                 val order = previous.values.sortedBy { it.position }.map { it.productId }.filter { it in byId } +
                     row.items.sortedBy { it.position }.map { it.productId }.filter { it !in previous }
