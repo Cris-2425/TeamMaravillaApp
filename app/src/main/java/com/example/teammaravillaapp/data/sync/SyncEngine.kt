@@ -96,7 +96,16 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
             }
         }
         remote(lease) { api.update(lease, op.resourceId, UpdateListBody(draft.name, draft.background)) }
-        return false
+        val server = remote(lease) { api.get(lease, op.resourceId) }
+        val desired = draft.items.map { it.productId }.toSet()
+        for ((productId) in server.items.filter { it.productId !in desired }) {
+            remote(lease) { api.deleteItem(lease, op.resourceId, productId) }
+        }
+        for ((productId, quantity, checked) in draft.items.sortedBy { it.position }) {
+            remote(lease) { api.putItem(lease, op.resourceId,
+                productId, PutItemBody(quantity, checked)) }
+        }
+        return true
     }
     private suspend fun pullLists(lease: SessionLease) {
         active(lease)
@@ -118,6 +127,19 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
                 dao.saveList(ListEntity(row.id, row.name, row.background,
                     old?.createdAt ?: Instant.parse(row.createdAt).toEpochMilli(), lease.ownerId,
                     Instant.parse(row.updatedAt).toEpochMilli()))
+                require(row.items.all { it.quantity >= 1 && it.productId.isNotBlank() })
+                require(row.items.map { it.productId }.distinct().size == row.items.size)
+                val previous = dao.items(lease.ownerId, row.id).associateBy { it.productId }
+                val byId = row.items.associateBy { it.productId }
+                val order = previous.values.sortedBy { it.position }.map { it.productId }.filter { it in byId } +
+                    row.items.sortedBy { it.position }.map { it.productId }.filter { it !in previous }
+                val items = order.mapIndexed { index, id ->
+                    val item = byId.getValue(id)
+                    ListItemEntity(row.id, id, previous[id]?.addedAt ?: Instant.parse(item.addedAt).toEpochMilli(),
+                        index, item.checked, item.quantity)
+                }
+                dao.clearItems(lease.ownerId, row.id)
+                dao.saveItems(items)
             }
         }
     }
