@@ -94,6 +94,7 @@ fun TeamMaravillaNavHost(
     val isLoggedIn = sessionState is SessionState.LoggedIn
     val username = (sessionState as? SessionState.LoggedIn)?.username
 
+    val syncMessage by sessionViewModel.syncMessage.collectAsState()
     val notice by sessionViewModel.notice.collectAsState()
     if (sessionState == SessionState.Loading) { CircularProgressIndicator(); return }
     val actions = rememberNavActions(navController)
@@ -111,6 +112,10 @@ fun TeamMaravillaNavHost(
 
         Column {
         notice?.let { Text(it) }
+        syncMessage?.let { message ->
+            Text(message)
+            androidx.compose.material3.TextButton(onClick = sessionViewModel::retrySync) { Text("Reintentar sincronización") }
+        }
         if ((sessionState as? SessionState.LoggedIn)?.networkAuthenticated == false) {
             Text("Sesión caducada: modo local. Cierra sesión y vuelve a entrar para conectar.")
         }

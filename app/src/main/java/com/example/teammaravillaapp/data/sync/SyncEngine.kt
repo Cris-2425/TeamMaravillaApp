@@ -30,6 +30,7 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
     private val dao get() = db.syncDao()
 
     suspend fun synchronize(owner: String): SyncResult = mutex.withLock {
+        sessions.awaitSession()
         val lease = sessions.capture(owner) ?: return@withLock SyncResult.AUTH_REQUIRED
         _status.value = SyncResult.RUNNING
         val result = try { run(lease) }
