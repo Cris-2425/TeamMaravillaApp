@@ -16,6 +16,9 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
+    @Provides @Singleton fun syncSession(store: com.example.teammaravillaapp.data.session.SessionStore): com.example.teammaravillaapp.data.session.SyncSession = store
+    @Provides @Singleton fun shoppingSyncApi(@Backend retrofit: Retrofit): com.example.teammaravillaapp.data.sync.ShoppingSyncApi = retrofit.create(com.example.teammaravillaapp.data.sync.ShoppingSyncApi::class.java)
+
     @Provides @Singleton fun bearerSession(store: com.example.teammaravillaapp.data.session.SessionStore): com.example.teammaravillaapp.data.remote.BearerSession = store
     @Provides @Singleton @Backend
     fun backendClient(bearer: com.example.teammaravillaapp.data.remote.BearerInterceptor): OkHttpClient = OkHttpClient.Builder()

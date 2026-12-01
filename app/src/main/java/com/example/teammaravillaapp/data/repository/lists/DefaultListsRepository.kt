@@ -6,7 +6,9 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class DefaultListsRepository @Inject constructor(private val local: RoomListsRepository) : ListsRepository {
+class DefaultListsRepository @Inject constructor(private val local: RoomListsRepository,
+    private val accounts: com.example.teammaravillaapp.data.session.AccountStore,
+    private val sync: com.example.teammaravillaapp.data.sync.SyncEngine) : ListsRepository {
     override fun observeLists() = local.observeLists()
     override suspend fun seedIfEmpty() = Unit
     override suspend fun add(list: UserList) = local.add(list)
@@ -25,6 +27,12 @@ class DefaultListsRepository @Inject constructor(private val local: RoomListsRep
     override suspend fun rename(id: String, newName: String) = local.rename(id, newName)
     override suspend fun incQuantity(listId: String, productId: String) = local.incQuantity(listId, productId)
     override suspend fun decQuantityMin1(listId: String, productId: String) = local.decQuantityMin1(listId, productId)
-    override suspend fun refreshLists(): Result<Unit> = Result.failure(IllegalStateException("Listas guardadas en este dispositivo; sincronización pendiente"))
+    override suspend fun refreshLists(): Result<Unit> {
+        val owner = accounts.current() ?: return Result.failure(IllegalStateException("Inicia sesión"))
+        return when (sync.synchronize(owner)) {
+            com.example.teammaravillaapp.data.sync.SyncResult.DONE -> Result.success(Unit)
+            else -> Result.failure(IllegalStateException("Cambios guardados localmente; sincronización pendiente"))
+        }
+    }
     override suspend fun forceSeed(): Result<Unit> = Result.success(Unit)
 }

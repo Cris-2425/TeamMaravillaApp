@@ -21,7 +21,20 @@ private val Context.legacySession by preferencesDataStore(name = "session_prefs"
 @Singleton
 class SessionStore @Inject constructor(@ApplicationContext private val context: Context,
     private val cipher: SessionCipher, private val accounts: AccountStore,
-    @ApplicationScope private val scope: CoroutineScope) : com.example.teammaravillaapp.data.remote.BearerSession {
+    @ApplicationScope private val scope: CoroutineScope) : BoundBearerSession {
+    private val epoch = java.util.concurrent.atomic.AtomicLong()
+    override fun capture(owner: String): SessionLease? {
+        val version = epoch.get()
+        val value = session.value ?: return null
+        if (!ready.value || value.userId != owner) return null
+        val token = value.usableToken() ?: return null
+        return SessionLease(owner, token, version).takeIf { accepts(it) }
+    }
+    override fun accepts(lease: SessionLease): Boolean = ready.value && epoch.get() == lease.epoch &&
+        session.value?.let { it.userId == lease.ownerId && it.usableToken() == lease.token } == true
+    override suspend fun reject(lease: SessionLease) {
+        invalidateIfCurrent(lease.token, lease.epoch)
+    }
     private val mutex = Mutex()
     private val savedKey = stringPreferencesKey("encrypted_session")
     private val _session = MutableStateFlow<SessionSnapshot?>(null)
@@ -69,6 +82,7 @@ class SessionStore @Inject constructor(@ApplicationContext private val context: 
     suspend fun save(value: SessionSnapshot) {
         awaitReady()
         mutex.withLock {
+            epoch.incrementAndGet()
             persist(value)
             accounts.activate(value.userId)
             _session.value = value
@@ -78,6 +92,7 @@ class SessionStore @Inject constructor(@ApplicationContext private val context: 
     suspend fun clearSession() {
         awaitReady()
         mutex.withLock {
+            epoch.incrementAndGet()
             expiryJob?.cancel()
             // Ocultar UI antes de cambiar el propietario; si falla IO no restaurar acceso en memoria.
             _session.value = null
@@ -85,10 +100,12 @@ class SessionStore @Inject constructor(@ApplicationContext private val context: 
             context.backendSession.edit { it.clear() }
         }
     }
-    suspend fun invalidateIfCurrent(token: String) {
+    suspend fun invalidateIfCurrent(token: String, expectedEpoch: Long? = null) {
         mutex.withLock {
+            if (expectedEpoch != null && expectedEpoch != epoch.get()) return
             val current = _session.value ?: return
             if (current.accessToken != token) return
+            epoch.incrementAndGet()
             val offline = current.copy(accessToken = null)
             _session.value = offline
             try { persist(offline) } catch (e: CancellationException) { throw e } catch (_: Exception) { }
