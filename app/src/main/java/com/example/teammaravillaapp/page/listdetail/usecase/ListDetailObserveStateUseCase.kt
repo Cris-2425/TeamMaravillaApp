@@ -44,6 +44,7 @@ import kotlinx.coroutines.flow.onStart
  *   .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ListDetailUiState())
  * }
  */
+@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
 class ListDetailObserveStateUseCase @Inject constructor(
     private val listsRepository: ListsRepository,
     private val productRepository: ProductRepository,

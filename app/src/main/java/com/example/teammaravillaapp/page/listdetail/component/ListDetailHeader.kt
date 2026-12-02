@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material3.Divider
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -116,7 +116,7 @@ internal fun ListDetailHeader(
                     }
                 )
 
-                Divider()
+                HorizontalDivider()
 
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.list_detail_menu_remove_checked)) },
@@ -136,7 +136,7 @@ internal fun ListDetailHeader(
                     }
                 )
 
-                Divider()
+                HorizontalDivider()
 
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.list_detail_menu_clear_list)) },
@@ -147,7 +147,7 @@ internal fun ListDetailHeader(
                     }
                 )
 
-                Divider()
+                HorizontalDivider()
 
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.list_detail_menu_view_type)) },

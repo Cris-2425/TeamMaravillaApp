@@ -19,9 +19,9 @@ private val Context.backendSession by preferencesDataStore(name = "backend_sessi
 private val Context.legacySession by preferencesDataStore(name = "session_prefs")
 
 @Singleton
-class SessionStore @Inject constructor(@ApplicationContext private val context: Context,
+class SessionStore @Inject constructor(@param:ApplicationContext private val context: Context,
     private val cipher: SessionCipher, private val accounts: AccountStore,
-    @ApplicationScope private val scope: CoroutineScope) : BoundBearerSession {
+    @param:ApplicationScope private val scope: CoroutineScope) : BoundBearerSession {
     private val epoch = java.util.concurrent.atomic.AtomicLong()
     override suspend fun awaitSession() = awaitReady()
 

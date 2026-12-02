@@ -27,7 +27,7 @@ import kotlinx.coroutines.flow.map
  */
 @Singleton
 class ListViewTypePrefs @Inject constructor(
-    @ApplicationContext private val context: Context
+    @param:ApplicationContext private val context: Context
 ) {
 
     /**

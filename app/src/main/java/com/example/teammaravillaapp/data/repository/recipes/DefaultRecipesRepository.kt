@@ -14,7 +14,7 @@ import kotlinx.coroutines.sync.withLock
 @Singleton
 class DefaultRecipesRepository @Inject constructor(private val remote: RemoteRecipesDataSource,
     private val local: RoomRecipesRepository, private val products: ProductRepository,
-    @ApplicationScope private val scope: CoroutineScope) : RecipesRepository {
+    @param:ApplicationScope private val scope: CoroutineScope) : RecipesRepository {
     private val mutex = Mutex()
     private var lastRefresh = 0L
     override val recipes = local.observeAll().onStart { scope.launch { refresh() } }

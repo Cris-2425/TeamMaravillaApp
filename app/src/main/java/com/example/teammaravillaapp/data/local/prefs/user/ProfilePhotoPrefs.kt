@@ -19,7 +19,7 @@ import kotlinx.coroutines.flow.map
 
 @Singleton
 class ProfilePhotoPrefs @Inject constructor(
-    @ApplicationContext private val context: Context,
+    @param:ApplicationContext private val context: Context,
     private val accounts: AccountStore,
     private val photos: PhotoStorage
 ) {

@@ -35,7 +35,7 @@ import kotlinx.coroutines.withContext
  */
 class ListDetailHandleActionUseCase @Inject constructor(
     private val listsRepository: ListsRepository,
-    @IoDispatcher private val io: CoroutineDispatcher
+    @param:IoDispatcher private val io: CoroutineDispatcher
 ) {
 
     /**

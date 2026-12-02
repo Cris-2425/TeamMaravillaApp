@@ -177,7 +177,7 @@ fun ProfileContent(
                                 colors = ButtonDefaults.outlinedButtonColors(
                                     contentColor = MaterialTheme.colorScheme.error
                                 ),
-                                border = ButtonDefaults.outlinedButtonBorder
+                                border = ButtonDefaults.outlinedButtonBorder(enabled = true)
                             ) {
                                 Text(stringResource(R.string.profile_logout))
                             }

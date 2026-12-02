@@ -51,7 +51,7 @@ import retrofit2.HttpException
 class DefaultProductRepository @Inject constructor(
     private val remote: RemoteProductDataSource,
     private val local: RoomProductRepository,
-    @ApplicationScope private val appScope: CoroutineScope
+    @param:ApplicationScope private val appScope: CoroutineScope
 ) : ProductRepository {
 
     /**

@@ -156,7 +156,7 @@ fun ProductImage(
 @Suppress("unused")
 private object ProductImageSamples {
     @Composable
-    fun basic() {
+    fun Basic() {
         ProductImage(
             name = "Manzana",
             imageUrl = "https://example.com/images/apple.png",

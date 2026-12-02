@@ -32,7 +32,7 @@ import kotlinx.coroutines.withContext
  */
 class RefreshCatalogUseCase @Inject constructor(
     private val productRepository: ProductRepository,
-    @IoDispatcher private val io: CoroutineDispatcher
+    @param:IoDispatcher private val io: CoroutineDispatcher
 ) {
 
     /**

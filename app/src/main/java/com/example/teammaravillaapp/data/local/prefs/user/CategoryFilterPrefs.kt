@@ -23,7 +23,7 @@ import kotlinx.coroutines.flow.map
  */
 @Singleton
 class CategoryFilterPrefs @Inject constructor(
-    @ApplicationContext private val context: Context
+    @param:ApplicationContext private val context: Context
 ) {
 
     /** Flujo de categorías seleccionadas (visibles). */

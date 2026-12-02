@@ -15,9 +15,9 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 
 @Singleton
-class SyncScheduler @Inject constructor(@ApplicationContext private val context: Context,
+class SyncScheduler @Inject constructor(@param:ApplicationContext private val context: Context,
     private val store: SessionStore, private val db: AppDatabase,
-    @ApplicationScope private val scope: CoroutineScope) {
+    @param:ApplicationScope private val scope: CoroutineScope) {
     private val started = AtomicBoolean()
     private val work get() = WorkManager.getInstance(context)
     private val network = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()

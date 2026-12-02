@@ -31,7 +31,7 @@ import kotlinx.coroutines.flow.map
  */
 @Singleton
 class ThemePrefs @Inject constructor(
-    @ApplicationContext private val context: Context
+    @param:ApplicationContext private val context: Context
 ) {
 
     /** Flujo que emite el modo de tema actual, con valor por defecto [ThemeMode.SYSTEM] */

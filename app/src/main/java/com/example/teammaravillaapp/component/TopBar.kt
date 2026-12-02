@@ -1,7 +1,7 @@
 package com.example.teammaravillaapp.component
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.HelpOutline
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.QueryStats
@@ -109,7 +109,7 @@ fun TopBar(
 
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.topbar_menu_help)) },
-                    leadingIcon = { Icon(Icons.Default.HelpOutline, contentDescription = null) },
+                    leadingIcon = { Icon(Icons.AutoMirrored.Filled.HelpOutline, contentDescription = null) },
                     onClick = {
                         moreExpanded = false
                         onOpenHelp()
