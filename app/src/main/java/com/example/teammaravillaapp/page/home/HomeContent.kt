@@ -39,7 +39,6 @@ import com.example.teammaravillaapp.component.SwipeRowActions
 import com.example.teammaravillaapp.model.CardInfo
 import com.example.teammaravillaapp.model.QuickActionData
 import com.example.teammaravillaapp.model.SearchFieldData
-import com.example.teammaravillaapp.page.recipes.RecipesUiState
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
 /**

@@ -1,16 +1,16 @@
 package com.example.teammaravillaapp.data.local.repository.lists
 
 import androidx.room.withTransaction
-import com.example.teammaravillaapp.data.sync.LocalChanges
 import com.example.teammaravillaapp.data.local.db.AppDatabase
 import com.example.teammaravillaapp.data.local.entity.*
 import com.example.teammaravillaapp.data.local.mapper.toDomain
 import com.example.teammaravillaapp.data.repository.lists.ListProgress
+import com.example.teammaravillaapp.data.sync.LocalChanges
 import com.example.teammaravillaapp.model.UserList
-import kotlinx.coroutines.flow.map
 import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.flow.map
 
 @Singleton
 class RoomListsRepository @Inject constructor(private val db: AppDatabase) {

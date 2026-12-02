@@ -1,6 +1,5 @@
 package com.example.teammaravillaapp.model
 
-import androidx.annotation.DrawableRes
 
 /**
  * Modelo de receta simple, compuesto por título, imagen y lista de productos.

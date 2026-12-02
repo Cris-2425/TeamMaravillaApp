@@ -1,7 +1,6 @@
 package com.example.teammaravillaapp.page.camera
 
 import android.Manifest
-import android.content.ContentValues
 import android.net.Uri
 import android.provider.MediaStore
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -31,55 +30,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.ui.events.UiEvent
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
-/**
- * Contenedor de la pantalla de cámara (capa de **presentación-contenerdor**).
- *
- * Esta función orquesta la integración con CameraX sin mezclar lógica de infraestructura
- * dentro de la UI pura. Centraliza:
- * - La solicitud del permiso de cámara y el envío del resultado al ViewModel.
- * - El *binding/unbinding* de CameraX (Preview + ImageCapture) mediante [CameraXController].
- * - La creación de una [Uri] de salida en [MediaStore] para persistir la foto capturada.
- * - La traducción de acciones de UI (botones/slider) a llamadas al controller o al ViewModel.
- *
- * La UI “pura” (dibujado del estado y callbacks) se delega en [CameraContent], lo que facilita
- * previews y pruebas unitarias de la presentación.
- *
- * @param listId Identificador de la lista a la que se asociará el ticket capturado.
- * Restricciones:
- * - Puede ser `null`/blank (por navegación o pantalla genérica), en cuyo caso
- *   la UI deshabilita la acción “Guardar ticket” (regla de negocio).
- * @param onBack Callback de navegación hacia atrás. Debe ser no nulo y sin efectos secundarios
- * costosos (se ejecuta en el hilo principal).
- * @param onUiEvent Consumidor de eventos one-shot (por ejemplo, snackbar). Debe ser no nulo.
- * Se recomienda que la capa superior lo consuma de forma idempotente.
- * @param vm ViewModel de la cámara. Por defecto se inyecta con Hilt vía [hiltViewModel],
- * pero puede “overridearse” en tests.
- *
- * @throws SecurityException Puede producirse si se intentan ejecutar operaciones de cámara sin permiso
- * efectivo (por ejemplo, estados inconsistentes del sistema). En esta implementación se evita
- * solicitando permiso antes de bindear, pero el sistema puede revocar permisos.
- * @throws IllegalArgumentException Puede producirse desde CameraX si el selector/lifecycle no es válido
- * o si se intenta bindear en un estado no soportado.
- * @throws IllegalStateException Puede producirse si el proveedor de cámara no está disponible
- * o el proceso de bind falla por estado del lifecycle.
- *
- * @see CameraContent UI pura (presentación).
- * @see CameraXController Encapsula operaciones CameraX (bind/flash/torch/zoom/captura).
- * @see CameraViewModel Fuente de verdad del estado de cámara y acciones de negocio.
- *
- * Ejemplo de uso:
- * {@code
- * CameraScreen(
- *   listId = navArgs.listId,
- *   onBack = navController::popBackStack,
- *   onUiEvent = { event -> handleUiEvent(event) }
- * )
- * }
- */
 @Composable
 fun CameraScreen(
     listId: String?,
@@ -163,11 +114,6 @@ fun CameraScreen(
     )
 }
 
-/**
- * Preview de la UI de cámara sin permiso (estado típico inicial).
- *
- * Nota: en previews no se ejecuta CameraX real. Se usa [CameraContent] con `previewContent`.
- */
 @Preview(showBackground = true)
 @Composable
 private fun PreviewCameraContent_NoPermission() {
@@ -191,9 +137,6 @@ private fun PreviewCameraContent_NoPermission() {
     }
 }
 
-/**
- * Preview de la UI con permiso y modo preview (sin CameraX real).
- */
 @Preview(showBackground = true)
 @Composable
 private fun PreviewCameraContent_WithPermission_PreviewMode() {
@@ -225,9 +168,6 @@ private fun PreviewCameraContent_WithPermission_PreviewMode() {
     }
 }
 
-/**
- * Preview de la UI con torch y zoom activados.
- */
 @Preview(showBackground = true)
 @Composable
 private fun PreviewCameraContent_WithTorchZoom() {

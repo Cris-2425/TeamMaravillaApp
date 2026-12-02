@@ -21,7 +21,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.component.GeneralBackground
-import com.example.teammaravillaapp.component.Title
 import com.example.teammaravillaapp.page.help.component.FaqItem
 import com.example.teammaravillaapp.page.help.component.HelpCard
 import com.example.teammaravillaapp.page.help.component.SectionCardHelp

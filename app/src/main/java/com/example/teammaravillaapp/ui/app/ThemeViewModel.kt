@@ -5,11 +5,11 @@ import androidx.lifecycle.viewModelScope
 import com.example.teammaravillaapp.data.local.prefs.user.ThemePrefs
 import com.example.teammaravillaapp.model.ThemeMode
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * ViewModel responsable de la preferencia de tema global.

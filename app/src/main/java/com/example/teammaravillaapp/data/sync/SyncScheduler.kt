@@ -7,12 +7,12 @@ import com.example.teammaravillaapp.data.local.db.AppDatabase
 import com.example.teammaravillaapp.data.session.SessionStore
 import com.example.teammaravillaapp.di.ApplicationScope
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.*
-import kotlinx.coroutines.flow.*
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.*
 
 @Singleton
 class SyncScheduler @Inject constructor(@ApplicationContext private val context: Context,

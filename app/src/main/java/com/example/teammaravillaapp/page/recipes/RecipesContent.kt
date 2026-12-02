@@ -25,7 +25,6 @@ import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.component.FilterRecipes
 import com.example.teammaravillaapp.component.GeneralBackground
 import com.example.teammaravillaapp.component.RecipeCard
-import com.example.teammaravillaapp.component.Title
 import com.example.teammaravillaapp.model.Product
 import com.example.teammaravillaapp.model.ProductCategory
 import com.example.teammaravillaapp.model.Recipe

@@ -18,7 +18,6 @@ import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.component.GeneralBackground
 import com.example.teammaravillaapp.component.ThemeModeRow
-import com.example.teammaravillaapp.component.Title
 import com.example.teammaravillaapp.model.ThemeMode
 
 /**

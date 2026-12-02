@@ -1,5 +1,7 @@
 package com.example.teammaravillaapp.page.register
 
+import com.example.teammaravillaapp.data.repository.users.AuthValidation
+
 /**
  * Estado de UI del formulario de registro.
  *
@@ -44,5 +46,5 @@ data class RegisterUiState(
      * - No hay un registro en curso.
      */
     val isRegisterEnabled: Boolean
-        get() = username.isNotBlank() && email.isNotBlank() && com.example.teammaravillaapp.data.repository.users.AuthValidation.validPassword(password, true) && !isLoading
+        get() = username.isNotBlank() && email.isNotBlank() && AuthValidation.validPassword(password, true) && !isLoading
 }

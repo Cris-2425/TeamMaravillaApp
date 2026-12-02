@@ -3,9 +3,13 @@ package com.example.teammaravillaapp.page.register
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.teammaravillaapp.R
+import com.example.teammaravillaapp.data.repository.users.AuthFailure
+import com.example.teammaravillaapp.data.repository.users.AuthProblem
 import com.example.teammaravillaapp.data.repository.users.UsersRepository
 import com.example.teammaravillaapp.ui.events.UiEvent
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -14,10 +18,6 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import com.example.teammaravillaapp.data.repository.users.AuthFailure
-import com.example.teammaravillaapp.data.repository.users.AuthProblem
-import kotlinx.coroutines.CancellationException
-import javax.inject.Inject
 
 /**
  * ViewModel de Registro.

@@ -1,15 +1,15 @@
 package com.example.teammaravillaapp.data.repository.recipes
 
-import com.example.teammaravillaapp.di.ApplicationScope
 import com.example.teammaravillaapp.data.local.repository.recipes.RoomRecipesRepository
 import com.example.teammaravillaapp.data.remote.datasource.recipes.RemoteRecipesDataSource
 import com.example.teammaravillaapp.data.repository.products.ProductRepository
+import com.example.teammaravillaapp.di.ApplicationScope
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import javax.inject.Inject
-import javax.inject.Singleton
 
 @Singleton
 class DefaultRecipesRepository @Inject constructor(private val remote: RemoteRecipesDataSource,

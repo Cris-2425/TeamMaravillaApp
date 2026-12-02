@@ -1,8 +1,8 @@
 package com.example.teammaravillaapp.navigation
 
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.NavOptionsBuilder
-import androidx.navigation.NavGraph.Companion.findStartDestination
 
 /**
  * Conjunto de acciones de navegación tipadas para centralizar rutas y opciones.

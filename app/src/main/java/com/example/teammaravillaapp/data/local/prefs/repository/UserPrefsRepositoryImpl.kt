@@ -8,11 +8,11 @@ import com.example.teammaravillaapp.data.local.prefs.keys.PrefKeys
 import com.example.teammaravillaapp.model.ListStyle
 import com.example.teammaravillaapp.model.ProductCategory
 import com.example.teammaravillaapp.util.TAG_GLOBAL
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * Implementación de [UserPrefsRepository] usando DataStore Preferences.

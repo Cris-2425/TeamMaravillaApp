@@ -1,16 +1,16 @@
 package com.example.teammaravillaapp.data.repository.users
 
 import com.example.teammaravillaapp.data.remote.datasource.users.RemoteAuthDataSource
-import com.example.teammaravillaapp.data.session.SessionStore
 import com.example.teammaravillaapp.data.session.SessionSnapshot
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
-import retrofit2.HttpException
+import com.example.teammaravillaapp.data.session.SessionStore
 import java.io.IOException
 import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import retrofit2.HttpException
 
 @Singleton
 class DefaultUsersRepository @Inject constructor(private val sessionStore: SessionStore,

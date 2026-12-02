@@ -3,12 +3,12 @@ package com.example.teammaravillaapp.data.remote
 import com.example.teammaravillaapp.BuildConfig
 import com.example.teammaravillaapp.data.session.SessionLease
 import com.example.teammaravillaapp.data.session.SyncSession
-import kotlinx.coroutines.runBlocking
-import okhttp3.Interceptor
-import okhttp3.Response
-import okhttp3.HttpUrl.Companion.toHttpUrl
 import java.io.IOException
 import javax.inject.Inject
+import kotlinx.coroutines.runBlocking
+import okhttp3.HttpUrl.Companion.toHttpUrl
+import okhttp3.Interceptor
+import okhttp3.Response
 
 interface BearerSession {
     suspend fun accessToken(): String?

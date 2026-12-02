@@ -2,20 +2,23 @@ package com.example.teammaravillaapp.data.sync
 
 import androidx.room.withTransaction
 import com.example.teammaravillaapp.data.local.db.AppDatabase
-import com.example.teammaravillaapp.data.local.entity.*
-import com.example.teammaravillaapp.data.session.*
+import com.example.teammaravillaapp.data.local.entity.FavoriteRecipeEntity
+import com.example.teammaravillaapp.data.local.entity.ListEntity
+import com.example.teammaravillaapp.data.local.entity.ListItemEntity
+import com.example.teammaravillaapp.data.session.SessionLease
+import com.example.teammaravillaapp.data.session.SyncSession
 import com.google.gson.Gson
+import java.io.IOException
+import java.time.Instant
+import java.util.UUID
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import retrofit2.HttpException
-import java.io.IOException
-import java.time.Instant
-import java.util.UUID
-import javax.inject.Inject
-import javax.inject.Singleton
 
 enum class SyncResult { IDLE, RUNNING, DONE, RETRY, AUTH_REQUIRED, BLOCKED, DEFERRED }
 class StaleSync : IOException("Sesión de sincronización sustituida")
@@ -46,21 +49,20 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
     }
     private suspend fun run(lease: SessionLease): SyncResult {
         active(lease)
-        var deferred = false
         for (op in dao.pending(lease.ownerId)) {
             active(lease)
             if (op.error != null) continue
             try {
-                val completed = when (op.kind) {
+                when (op.kind) {
                     "LIST" -> pushList(lease, op)
                     "FAVORITE" -> pushFavorite(lease, op)
                     else -> throw IllegalArgumentException("Tipo de operación no reconocido")
                 }
-                if (completed) db.withTransaction {
+                db.withTransaction {
                     active(lease)
                     // La edición durante HTTP obtiene otro sequence y no se elimina aquí.
                     dao.acknowledge(lease.ownerId, op.sequence)
-                } else deferred = true
+                }
             } catch (e: HttpException) {
                 if (e.code() == 401 || temporary(e.code())) throw e
                 db.withTransaction { active(lease); dao.block(lease.ownerId, op.sequence, "HTTP_${e.code()}") }
@@ -73,18 +75,17 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
         active(lease)
         return when {
             dao.pending(lease.ownerId).any { it.error != null } -> SyncResult.BLOCKED
-            deferred || dao.pending(lease.ownerId).isNotEmpty() -> SyncResult.DEFERRED
+            dao.pending(lease.ownerId).isNotEmpty() -> SyncResult.DEFERRED
             else -> SyncResult.DONE
         }
     }
-    private suspend fun pushFavorite(lease: SessionLease, op: PendingChange): Boolean {
+    private suspend fun pushFavorite(lease: SessionLease, op: PendingChange) {
         val id = op.resourceId.toInt()
         require(id > 0)
         if (op.deleted) {
             try { remote(lease) { favorites.delete(lease, id) } }
             catch (e: HttpException) { if (e.code() != 404) throw e }
         } else remote(lease) { favorites.put(lease, id) }
-        return true
     }
     private suspend fun pullFavorites(lease: SessionLease) {
         active(lease)
@@ -99,12 +100,12 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
             dao.saveFavorites(ids.map { FavoriteRecipeEntity(it, lease.ownerId) })
         }
     }
-    private suspend fun pushList(lease: SessionLease, op: PendingChange): Boolean {
+    private suspend fun pushList(lease: SessionLease, op: PendingChange) {
         require(UUID.fromString(op.resourceId).toString() == op.resourceId)
         if (op.deleted) {
             try { remote(lease) { api.delete(lease, op.resourceId) } }
             catch (e: HttpException) { if (e.code() != 404) throw e }
-            return true
+            return
         }
         val draft = if (op.payload != null) Gson().fromJson(op.payload, ListDraft::class.java)
             else db.withTransaction {
@@ -136,7 +137,6 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
         for (item in draft.items.sortedBy { it.position }) {
             remote(lease) { api.putItem(lease, op.resourceId, item.productId, PutItemBody(item.quantity, item.checked)) }
         }
-        return true
     }
     private suspend fun pullLists(lease: SessionLease) {
         active(lease)

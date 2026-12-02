@@ -1,8 +1,8 @@
 package com.example.teammaravillaapp.data.local.prefs.user
 
-import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.flow.Flow
 
 /**
  * Gestión de listas recientes visitadas por el usuario.

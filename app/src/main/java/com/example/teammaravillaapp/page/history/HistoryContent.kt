@@ -20,7 +20,6 @@ import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.component.GeneralBackground
 import com.example.teammaravillaapp.component.ListCard
 import com.example.teammaravillaapp.component.SectionCard
-import com.example.teammaravillaapp.component.Title
 import com.example.teammaravillaapp.model.CardInfo
 
 /**

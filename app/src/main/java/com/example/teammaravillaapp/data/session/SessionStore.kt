@@ -7,13 +7,13 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.example.teammaravillaapp.di.ApplicationScope
 import com.google.gson.Gson
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.util.UUID
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import java.util.UUID
-import javax.inject.Inject
-import javax.inject.Singleton
 
 private val Context.backendSession by preferencesDataStore(name = "backend_session")
 private val Context.legacySession by preferencesDataStore(name = "session_prefs")

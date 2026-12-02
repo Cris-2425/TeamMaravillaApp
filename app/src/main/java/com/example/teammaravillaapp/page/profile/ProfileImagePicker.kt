@@ -3,50 +3,17 @@ package com.example.teammaravillaapp.page.profile
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import android.net.Uri
+import androidx.compose.runtime.setValue
 import com.yalantis.ucrop.UCrop
 import java.io.File
 
-/**
- * Crea y recuerda los launchers necesarios para:
- * - seleccionar una imagen desde el sistema (GetContent)
- * - recortarla con UCrop (StartActivityForResult)
- *
- * Objetivo:
- * - Mantener la pantalla contenedora [Profile] limpia y legible.
- * - Encapsular detalles Android/UCrop en un único lugar reutilizable.
- *
- * @param context Contexto usado para crear el destino de cache y el Intent de UCrop.
- * Restricciones: no nulo.
- * @param onCropped Callback invocado cuando UCrop finaliza correctamente.
- * Recibe el Uri resultante en formato String (ej. "content://...").
- * Restricciones: no nulo.
- * @param onCropError Callback invocado cuando UCrop falla o devuelve un resultado inválido.
- * Restricciones: no nulo.
- *
- * @return [ProfileImagePickers] con una función [ProfileImagePickers.pickImage] lista para usarse desde UI.
- *
- * @see UCrop Librería de recorte utilizada.
- *
- * Ejemplo de uso:
- * {@code
- * val pickers = rememberProfileImagePickers(
- *   context = context,
- *   onCropped = { uri -> vm.savePhoto(uri) },
- *   onCropError = { vm.onCropError() }
- * )
- *
- * // desde un botón:
- * pickers.pickImage()
- * }
- */
 @Composable
 internal fun rememberProfileImagePickers(
     context: Context,
@@ -100,11 +67,6 @@ internal fun rememberProfileImagePickers(
     )
 }
 
-/**
- * Contenedor simple para exponer acciones de pick/crop sin filtrar implementaciones.
- *
- * @property pickImage Lanza el selector del sistema para elegir una imagen y recortarla.
- */
 internal data class ProfileImagePickers(
     val pickImage: () -> Unit
 )

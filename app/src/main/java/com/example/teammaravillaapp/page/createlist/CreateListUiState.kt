@@ -1,9 +1,10 @@
 package com.example.teammaravillaapp.page.createlist
 
 import androidx.annotation.StringRes
+import com.example.teammaravillaapp.component.BackgroundGrid
 import com.example.teammaravillaapp.model.ListBackground
 import com.example.teammaravillaapp.model.Product
-import com.example.teammaravillaapp.component.BackgroundGrid
+
 /**
  * Estado de UI para la pantalla de **creación de listas**.
  *

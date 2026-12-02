@@ -1,15 +1,16 @@
 package com.example.teammaravillaapp.page.listdetail.usecase
 
 import com.example.teammaravillaapp.data.local.entity.ListItemEntity
+import com.example.teammaravillaapp.data.local.prefs.listdetail.ListDetailPrefs
 import com.example.teammaravillaapp.data.repository.lists.ListsRepository
 import com.example.teammaravillaapp.data.repository.products.ProductRepository
 import com.example.teammaravillaapp.model.ListViewType
 import com.example.teammaravillaapp.model.Product
 import com.example.teammaravillaapp.model.ProductCategory
 import com.example.teammaravillaapp.model.UserList
-import com.example.teammaravillaapp.data.local.prefs.listdetail.ListDetailPrefs
 import com.example.teammaravillaapp.page.listdetail.ListDetailUiState
 import com.example.teammaravillaapp.page.listdetail.ListItemUi
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -18,7 +19,6 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
-import javax.inject.Inject
 
 /**
  * Caso de uso que construye el estado observable de la pantalla de detalle de lista.

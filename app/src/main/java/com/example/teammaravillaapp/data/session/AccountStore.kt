@@ -3,9 +3,9 @@ package com.example.teammaravillaapp.data.session
 import androidx.room.withTransaction
 import com.example.teammaravillaapp.data.local.db.AppDatabase
 import com.example.teammaravillaapp.data.local.entity.ActiveAccountEntity
-import kotlinx.coroutines.flow.distinctUntilChanged
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.flow.distinctUntilChanged
 
 @Singleton
 class AccountStore @Inject constructor(private val db: AppDatabase) {

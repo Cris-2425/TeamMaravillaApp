@@ -1,12 +1,19 @@
 package com.example.teammaravillaapp.page.camera
 
 import android.net.Uri
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.teammaravillaapp.R
+import com.example.teammaravillaapp.data.local.photos.PhotoStorage
 import com.example.teammaravillaapp.data.local.prefs.user.ReceiptsPrefs
+import com.example.teammaravillaapp.data.session.AccountStore
 import com.example.teammaravillaapp.ui.events.UiEvent
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.io.File
+import javax.inject.Inject
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -15,14 +22,13 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @HiltViewModel
 class CameraViewModel @Inject constructor(
     private val receiptsPrefs: ReceiptsPrefs,
-    private val photos: com.example.teammaravillaapp.data.local.photos.PhotoStorage,
-    private val accounts: com.example.teammaravillaapp.data.session.AccountStore,
-    private val savedState: androidx.lifecycle.SavedStateHandle
+    private val photos: PhotoStorage,
+    private val accounts: AccountStore,
+    private val savedState: SavedStateHandle
 ) : ViewModel() {
 
     private var closed = false
@@ -38,7 +44,7 @@ class CameraViewModel @Inject constructor(
                 val captureOwner = savedState.get<String>("captureOwner")
                 if (captureOwner != null && owner != captureOwner) retake()
                 else if (owner != null && !_uiState.value.isCapturing) {
-                    val file = savedState.get<String>("capturePath")?.let { java.io.File(it) }
+                    val file = savedState.get<String>("capturePath")?.let { File(it) }
                     if (file != null && file.isFile && file.length() > 0) {
                         _uiState.update { it.copy(capturedUri = Uri.fromFile(file)) }
                     }
@@ -70,7 +76,7 @@ class CameraViewModel @Inject constructor(
         _uiState.update { it.copy(flashEnabled = !it.flashEnabled) }
     }
 
-    fun capture(take: (java.io.File) -> Unit) {
+    fun capture(take: (File) -> Unit) {
         if (_uiState.value.isCapturing) return
         _uiState.update { it.copy(isCapturing = true) }
         viewModelScope.launch {
@@ -81,12 +87,12 @@ class CameraViewModel @Inject constructor(
                 savedState["capturePath"] = file.absolutePath
                 savedState.remove<String>("publishedUri")
                 take(file)
-            } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+            } catch (e: CancellationException) { throw e }
             catch (_: Exception) { onCaptureFailed() }
         }
     }
 
-    fun onCaptured(file: java.io.File) {
+    fun onCaptured(file: File) {
         if (closed) { photos.discardCapture(file.path); return }
         if (file.length() == 0L) { onCaptureFailed(); return }
         viewModelScope.launch {
@@ -121,11 +127,11 @@ class CameraViewModel @Inject constructor(
                 check(accounts.current() == owner)
                 // Conservar la URI publicada evita duplicar la foto al pulsar Guardar otra vez.
                 val uri = savedState.get<String>("publishedUri")?.let(Uri::parse)
-                    ?: kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { photos.publishCapture(path) }
+                    ?: kotlinx.coroutines.withContext(Dispatchers.IO) { photos.publishCapture(path) }
                         .also { savedState["publishedUri"] = it.toString() }
                 if (!listId.isNullOrBlank()) receiptsPrefs.saveReceiptUri(listId, uri, owner)
                 _events.tryEmit(UiEvent.ShowSnackbar(R.string.camera_saved_ok))
-            } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+            } catch (e: CancellationException) { throw e }
             catch (_: Exception) { _events.tryEmit(UiEvent.ShowSnackbar(R.string.snackbar_action_failed)) }
             finally { _uiState.update { it.copy(isSaving = false) } }
         }

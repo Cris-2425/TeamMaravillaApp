@@ -1,8 +1,11 @@
 package com.example.teammaravillaapp.page.camera
 
+import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -30,8 +33,6 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.component.GeneralBackground
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Spacer
 
 /**
  * Pantalla de cámara (UI pura / capa de **presentación**).
@@ -44,7 +45,7 @@ import androidx.compose.foundation.layout.Spacer
  * 2) **Separación de responsabilidades**: evita recomposiciones “peligrosas” que rompan CameraX.
  *
  * @param uiState Estado inmutable que describe el “qué” se debe renderizar:
- * - permisos, capturando/guardando, flash/torch, zoom y [android.net.Uri] capturada.
+ * - permisos, capturando/guardando, flash/torch, zoom y [Uri] capturada.
  * Restricciones:
  * - `zoomRatio` debe estar en el rango `[1f..maxZoomRatio]` (se coacciona defensivamente en UI).
  * - `maxZoomRatio` debe ser >= 1f.

@@ -2,18 +2,17 @@ package com.example.teammaravillaapp.data.local.prefs.user
 
 import android.content.Context
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
 import com.example.teammaravillaapp.data.local.prefs.datastore.userPrefsDataStore
 import com.example.teammaravillaapp.data.local.prefs.keys.PrefKeys
-import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
-import org.json.JSONArray
 import com.example.teammaravillaapp.data.session.AccountStore
-import androidx.datastore.preferences.core.stringPreferencesKey
-import kotlinx.coroutines.flow.combine
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import org.json.JSONArray
 
 /**
  * Capa de persistencia para las listas recientes visitadas por el usuario.

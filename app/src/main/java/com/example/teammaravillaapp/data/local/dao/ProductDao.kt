@@ -1,10 +1,8 @@
 package com.example.teammaravillaapp.data.local.dao
 
 import androidx.room.Dao
-import androidx.room.Upsert
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Upsert
 import com.example.teammaravillaapp.data.local.entity.ProductEntity
 import kotlinx.coroutines.flow.Flow
 

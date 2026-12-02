@@ -1,22 +1,22 @@
 package com.example.teammaravillaapp.data.repository.products
 
-import com.example.teammaravillaapp.di.ApplicationScope
 import com.example.teammaravillaapp.data.local.repository.products.RoomProductRepository
 import com.example.teammaravillaapp.data.remote.datasource.products.RemoteProductDataSource
 import com.example.teammaravillaapp.data.seed.ProductData
+import com.example.teammaravillaapp.di.ApplicationScope
 import com.example.teammaravillaapp.model.Product
 import com.example.teammaravillaapp.model.ProductCategory
+import java.io.IOException
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import javax.inject.Inject
-import javax.inject.Singleton
 import retrofit2.HttpException
-import java.io.IOException
-import kotlinx.coroutines.CancellationException
 
 /**
  * Implementación por defecto de [ProductRepository] con estrategia **offline-first**.

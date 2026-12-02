@@ -1,28 +1,34 @@
 package com.example.teammaravillaapp.di
 
 import com.example.teammaravillaapp.BuildConfig
+import com.example.teammaravillaapp.data.remote.BearerInterceptor
+import com.example.teammaravillaapp.data.remote.BearerSession
 import com.example.teammaravillaapp.data.remote.api.*
+import com.example.teammaravillaapp.data.session.SessionStore
+import com.example.teammaravillaapp.data.session.SyncSession
+import com.example.teammaravillaapp.data.sync.FavoriteSyncApi
+import com.example.teammaravillaapp.data.sync.ShoppingSyncApi
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import java.util.concurrent.TimeUnit
+import javax.inject.Singleton
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
-import java.util.concurrent.TimeUnit
-import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
-    @Provides @Singleton fun favoriteSyncApi(@Backend retrofit: Retrofit): com.example.teammaravillaapp.data.sync.FavoriteSyncApi = retrofit.create(com.example.teammaravillaapp.data.sync.FavoriteSyncApi::class.java)
+    @Provides @Singleton fun favoriteSyncApi(@Backend retrofit: Retrofit): FavoriteSyncApi = retrofit.create(FavoriteSyncApi::class.java)
 
-    @Provides @Singleton fun syncSession(store: com.example.teammaravillaapp.data.session.SessionStore): com.example.teammaravillaapp.data.session.SyncSession = store
-    @Provides @Singleton fun shoppingSyncApi(@Backend retrofit: Retrofit): com.example.teammaravillaapp.data.sync.ShoppingSyncApi = retrofit.create(com.example.teammaravillaapp.data.sync.ShoppingSyncApi::class.java)
+    @Provides @Singleton fun syncSession(store: SessionStore): SyncSession = store
+    @Provides @Singleton fun shoppingSyncApi(@Backend retrofit: Retrofit): ShoppingSyncApi = retrofit.create(ShoppingSyncApi::class.java)
 
-    @Provides @Singleton fun bearerSession(store: com.example.teammaravillaapp.data.session.SessionStore): com.example.teammaravillaapp.data.remote.BearerSession = store
+    @Provides @Singleton fun bearerSession(store: SessionStore): BearerSession = store
     @Provides @Singleton @Backend
-    fun backendClient(bearer: com.example.teammaravillaapp.data.remote.BearerInterceptor): OkHttpClient = OkHttpClient.Builder()
+    fun backendClient(bearer: BearerInterceptor): OkHttpClient = OkHttpClient.Builder()
         .addInterceptor(bearer)
         .connectTimeout(10, TimeUnit.SECONDS).readTimeout(20, TimeUnit.SECONDS)
         .writeTimeout(20, TimeUnit.SECONDS).callTimeout(30, TimeUnit.SECONDS)

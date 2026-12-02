@@ -1,6 +1,5 @@
 package com.example.teammaravillaapp.model
 
-import androidx.annotation.DrawableRes
 
 /**
  * Modelo de producto básico del catálogo de la app.

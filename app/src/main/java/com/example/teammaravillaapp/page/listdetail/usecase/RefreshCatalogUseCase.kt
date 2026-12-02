@@ -4,10 +4,10 @@ import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.data.repository.products.ProductRepository
 import com.example.teammaravillaapp.di.IoDispatcher
 import com.example.teammaravillaapp.ui.events.UiResult
+import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
-import javax.inject.Inject
 
 /**
  * Caso de uso para refrescar el catálogo de productos con estrategia “best effort”.

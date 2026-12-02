@@ -18,7 +18,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.component.BackgroundGrid
@@ -27,7 +26,6 @@ import com.example.teammaravillaapp.component.SuggestedListSection
 import com.example.teammaravillaapp.data.seed.ListBackgrounds
 import com.example.teammaravillaapp.data.seed.SuggestedListData
 import com.example.teammaravillaapp.model.ListBackground
-import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 import com.example.teammaravillaapp.util.TAG_GLOBAL
 
 /**
