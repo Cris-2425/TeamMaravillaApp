@@ -2,7 +2,6 @@
 
 # --- Android / Kotlin ---
 agp = "8.13.0"
-coreKtxVersion = "1.12.0"
 kotlin = "2.2.21"
 coreKtx = "1.17.0"
 lifecycleRuntimeKtx = "2.9.4"
@@ -21,8 +20,7 @@ androidxHiltNavCompose = "1.2.0"
 
 # --- Networking ---
 retrofit = "2.11.0"
-okhttpLogging = "4.12.0"
-volley = "1.2.1"
+okhttpVersion = "4.12.0"
 
 # --- Database ---
 room = "2.8.2"
@@ -43,13 +41,11 @@ espressoCore = "3.7.0"
 
 # --- Tools ---
 ksp = "2.2.21-2.0.4"
-benchmarkTraceprocessor = "1.4.1"
 
 [libraries]
 
 # -------- Core --------
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
-androidx-core-ktx-v1120 = { module = "androidx.core:core-ktx", version.ref = "coreKtxVersion" }
 androidx-lifecycle-runtime-ktx = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
 androidx-core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "coreSplashscreen" }
 
@@ -83,8 +79,7 @@ androidx-hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-com
 # -------- Retrofit / Networking --------
 retrofit2 = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
 retrofit2-converter-gson = { module = "com.squareup.retrofit2:converter-gson", version.ref = "retrofit" }
-okhttp-logging = { module = "com.squareup.okhttp3:logging-interceptor", version.ref = "okhttpLogging" }
-volley = { module = "com.android.volley:volley", version.ref = "volley" }
+okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttpVersion" }
 
 # -------- Coil --------
 coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coil" }
@@ -105,9 +100,6 @@ camerax-view = { module = "androidx.camera:camera-view", version.ref = "camerax"
 # -------- Image Crop --------
 ucrop = { module = "com.github.yalantis:ucrop", version.ref = "ucrop" }
 androidx-transition = { module = "androidx.transition:transition", version.ref = "transition" }
-
-# -------- Benchmark --------
-androidx-benchmark-traceprocessor = { module = "androidx.benchmark:benchmark-traceprocessor", version.ref = "benchmarkTraceprocessor" }
 
 # -------- Testing --------
 junit = { module = "junit:junit", version.ref = "junit" }

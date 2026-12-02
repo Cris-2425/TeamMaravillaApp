@@ -9,7 +9,6 @@ import dagger.hilt.components.SingletonComponent
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
-import java.io.IOException
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 
@@ -35,19 +34,7 @@ object NetworkModule {
         .baseUrl(BuildConfig.BASE_URL).client(client)
         .addConverterFactory(GsonConverterFactory.create()).build()
 
-    @Provides @Singleton
-    fun legacyRetrofit(): Retrofit = Retrofit.Builder()
-        .baseUrl("https://legacy.invalid/")
-        .client(OkHttpClient.Builder().addInterceptor {
-            throw IOException("Servicio antiguo desactivado durante la migración")
-        }.build())
-        .addConverterFactory(GsonConverterFactory.create()).build()
-
     @Provides @Singleton fun authApi(@Backend retrofit: Retrofit): AuthApi = retrofit.create(AuthApi::class.java)
     @Provides @Singleton fun productApi(@Backend retrofit: Retrofit): ProductApi = retrofit.create(ProductApi::class.java)
     @Provides @Singleton fun recipesApi(@Backend retrofit: Retrofit): RecipesApi = retrofit.create(RecipesApi::class.java)
-    @Provides @Singleton fun listsApi(retrofit: Retrofit): ListsApi = retrofit.create(ListsApi::class.java)
-    @Provides @Singleton fun favoritesApi(retrofit: Retrofit): FavoritesApi = retrofit.create(FavoritesApi::class.java)
-    @Provides @Singleton fun imageApi(retrofit: Retrofit): ImageApi = retrofit.create(ImageApi::class.java)
-    @Provides @Singleton fun storageApi(retrofit: Retrofit): JsonStorageApi = retrofit.create(JsonStorageApi::class.java)
 }

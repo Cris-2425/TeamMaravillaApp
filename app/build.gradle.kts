@@ -98,7 +98,7 @@ dependencies {
     // -------------------------
     implementation(libs.retrofit2)
     implementation(libs.retrofit2.converter.gson)
-    implementation(libs.okhttp.logging)
+    implementation(libs.okhttp)
 
     // -------------------------
     // Coil (Images)
@@ -128,8 +128,6 @@ dependencies {
     // -------------------------
     // Otros
     // -------------------------
-    implementation(libs.volley)
-    implementation(libs.androidx.benchmark.traceprocessor)
 
     // -------------------------
     // Tests
@@ -143,7 +141,6 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
-    implementation(libs.androidx.core.ktx.v1120)
 }
 
 kapt {
