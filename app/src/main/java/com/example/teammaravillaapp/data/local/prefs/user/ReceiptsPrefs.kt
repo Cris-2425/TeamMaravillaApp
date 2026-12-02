@@ -28,7 +28,8 @@ import javax.inject.Singleton
  */
 @Singleton
 class ReceiptsPrefs @Inject constructor(
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context,
+    private val db: com.example.teammaravillaapp.data.local.db.AppDatabase
 ) {
 
     /** Genera la clave única en DataStore para cada lista */
@@ -40,9 +41,10 @@ class ReceiptsPrefs @Inject constructor(
      * @param listId ID de la lista a la que pertenece el recibo.
      * @param uri URI del recibo (imagen PDF, foto, etc.).
      */
-    suspend fun saveReceiptUri(listId: String, uri: Uri) {
+    suspend fun saveReceiptUri(listId: String, uri: Uri, owner: String) {
+        check(db.accountDao().current() == owner && db.syncDao().list(owner, listId) != null)
         context.userPrefsDataStore.edit { prefs ->
-            prefs[keyFor(listId)] = uri.toString()
+            prefs[stringPreferencesKey("receipt_uri_${owner}_$listId")] = uri.toString()
         }
     }
 

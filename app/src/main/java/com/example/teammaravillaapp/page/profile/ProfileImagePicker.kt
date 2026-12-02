@@ -6,6 +6,11 @@ import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import android.net.Uri
 import com.yalantis.ucrop.UCrop
 import java.io.File
 
@@ -49,10 +54,14 @@ internal fun rememberProfileImagePickers(
     onCropError: () -> Unit
 ): ProfileImagePickers {
 
-    fun createCropDestUri(): android.net.Uri =
-        android.net.Uri.fromFile(
-            File(context.cacheDir, "profile_${System.currentTimeMillis()}.jpg")
-        )
+    var destination by rememberSaveable { mutableStateOf<String?>(null) }
+    fun createCropDestUri(): Uri = Uri.fromFile(
+        File.createTempFile("profile_", ".jpg", context.cacheDir)
+    ).also { destination = it.path }
+    fun discard() {
+        destination?.let { File(it).delete() }
+        destination = null
+    }
 
     val cropLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
@@ -65,7 +74,8 @@ internal fun rememberProfileImagePickers(
                 if (output != null) onCropped(output.toString()) else onCropError()
             }
 
-            result.resultCode == UCrop.RESULT_ERROR -> onCropError()
+            result.resultCode == UCrop.RESULT_ERROR -> { discard(); onCropError() }
+            else -> discard()
         }
     }
 
@@ -81,7 +91,8 @@ internal fun rememberProfileImagePickers(
             .withMaxResultSize(700, 700)
             .getIntent(context)
 
-        cropLauncher.launch(cropIntent)
+        try { cropLauncher.launch(cropIntent) }
+        catch (_: RuntimeException) { discard(); onCropError() }
     }
 
     return ProfileImagePickers(

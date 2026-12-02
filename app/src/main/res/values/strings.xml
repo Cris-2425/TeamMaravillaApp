@@ -183,11 +183,11 @@
     <string name="camera_no_image">No image selected</string>
     <string name="camera_image_cd">Selected image</string>
     <string name="camera_pick_image">Choose image</string>
-    <string name="camera_save_receipt">Save receipt</string>
+    <string name="camera_save_receipt">Save photo</string>
     <string name="camera_clear_selection">Remove selection</string>
     <string name="camera_error_no_list">There is no associated list. Open the camera from a list</string>
     <string name="camera_error_no_image">Capture an image first</string>
-    <string name="camera_saved_ok">Receipt saved ✅</string>
+    <string name="camera_saved_ok">Photo saved to gallery</string>
     <string name="camera_permission_denied">Camera permission denied.</string>
     <string name="fab_open_camera_cd">Open camera</string>
     <string name="camera_permission_missing">Camera permission is missing.</string>

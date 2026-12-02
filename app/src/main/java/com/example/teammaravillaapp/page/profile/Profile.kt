@@ -74,7 +74,7 @@ fun Profile(
         onShowPhotoMenuChange = { showMenu = it },
         onPickNewPhoto = {
             showMenu = false
-            pickers.pickImage()
+            vm.beginPhotoPick { pickers.pickImage() }
         },
         onRemovePhoto = {
             showMenu = false

@@ -110,13 +110,14 @@ fun CameraScreen(
         permissionLauncher.launch(Manifest.permission.CAMERA)
     }
 
-    LaunchedEffect(uiState.hasPermission, uiState.lensFacing, uiState.flashEnabled, uiState.capturedUri) {
+    LaunchedEffect(uiState.hasPermission, uiState.lensFacing, uiState.capturedUri) {
         if (uiState.hasPermission && uiState.capturedUri == null) {
             controller.bind(
                 previewView = previewView,
                 lifecycleOwner = lifecycleOwner,
                 lensFacing = uiState.lensFacing,
                 flashEnabled = uiState.flashEnabled,
+                onError = vm::onCaptureFailed,
                 onBound = { maxZoom ->
                     vm.onMaxZoomKnown(maxZoom)
                     vm.setZoomRatio(uiState.zoomRatio.coerceIn(1f, maxZoom.coerceAtLeast(1f)))
@@ -125,27 +126,12 @@ fun CameraScreen(
         }
     }
 
+    LaunchedEffect(uiState.flashEnabled) { controller.updateFlash(uiState.flashEnabled) }
     LaunchedEffect(uiState.torchEnabled) { controller.setTorch(uiState.torchEnabled) }
     LaunchedEffect(uiState.zoomRatio) { controller.setZoomRatio(uiState.zoomRatio) }
 
     DisposableEffect(Unit) {
         onDispose { controller.unbind() }
-    }
-
-    fun createOutputUri(): Uri? {
-        val time = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
-        val name = "TM_receipt_$time"
-
-        val values = ContentValues().apply {
-            put(MediaStore.Images.Media.DISPLAY_NAME, "$name.jpg")
-            put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
-            put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/TeamMaravilla")
-        }
-
-        return context.contentResolver.insert(
-            MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
-            values
-        )
     }
 
     CameraContent(
@@ -156,35 +142,18 @@ fun CameraScreen(
         onToggleTorch = vm::toggleTorch,
         onZoomChange = vm::setZoomRatio,
         onCapture = {
-            vm.onCaptureStarted()
-
-            val time = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
-            val name = "TM_receipt_$time"
-
-            val values = ContentValues().apply {
-                put(MediaStore.Images.Media.DISPLAY_NAME, "$name.jpg")
-                put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
-                put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/TeamMaravilla")
+            vm.capture { file ->
+                controller.takePicture(
+                    ImageCapture.OutputFileOptions.Builder(file).build(),
+                    onSuccess = { vm.onCaptured(file) },
+                    onError = { vm.onCaptureFailed() }
+                )
             }
-
-            val output = ImageCapture.OutputFileOptions
-                .Builder(context.contentResolver, MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
-                .build()
-
-            controller.takePicture(
-                outputOptions = output,
-                onSuccess = { results ->
-                    val saved = results.savedUri
-                    if (saved != null) vm.onCaptured(saved)
-                    else vm.onCaptureFailed()
-                },
-                onError = { vm.onCaptureFailed() }
-            )
         },
         onRetake = vm::retake,
         onSaveReceipt = { vm.saveReceipt(listId) },
         onBack = onBack,
-        canSaveReceipt = !listId.isNullOrBlank(),
+        canSaveReceipt = true,
         previewContent = {
             AndroidView(
                 factory = { previewView },

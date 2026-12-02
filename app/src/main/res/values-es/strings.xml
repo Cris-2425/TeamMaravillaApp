@@ -190,11 +190,11 @@
     <string name="camera_no_image">No hay imagen seleccionada</string>
     <string name="camera_image_cd">Imagen seleccionada</string>
     <string name="camera_pick_image">Elegir imagen</string>
-    <string name="camera_save_receipt">Guardar recibo</string>
+    <string name="camera_save_receipt">Guardar foto</string>
     <string name="camera_clear_selection">Eliminar selección</string>
     <string name="camera_error_no_list">No hay lista asociada. Abre la cámara desde una lista</string>
     <string name="camera_error_no_image">Selecciona una imagen primero</string>
-    <string name="camera_saved_ok">Recibo guardado ✅</string>
+    <string name="camera_saved_ok">Foto guardada en la galería</string>
     <string name="camera_permission_denied">Permiso de cámara denegado.</string>
     <string name="fab_open_camera_cd">Abrir cámara-</string>
     <string name="camera_permission_missing">No hay permiso de cámara.</string>

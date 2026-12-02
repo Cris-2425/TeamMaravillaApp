@@ -30,7 +30,8 @@ datastorePreferences = "1.2.0"
 
 # --- Images ---
 coil = "2.7.0"
-ucrop = "2.2.8"
+ucrop = "2.2.11"
+transition = "1.6.0"
 
 # --- CameraX ---
 camerax = "1.3.4"
@@ -103,6 +104,7 @@ camerax-view = { module = "androidx.camera:camera-view", version.ref = "camerax"
 
 # -------- Image Crop --------
 ucrop = { module = "com.github.yalantis:ucrop", version.ref = "ucrop" }
+androidx-transition = { module = "androidx.transition:transition", version.ref = "transition" }
 
 # -------- Benchmark --------
 androidx-benchmark-traceprocessor = { module = "androidx.benchmark:benchmark-traceprocessor", version.ref = "benchmarkTraceprocessor" }

@@ -104,6 +104,7 @@ dependencies {
     // Coil (Images)
     // -------------------------
     implementation(libs.coil.compose)
+    implementation(libs.androidx.transition)
 
     // -------------------------
     // Room (DB)
