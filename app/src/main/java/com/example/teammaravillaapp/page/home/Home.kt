@@ -92,7 +92,7 @@ fun Home(
             vm.onOpenList(id)
             onOpenList(id)
         },
-        onDelete = vm::requestDelete,
+        onDelete = vm::commitDelete,
         onRename = vm::renameList
     )
 }
