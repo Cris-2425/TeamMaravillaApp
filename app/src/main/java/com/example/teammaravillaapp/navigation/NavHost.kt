@@ -151,7 +151,7 @@ fun TeamMaravillaNavHost(
                         backStackEntry.savedStateHandle["focusSearch"] = false
                     },
                     onNavigateCreateList = { actions.toCreateList() },
-                    onNavigateRecipes = { actions.toRecipesSingleTop() },
+                    onNavigateRecipes = { actions.toRecipesSingleTop(favorites = true) },
                     onNavigateHistory = { actions.toHistorySingleTop() },
                     onOpenList = { listId -> actions.toListDetail(listId) },
                     onUiEvent = onUiEvent
@@ -184,8 +184,12 @@ fun TeamMaravillaNavHost(
                 )
             }
 
-            composable(NavRoute.Recipes.route) {
+            composable(NavRoute.Recipes.route, arguments = listOf(navArgument("favorites") {
+                type = NavType.BoolType
+                defaultValue = false
+            })) { entry ->
                 Recipes(
+                    initiallyShowFavorites = entry.arguments?.getBoolean("favorites") == true,
                     onBack = { actions.up() },
                     onRecipeClick = { id -> actions.toRecipesDetail(id) }
                 )

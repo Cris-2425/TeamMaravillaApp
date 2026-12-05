@@ -106,7 +106,7 @@
     <string name="list_detail_empty_subtitle">Create new list for start to add products</string>
     <string name="list_detail_current_products_title">Products in list</string>
     <string name="list_detail_no_products">Still there is no products</string>
-    <string name="list_detail_recent_used_title">Used recently</string>
+    <string name="list_detail_recent_used_title">Suggested products</string>
     <string name="list_detail_search_placeholder">Search product…</string>
     <string name="list_detail_search_loading">Loading catalog…</string>
     <string name="list_detail_search_no_results">No results</string>
@@ -391,4 +391,5 @@
     <string name="backend_auth_server">No se pudo completar la operación. Inténtalo de nuevo.</string>
     <string name="backend_auth_storage">No se pudo guardar la sesión de forma segura.</string>
     <string name="backend_registered">Cuenta creada. Inicia sesión con tus credenciales.</string>
+    <string name="catalog_refresh_failed">Could not refresh the catalog. Stored products are still available.</string>
 </resources>

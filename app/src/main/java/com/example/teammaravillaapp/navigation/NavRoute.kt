@@ -45,7 +45,9 @@ sealed class NavRoute(val route: String) {
     }
 
     /** Listado de recetas. */
-    data object Recipes : NavRoute("recipes")
+    data object Recipes : NavRoute("recipes?favorites={favorites}") {
+        fun createRoute(favorites: Boolean = false) = "recipes?favorites=$favorites"
+    }
 
     /**
      * Detalle de receta.

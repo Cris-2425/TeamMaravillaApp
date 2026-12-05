@@ -29,7 +29,7 @@ object SuggestedListData {
         SuggestedList(
             name = "BBQ sábado",
             imageRes = R.drawable.fondo_bbq,
-            productIds = listOf("carne_picada", "chorizo", "pan", "cocacola")
+            productIds = listOf("carne_picada", "chorizo", "pan", "coca_cola")
         )
     )
 }

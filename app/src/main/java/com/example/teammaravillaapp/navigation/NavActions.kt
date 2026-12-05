@@ -61,7 +61,7 @@ class NavActions(private val navController: NavHostController) {
     fun toListDetail(listId: String) =
         navigate(NavRoute.ListDetail.createRoute(listId))
 
-    fun toRecipes() = navigate(NavRoute.Recipes.route)
+    fun toRecipes() = navigate(NavRoute.Recipes.createRoute())
 
     fun toRecipesDetail(recipeId: Int) =
         navigate(NavRoute.RecipesDetail.createRoute(recipeId))
@@ -99,7 +99,7 @@ class NavActions(private val navController: NavHostController) {
         restoreState = true
     }
 
-    fun toRecipesSingleTop() = navigate(NavRoute.Recipes.route) {
+    fun toRecipesSingleTop(favorites: Boolean = false) = navigate(NavRoute.Recipes.createRoute(favorites)) {
         popUpTo(NavRoute.Home.route) { saveState = true }
         launchSingleTop = true
         restoreState = true
