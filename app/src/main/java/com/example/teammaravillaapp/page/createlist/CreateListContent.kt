@@ -1,6 +1,5 @@
 package com.example.teammaravillaapp.page.createlist
 
-import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,7 +25,6 @@ import com.example.teammaravillaapp.component.SuggestedListSection
 import com.example.teammaravillaapp.data.seed.ListBackgrounds
 import com.example.teammaravillaapp.data.seed.SuggestedListData
 import com.example.teammaravillaapp.model.ListBackground
-import com.example.teammaravillaapp.util.TAG_GLOBAL
 
 /**
  * UI pura de la pantalla **CreateList**.
@@ -80,7 +78,6 @@ fun CreateListContent(
                     value = uiState.name,
                     onValueChange = {
                         onNameChange(it)
-                        Log.d(TAG_GLOBAL, "CreateList → Name='$it'")
                     },
                     placeholder = { Text(stringResource(R.string.create_list_name_placeholder)) },
                     modifier = Modifier.fillMaxWidth(),
@@ -116,7 +113,6 @@ fun CreateListContent(
 
                 SuggestedListSection(items = SuggestedListData.items) { picked ->
                     onSuggestedPick(picked.name, picked.productIds)
-                    Log.d(TAG_GLOBAL, "CreateList → Suggested='${picked.name}' (ids=${picked.productIds.size})")
                 }
 
                 Spacer(Modifier.weight(1f))
@@ -129,7 +125,6 @@ fun CreateListContent(
                 ) {
                     OutlinedButton(
                         onClick = {
-                            Log.d(TAG_GLOBAL, "CreateList → Cancel")
                             onBack()
                         },
                         modifier = Modifier.weight(1f),
@@ -138,7 +133,6 @@ fun CreateListContent(
 
                     Button(
                         onClick = {
-                            Log.d(TAG_GLOBAL, "CreateList → Save")
                             onSave()
                         },
                         modifier = Modifier.weight(1f),

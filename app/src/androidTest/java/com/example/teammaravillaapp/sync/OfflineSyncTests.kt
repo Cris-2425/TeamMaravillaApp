@@ -11,6 +11,10 @@ import com.example.teammaravillaapp.data.session.*
 import com.example.teammaravillaapp.data.sync.*
 import com.example.teammaravillaapp.model.*
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.*
@@ -81,8 +85,8 @@ class OfflineSyncTests {
             override suspend fun delete(lease:SessionLease,id:Int) {check("favoriteDelete");stars[lease.ownerId]?.remove(id);Unit}
         }
     }
-    private inner class Fixture(val db:AppDatabase) {
-        val session=Session(a);val server=Server();val accounts=AccountStore(db)
+    private inner class Fixture(val db:AppDatabase, val server: Server = Server()) {
+        val session=Session(a);val accounts=AccountStore(db)
         val lists=RoomListsRepository(db);val favorites=RoomFavoritesRepository(db)
         val engine=SyncEngine(db,server.lists,session,server.favorites)
         suspend fun create()=lists.add(UserList(name="Compra",background=ListBackground.FONDO1,productIds=emptyList()))
@@ -220,5 +224,55 @@ class OfflineSyncTests {
             assertEquals(id,db.syncDao().pending(a).single().resourceId)
             val f=Fixture(db);assertEquals(SyncResult.DONE,f.sync());assertTrue(f.server.rows.containsKey(a to id))
         } finally {db.close();context.deleteDatabase(name)}
+    }
+
+    @Test fun cancellingSyncResetsStatusAndKeepsPendingOperation() = test {
+        create()
+        val entered = CompletableDeferred<Unit>()
+        server.before = { entered.complete(Unit); awaitCancellation() }
+        val job = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.currentCoroutineContext()).launch { sync() }
+        entered.await()
+        assertEquals(SyncResult.RUNNING, engine.status.value)
+        job.cancelAndJoin()
+        assertEquals(SyncResult.IDLE, engine.status.value)
+        assertTrue(db.syncDao().pending(a).isNotEmpty())
+        server.before = null
+        assertEquals(SyncResult.DONE, sync())
+    }
+
+    @Test fun cancellationOfOldAccountCannotOverwriteLaterExecutionState() = test {
+        create()
+        val entered = CompletableDeferred<Unit>()
+        server.before = { entered.complete(Unit); awaitCancellation() }
+        val job = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.currentCoroutineContext()).launch { sync() }
+        entered.await()
+        accounts.activate(b); session.lease = SessionLease(b,"new",2)
+        job.cancelAndJoin(); server.before = null
+        assertEquals(SyncResult.DONE, engine.synchronize(b))
+        assertEquals(SyncResult.DONE, engine.status.value)
+        assertTrue(db.syncDao().pending(a).isNotEmpty())
+    }
+
+    // Characterization, not a guarantee of conflict resolution between installations.
+    @Test fun twoInstallationsDemonstrateSnapshotOverwriteLimitation() = test {
+        val id = create(); sync()
+        val secondDb = Room.inMemoryDatabaseBuilder(context,AppDatabase::class.java).build()
+        try {
+            val second = Fixture(secondDb, server); second.accounts.activate(a); second.sync()
+            lists.addItem(id,"pan"); sync()
+            second.lists.addItem(id,"leche_entera"); second.sync()
+            assertEquals(listOf("leche_entera"),server.rows[a to id]!!.items.map { it.productId })
+        } finally { secondDb.close() }
+    }
+
+    @Test fun twoInstallationsDemonstrateRecreationAfterRemoteDeletion() = test {
+        val id = create(); sync()
+        val secondDb = Room.inMemoryDatabaseBuilder(context,AppDatabase::class.java).build()
+        try {
+            val second = Fixture(secondDb, server); second.accounts.activate(a); second.sync()
+            lists.deleteById(id); sync()
+            second.lists.rename(id,"Offline edit"); second.sync()
+            assertEquals("Offline edit",server.rows[a to id]!!.name)
+        } finally { secondDb.close() }
     }
 }

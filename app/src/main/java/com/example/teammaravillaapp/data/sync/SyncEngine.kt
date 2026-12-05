@@ -36,17 +36,24 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
         sessions.awaitSession()
         val lease = sessions.capture(owner) ?: return@withLock SyncResult.AUTH_REQUIRED
         _status.value = SyncResult.RUNNING
-        val result = try { run(lease) }
-        catch (e: CancellationException) { throw e }
-        catch (_: StaleSync) { SyncResult.AUTH_REQUIRED }
-        catch (e: HttpException) { if (e.code() == 401) { sessions.reject(lease); SyncResult.AUTH_REQUIRED }
-            else if (temporary(e.code())) SyncResult.RETRY else SyncResult.BLOCKED }
-        catch (_: IOException) { if (sessions.accepts(lease)) SyncResult.RETRY else SyncResult.AUTH_REQUIRED }
-        catch (_: IllegalArgumentException) { SyncResult.BLOCKED }
-        // No publicar el resultado de una cuenta anterior sobre una nueva sesión.
-        if (sessions.accepts(lease)) _status.value = result else _status.value = SyncResult.IDLE
-        result
+        try {
+            val result = try { run(lease) }
+            catch (e: CancellationException) { throw e }
+            catch (_: StaleSync) { SyncResult.AUTH_REQUIRED }
+            catch (e: HttpException) {
+                if (e.code() == 401) { sessions.reject(lease); SyncResult.AUTH_REQUIRED }
+                else if (temporary(e.code())) SyncResult.RETRY else SyncResult.BLOCKED
+            }
+            catch (_: IOException) { if (sessions.accepts(lease)) SyncResult.RETRY else SyncResult.AUTH_REQUIRED }
+            catch (_: IllegalArgumentException) { SyncResult.BLOCKED }
+            _status.value = if (sessions.accepts(lease)) result else SyncResult.IDLE
+            result
+        } finally {
+            // Still under mutex: a later execution cannot have published its state yet.
+            if (_status.value == SyncResult.RUNNING) _status.value = SyncResult.IDLE
+        }
     }
+
     private suspend fun run(lease: SessionLease): SyncResult {
         active(lease)
         for (op in dao.pending(lease.ownerId)) {
