@@ -12,9 +12,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,8 +23,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.component.FilterRecipes
+import com.example.teammaravillaapp.component.ForestEmpty
+import com.example.teammaravillaapp.component.ForestScene
 import com.example.teammaravillaapp.component.GeneralBackground
 import com.example.teammaravillaapp.component.RecipeCard
+import com.example.teammaravillaapp.component.resource
 import com.example.teammaravillaapp.model.Product
 import com.example.teammaravillaapp.model.ProductCategory
 import com.example.teammaravillaapp.model.Recipe
@@ -79,7 +82,7 @@ fun RecipesContent(
     onBack: () -> Unit
 ) {
     Box(Modifier.fillMaxSize()) {
-        GeneralBackground(overlayAlpha = 0.20f) {
+        GeneralBackground(bgRes = if (uiState.showMine) ForestScene.FAVORITES.resource() else ForestScene.RECIPES.resource()) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -115,23 +118,15 @@ fun RecipesContent(
                 when {
                     uiState.isLoading -> {
                         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text(
-                                text = stringResource(R.string.common_loading),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                            CircularProgressIndicator()
                         }
                     }
 
                     uiState.isEmpty -> {
                         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text(
-                                text = if (uiState.showMine)
-                                    stringResource(R.string.recipes_empty_mine)
-                                else
-                                    stringResource(R.string.recipes_empty_all),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            ForestEmpty(
+                                title = stringResource(if (uiState.showMine) R.string.recipes_empty_mine else R.string.recipes_empty_all),
+                                image = if (uiState.showMine) R.drawable.cupito_favorite else R.drawable.cupito_empty
                             )
                         }
                     }

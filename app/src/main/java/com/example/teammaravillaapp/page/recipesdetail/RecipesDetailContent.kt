@@ -2,7 +2,6 @@ package com.example.teammaravillaapp.page.recipesdetail
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,8 +37,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.teammaravillaapp.R
+import com.example.teammaravillaapp.component.ForestScene
 import com.example.teammaravillaapp.component.GeneralBackground
 import com.example.teammaravillaapp.component.ProductBubble
+import com.example.teammaravillaapp.component.resource
 import com.example.teammaravillaapp.model.Recipe
 
 /**
@@ -75,7 +76,7 @@ fun RecipesDetailContent(
     onBack: () -> Unit
 ) {
     Box(Modifier.fillMaxSize()) {
-        GeneralBackground(overlayAlpha = 0.20f) {
+        GeneralBackground(bgRes = ForestScene.RECIPES.resource()) {
 
             when {
                 uiState.isLoading -> {
@@ -132,9 +133,9 @@ fun RecipesDetailContent(
                                     ) {
                                         Text(
                                             text = recipe.title,
-                                            style = MaterialTheme.typography.titleMedium,
+                                            style = MaterialTheme.typography.headlineSmall,
                                             modifier = Modifier.weight(1f),
-                                            maxLines = 1
+                                            maxLines = 4
                                         )
 
                                         IconButton(onClick = onToggleFavorite) {
@@ -143,7 +144,7 @@ fun RecipesDetailContent(
                                                     Icons.Filled.Favorite
                                                 else
                                                     Icons.Outlined.FavoriteBorder,
-                                                contentDescription = null,
+                                                contentDescription = stringResource(if (uiState.isFavorite) R.string.recipe_favorite_remove_cd else R.string.recipe_favorite_add_cd),
                                                 tint = if (uiState.isFavorite)
                                                     MaterialTheme.colorScheme.primary
                                                 else
@@ -169,7 +170,7 @@ fun RecipesDetailContent(
                                         placeholder = fallback,
                                         error = fallback,
                                         contentDescription = stringResource(R.string.recipe_image_content_description),
-                                        modifier = Modifier.fillMaxWidth().height(190.dp).clip(MaterialTheme.shapes.extraLarge),
+                                        modifier = Modifier.fillMaxWidth().height(230.dp).clip(MaterialTheme.shapes.extraLarge),
                                         contentScale = ContentScale.Crop
                                     )
                                 } else if (img != null && img != 0) {
@@ -178,16 +179,15 @@ fun RecipesDetailContent(
                                         contentDescription = stringResource(R.string.recipe_image_content_description),
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .height(190.dp)
-                                            .clip(MaterialTheme.shapes.extraLarge)
-                                            .clickable { },
+                                            .height(230.dp)
+                                            .clip(MaterialTheme.shapes.extraLarge),
                                         contentScale = ContentScale.Crop
                                     )
                                 } else {
                                     Box(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .height(190.dp)
+                                            .height(230.dp)
                                             .clip(MaterialTheme.shapes.extraLarge)
                                             .background(MaterialTheme.colorScheme.secondaryContainer),
                                         contentAlignment = Alignment.Center

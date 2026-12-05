@@ -1,6 +1,7 @@
 package com.example.teammaravillaapp.page.camera
 
 import android.net.Uri
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.component.GeneralBackground
+import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
 /**
  * Pantalla de cámara (UI pura / capa de **presentación**).
@@ -120,7 +122,8 @@ fun CameraContent(
 
     val back = stringResource(R.string.common_back)
 
-    GeneralBackground(overlayAlpha = 0.18f) {
+    TeamMaravillaAppTheme(darkTheme = true) {
+    GeneralBackground(overlayAlpha = 1f, showTopHalo = false) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -200,7 +203,9 @@ fun CameraContent(
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .fillMaxWidth()
-                        .padding(16.dp),
+                        .padding(12.dp)
+                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.96f), MaterialTheme.shapes.large)
+                        .padding(8.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Row(
@@ -258,5 +263,6 @@ fun CameraContent(
 
             OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text(back) }
         }
+    }
     }
 }

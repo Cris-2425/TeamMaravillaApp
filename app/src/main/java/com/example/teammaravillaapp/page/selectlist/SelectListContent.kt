@@ -24,8 +24,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
+import com.example.teammaravillaapp.component.ForestScene
 import com.example.teammaravillaapp.component.GeneralBackground
 import com.example.teammaravillaapp.component.Title
+import com.example.teammaravillaapp.component.resource
 
 /**
  * UI pura de la pantalla “Seleccionar lista”.
@@ -64,7 +66,7 @@ fun SelectListContent(
     onListClick: (String) -> Unit
 ) {
     Box(Modifier.fillMaxSize()) {
-        GeneralBackground(overlayAlpha = 0.20f) {
+        GeneralBackground(bgRes = ForestScene.LISTS.resource()) {
 
             when {
                 uiState.isLoading -> {
@@ -109,7 +111,7 @@ fun SelectListContent(
                         Text(
                             text = stringResource(R.string.select_list_subtitle, recipe.title),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = MaterialTheme.colorScheme.onBackground
                         )
 
                         Spacer(Modifier.height(14.dp))
@@ -167,7 +169,7 @@ fun SelectListContent(
                                                             list.productIds.size
                                                         ),
                                                         style = MaterialTheme.typography.bodySmall,
-                                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                        color = MaterialTheme.colorScheme.onBackground
                                                     )
                                                 }
                                             }
@@ -179,7 +181,6 @@ fun SelectListContent(
                     }
                 }
             }
-            // Box(Modifier.align(Alignment.BottomStart)) { BackButton(onClick = onBack) }
         }
     }
 }

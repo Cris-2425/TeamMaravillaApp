@@ -296,8 +296,8 @@
     <string name="settings_theme_title">Tema</string>
     <string name="settings_theme_subtitle">Elige si la app sigue al sistema o fuerza claro/oscuro</string>
     <string name="settings_theme_system">Automático (Sistema)</string>
-    <string name="settings_theme_light">Claro</string>
-    <string name="settings_theme_dark">Oscuro</string>
+    <string name="settings_theme_light">Forest Day · Claro</string>
+    <string name="settings_theme_dark">Forest Night · Oscuro</string>
 
     <!-- ******************************************************************************* -->
     <!-- Package component -->

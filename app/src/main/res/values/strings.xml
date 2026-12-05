@@ -290,8 +290,8 @@
     <string name="settings_theme_title">Theme</string>
     <string name="settings_theme_subtitle">Choose whether the app follows the system or forces light/dark</string>
     <string name="settings_theme_system">Automatic (System)</string>
-    <string name="settings_theme_light">Light</string>
-    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_light">Forest Day · Light</string>
+    <string name="settings_theme_dark">Forest Night · Dark</string>
 
     <!-- ******************************************************************************* -->
     <!-- Package component -->

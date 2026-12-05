@@ -28,6 +28,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -84,6 +85,7 @@ fun RegisterContent(
                     Text(stringResource(R.string.register_subtitle), style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                     OutlinedTextField(
+                        colors = OutlinedTextFieldDefaults.colors(unfocusedBorderColor = MaterialTheme.colorScheme.onSurfaceVariant),
                         value = uiState.username, onValueChange = onUsernameChange,
                         label = { Text(stringResource(R.string.register_username)) },
                         modifier = Modifier.fillMaxWidth(), singleLine = true, enabled = !uiState.isLoading,
@@ -91,6 +93,7 @@ fun RegisterContent(
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next)
                     )
                 OutlinedTextField(
+                        colors = OutlinedTextFieldDefaults.colors(unfocusedBorderColor = MaterialTheme.colorScheme.onSurfaceVariant),
                     value = uiState.email, onValueChange = onEmailChange,
                     label = { Text(stringResource(R.string.register_email)) },
                     modifier = Modifier.fillMaxWidth(), singleLine = true, enabled = !uiState.isLoading,
@@ -98,6 +101,7 @@ fun RegisterContent(
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next)
                 )
                     OutlinedTextField(
+                        colors = OutlinedTextFieldDefaults.colors(unfocusedBorderColor = MaterialTheme.colorScheme.onSurfaceVariant),
                         value = uiState.password, onValueChange = onPasswordChange,
                         label = { Text(stringResource(R.string.register_password)) },
                         modifier = Modifier.fillMaxWidth(), singleLine = true, enabled = !uiState.isLoading,

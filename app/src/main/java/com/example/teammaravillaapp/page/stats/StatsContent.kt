@@ -22,8 +22,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.teammaravillaapp.R
+import com.example.teammaravillaapp.component.ForestScene
 import com.example.teammaravillaapp.component.GeneralBackground
 import com.example.teammaravillaapp.component.SectionCard
+import com.example.teammaravillaapp.component.resource
 import com.example.teammaravillaapp.page.stats.component.StatTile
 import com.example.teammaravillaapp.page.stats.component.TopProductRow
 import kotlinx.coroutines.flow.StateFlow
@@ -74,7 +76,7 @@ fun StatsContent(
     val state by uiState.collectAsStateWithLifecycle()
 
     Box(Modifier.fillMaxSize()) {
-        GeneralBackground(overlayAlpha = 0.20f) {
+        GeneralBackground(bgRes = ForestScene.STATISTICS.resource()) {
 
             LazyColumn(
                 modifier = Modifier
@@ -88,7 +90,7 @@ fun StatsContent(
                     Text(
                         text = stringResource(R.string.stats_subtitle),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onBackground
                     )
                 }
 
@@ -99,7 +101,7 @@ fun StatsContent(
                                 Text(
                                     text = stringResource(R.string.common_loading),
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    color = MaterialTheme.colorScheme.onBackground
                                 )
                             }
                         }
@@ -109,13 +111,13 @@ fun StatsContent(
                                 Text(
                                     text = stringResource(R.string.stats_error_generic),
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    color = MaterialTheme.colorScheme.onBackground
                                 )
                                 Spacer(Modifier.height(10.dp))
                                 Text(
                                     text = state.error?.message.orEmpty(),
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    color = MaterialTheme.colorScheme.onBackground,
                                     maxLines = 2,
                                     overflow = TextOverflow.Ellipsis
                                 )
@@ -230,7 +232,7 @@ fun StatsContent(
                             Text(
                                 text = stringResource(R.string.stats_top_products_empty),
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                color = MaterialTheme.colorScheme.onBackground
                             )
                         } else {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

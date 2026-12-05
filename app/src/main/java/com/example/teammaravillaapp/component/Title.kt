@@ -1,7 +1,5 @@
 package com.example.teammaravillaapp.component
 
-import com.example.teammaravillaapp.ui.theme.LocalForestDark
-
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -18,6 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
+import com.example.teammaravillaapp.ui.theme.LocalForestDark
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
 /**

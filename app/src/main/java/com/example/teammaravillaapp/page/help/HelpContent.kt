@@ -20,6 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
+import com.example.teammaravillaapp.component.ForestBrand
 import com.example.teammaravillaapp.component.GeneralBackground
 import com.example.teammaravillaapp.page.help.component.FaqItem
 import com.example.teammaravillaapp.page.help.component.HelpCard
@@ -56,7 +57,7 @@ fun HelpContent(
     onOpenManual: () -> Unit,
     onBack: () -> Unit
 ) {
-    GeneralBackground(overlayAlpha = 0.20f) {
+    GeneralBackground(overlayAlpha = 1f, showTopHalo = false) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -64,6 +65,7 @@ fun HelpContent(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            ForestBrand()
             Spacer(Modifier.height(12.dp))
 
             Text(
@@ -139,7 +141,6 @@ fun HelpContent(
                     Text(stringResource(R.string.help_manual_button))
                 }
             }
-            //Spacer(Modifier.height(70.dp))
         }
     }
 }

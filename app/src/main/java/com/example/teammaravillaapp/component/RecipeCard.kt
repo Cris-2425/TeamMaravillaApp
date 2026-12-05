@@ -1,5 +1,6 @@
 package com.example.teammaravillaapp.component
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -87,8 +89,9 @@ fun RecipeCard(
 
     Surface(
         shape = RoundedCornerShape(22.dp),
-        color = cs.secondary,
-        contentColor = cs.onSecondary,
+        color = cs.surface.copy(alpha = 0.96f),
+        contentColor = cs.onSurface,
+        border = BorderStroke(1.dp, cs.outline),
         modifier = modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
@@ -97,11 +100,11 @@ fun RecipeCard(
 
             // Header
             Surface(
-                shape = RoundedCornerShape(50),
+                shape = MaterialTheme.shapes.medium,
                 color = cs.surface,
                 contentColor = cs.onSurface
             ) {
-                androidx.compose.foundation.layout.Row(
+                Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
                     modifier = Modifier
@@ -110,11 +113,11 @@ fun RecipeCard(
                 ) {
                     Text(
                         text = recipe.title,
-                        style = MaterialTheme.typography.titleSmall,
+                        style = MaterialTheme.typography.titleLarge,
                         modifier = Modifier
                             .weight(1f)
                             .padding(start = 8.dp),
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Start
                     )
 
                     IconButton(onClick = onToggleFavorite) {
@@ -141,10 +144,10 @@ fun RecipeCard(
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(140.dp)
+                            .height(200.dp)
                             .clip(imageShape),
-                        placeholder = painterResource(R.drawable.logo),
-                        error = painterResource(R.drawable.logo)
+                        placeholder = painterResource(R.drawable.michi_symbol_day),
+                        error = painterResource(R.drawable.michi_symbol_day)
                     )
                 }
 
@@ -154,7 +157,7 @@ fun RecipeCard(
                         contentDescription = null,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(140.dp)
+                            .height(200.dp)
                             .clip(imageShape),
                         contentScale = ContentScale.Crop
                     )
@@ -164,7 +167,7 @@ fun RecipeCard(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(140.dp)
+                            .height(200.dp)
                             .clip(imageShape)
                             .background(cs.surfaceVariant),
                         contentAlignment = Alignment.Center
@@ -183,7 +186,7 @@ fun RecipeCard(
             Text(
                 text = ingredientsTitle,
                 style = MaterialTheme.typography.titleSmall,
-                color = cs.onSecondary
+                color = cs.onSurface
             )
 
             Spacer(Modifier.height(6.dp))
@@ -192,7 +195,7 @@ fun RecipeCard(
                 Text(
                     text = noIngredientsText,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = cs.onSecondary
+                    color = cs.onSurface
                 )
             } else {
                 FlowRow(

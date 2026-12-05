@@ -28,6 +28,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -83,6 +84,7 @@ fun LoginContent(
                     Text(stringResource(R.string.login_subtitle), style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                     OutlinedTextField(
+                        colors = OutlinedTextFieldDefaults.colors(unfocusedBorderColor = MaterialTheme.colorScheme.onSurfaceVariant),
                         value = uiState.username, onValueChange = onUsernameChange,
                         label = { Text(stringResource(R.string.login_username_placeholder)) },
                         modifier = Modifier.fillMaxWidth(), singleLine = true, enabled = !uiState.isLoading,
@@ -90,6 +92,7 @@ fun LoginContent(
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next)
                     )
                     OutlinedTextField(
+                        colors = OutlinedTextFieldDefaults.colors(unfocusedBorderColor = MaterialTheme.colorScheme.onSurfaceVariant),
                         value = uiState.password, onValueChange = onPasswordChange,
                         label = { Text(stringResource(R.string.login_password_placeholder)) },
                         modifier = Modifier.fillMaxWidth(), singleLine = true, enabled = !uiState.isLoading,
