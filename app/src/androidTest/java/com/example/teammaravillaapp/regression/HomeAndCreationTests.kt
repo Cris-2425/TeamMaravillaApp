@@ -25,6 +25,11 @@ class HomeAndCreationTests {
 
     @Test fun deletingThroughHomePersistsAcrossAccountAndScreenRecreation() {
         RegressionFixture().use { f ->
+            val otherOwner = java.util.UUID.randomUUID().toString()
+            val otherId = runBlocking {
+                f.accounts.activate(otherOwner)
+                f.lists.add(UserList(name="Other account", background=ListBackground.FONDO1))
+            }
             val id = runBlocking {
                 f.accounts.activate(f.owner)
                 f.lists.add(UserList(name = "Delete from actual Home", background = ListBackground.FONDO1, productIds = listOf("pan")))
@@ -46,6 +51,9 @@ class HomeAndCreationTests {
                     assertTrue(f.db.syncDao().pending(f.owner).any { it.resourceId == id && it.deleted })
                     assertTrue(f.db.listsDao().getItems(id).isEmpty())
                     f.accounts.activate(null)
+                    f.accounts.activate(otherOwner)
+                    assertNotNull(f.local.get(otherId))
+                    assertNull(f.local.get(id))
                     f.accounts.activate(f.owner)
                 }
                 compose.runOnIdle { current = vm(); generation.intValue++ }

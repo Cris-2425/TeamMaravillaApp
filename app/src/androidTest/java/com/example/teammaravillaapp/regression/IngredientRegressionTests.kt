@@ -55,8 +55,12 @@ class IngredientRegressionTests {
                 override suspend fun seedIfEmpty() = Unit
             }
             var fail = false
+            var gate = CompletableDeferred<Unit>()
+            var entered = CompletableDeferred<Unit>()
             val repo = object : ListsRepository by f.lists {
                 override suspend fun addProductIds(id: String, productIds: List<String>): Boolean {
+                    entered.complete(Unit)
+                    gate.await()
                     if (fail) error("controlled")
                     return f.lists.addProductIds(id, productIds)
                 }
@@ -74,9 +78,12 @@ class IngredientRegressionTests {
                 var navigations = 0
                 for (throwError in listOf(false,true)) {
                     fail = throwError
+                    gate = CompletableDeferred()
+                    entered = CompletableDeferred()
                     instrumentation.runOnMainSync { vm.onListClicked("missing") { navigations++ } }
-                    instrumentation.waitForIdleSync()
-                    withTimeout(5_000) { while(vm.uiState.value.isSaving) delay(10) }
+                    withTimeout(5_000) { entered.await(); vm.uiState.first { it.isSaving } }
+                    gate.complete(Unit)
+                    withTimeout(5_000) { vm.uiState.first { !it.isSaving } }
                     assertEquals(0,navigations)
                 }
                 fail = false
