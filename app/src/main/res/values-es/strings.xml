@@ -230,18 +230,18 @@
 
     <!-- Stats -->
     <string name="stats_title">Estadísticas</string>
-    <string name="stats_subtitle">Resumen de tu actividad en la aplicación</string>
+    <string name="stats_subtitle">Listas actuales y catálogo. Se cuentan entradas de producto, no cantidades ni compras históricas.</string>
     <string name="stats_totals">Totales</string>
-    <string name="stats_lists">Listas</string>
+    <string name="stats_lists">Listas existentes</string>
     <string name="stats_products">Productos</string>
     <string name="stats_recipes">Recetas</string>
     <string name="stats_favorites">Favoritos</string>
-    <string name="stats_items_total">Productos en la lista</string>
-    <string name="stats_items_checked">Comprados</string>
+    <string name="stats_items_total">Entradas en listas</string>
+    <string name="stats_items_checked">Marcadas ahora</string>
     <string name="stats_last7_title">Últimos 7 días</string>
-    <string name="stats_lists_created">Listas creadas</string>
-    <string name="stats_items_added">Productos añadidos</string>
-    <string name="stats_top_products">Principales productos</string>
+    <string name="stats_lists_created">Listas existentes creadas</string>
+    <string name="stats_items_added">Entradas que permanecen</string>
+    <string name="stats_top_products">Productos en más listas</string>
     <string name="stats_top_products_empty">Todavía no has añadidos productos a ninguna lista</string>
     <string name="stats_error_generic">No se pudieron cargar las estadísticas</string>
 
@@ -385,7 +385,7 @@
     <string name="rename_list_placeholder">Nombre de la lista</string>
     <string name="swipe_action_rename">Renombrar</string>
     <string name="swipe_action_delete">Borrar</string>
-    <string name="stats_times_format">×%1$d</string>
+    <string name="stats_times_format">En %1$d listas</string>
     <string name="backend_auth_validation">Usuario: 3–30 letras, números, punto, guion o guion bajo. Correo válido. Contraseña de registro: mínimo 12 caracteres y máximo 72 bytes UTF-8.</string>
     <string name="backend_auth_duplicate">El usuario o el correo ya está registrado.</string>
     <string name="backend_auth_server">No se pudo completar la operación. Inténtalo de nuevo.</string>

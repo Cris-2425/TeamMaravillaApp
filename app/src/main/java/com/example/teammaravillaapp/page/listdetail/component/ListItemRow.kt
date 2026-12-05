@@ -6,6 +6,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.ui.res.stringResource
+import com.example.teammaravillaapp.R
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -131,6 +137,10 @@ internal fun ListItemRow(
                         modifier = Modifier.weight(1f),
                         maxLines = 1
                     )
+
+                    IconButton(onClick = { onRemove(pid) }) {
+                        Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.swipe_action_delete))
+                    }
 
                     QuantityControls(
                         quantity = item.quantity,

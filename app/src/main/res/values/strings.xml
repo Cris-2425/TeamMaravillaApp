@@ -223,21 +223,21 @@
 
     <!-- Stats -->
     <string name="stats_title">Statist</string>
-    <string name="stats_subtitle">Summary of your activity in the app</string>
+    <string name="stats_subtitle">Current lists and catalog. Item counts are product entries, not quantities or purchase history.</string>
     <string name="stats_totals">Totals</string>
-    <string name="stats_lists">Lists</string>
+    <string name="stats_lists">Existing lists</string>
     <string name="stats_products">Products</string>
     <string name="stats_recipes">Recipes</string>
     <string name="stats_favorites">Favorites</string>
-    <string name="stats_items_total">Items in lists</string>
-    <string name="stats_items_checked">Purchased</string>
+    <string name="stats_items_total">Product entries</string>
+    <string name="stats_items_checked">Currently checked</string>
     <string name="stats_last7_title">Last 7 days</string>
-    <string name="stats_lists_created">Created lists</string>
-    <string name="stats_items_added">Items added</string>
-    <string name="stats_top_products">Top products</string>
+    <string name="stats_lists_created">Existing lists created</string>
+    <string name="stats_items_added">Remaining entries added</string>
+    <string name="stats_top_products">Products in more lists</string>
     <string name="stats_top_products_empty">You haven\'t added any products to any list yet</string>
     <string name="stats_error_generic">Could not load stats</string>
-    <string name="stats_times_format">×%1$d</string>
+    <string name="stats_times_format">In %1$d lists</string>
 
     <!-- Help -->
     <string name="help_title">Help</string>

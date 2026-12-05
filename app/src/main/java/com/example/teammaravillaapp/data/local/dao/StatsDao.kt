@@ -50,7 +50,7 @@ interface StatsDao {
         FROM list_items li
         JOIN products p ON p.id = li.productId WHERE li.listId IN (SELECT id FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1))
         GROUP BY li.productId
-        ORDER BY times DESC
+        ORDER BY times DESC, p.name ASC, li.productId ASC
         LIMIT 5
     """)
     suspend fun topProducts(): List<TopProductRow>
