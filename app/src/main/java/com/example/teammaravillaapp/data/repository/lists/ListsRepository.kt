@@ -21,6 +21,9 @@ import kotlinx.coroutines.flow.Flow
  * - Sincronización remota (best-effort)
  */
 interface ListsRepository {
+    /** Union within the owner transaction; false means the list no longer exists. */
+    suspend fun addProductIds(id: String, productIds: List<String>): Boolean
+
 
     /**
      * Flujo reactivo de listas de usuario.

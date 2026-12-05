@@ -40,6 +40,22 @@ class RoomListsRepository @Inject constructor(private val db: AppDatabase) {
             LocalChanges.list(db, owner, id)
         }
     }
+    suspend fun addProductIds(id: String, productIds: List<String>): Boolean = owned { owner ->
+        val row = dao.getById(id) ?: return@owned false
+        val existing = dao.getItems(id)
+        val missing = productIds.distinct().filter { candidate -> existing.none { it.productId == candidate } }
+        if (missing.isNotEmpty()) {
+            val now = System.currentTimeMillis()
+            val lastPosition = existing.maxOfOrNull { it.position } ?: -1
+            check(lastPosition.toLong() + missing.size <= Int.MAX_VALUE)
+            missing.forEachIndexed { index, productId ->
+                dao.upsertItem(ListItemEntity(id, productId, now, lastPosition + index + 1))
+            }
+            dao.upsert(row.list.copy(updatedAt = now))
+            LocalChanges.list(db, owner, id)
+        }
+        true
+    }
     suspend fun updateProductIds(id: String, productIds: List<String>) = change(id) {
         dao.replaceItemsPreserveMeta(id, productIds, System.currentTimeMillis())
     }

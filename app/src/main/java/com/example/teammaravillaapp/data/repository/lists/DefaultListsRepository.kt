@@ -14,6 +14,7 @@ class DefaultListsRepository @Inject constructor(
     private val accounts: AccountStore,
     private val sync: SyncEngine
 ) : ListsRepository {
+    override suspend fun addProductIds(id: String, productIds: List<String>) = local.addProductIds(id, productIds)
     override fun observeLists() = local.observeLists()
     override suspend fun seedIfEmpty() = Unit
     override suspend fun add(list: UserList) = local.add(list)
