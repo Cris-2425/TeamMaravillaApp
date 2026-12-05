@@ -24,6 +24,7 @@ import com.example.teammaravillaapp.model.Product
  */
 data class CreateListUiState(
     val name: String = "",
+    val isSaving: Boolean = false,
     val selectedBackground: ListBackground = ListBackground.FONDO1,
 
     val isLoadingCatalog: Boolean = false,
@@ -40,4 +41,5 @@ data class CreateListUiState(
      * @return Nombre “trimmed”.
      */
     val trimmedName: String get() = name.trim()
+    val canSave: Boolean get() = trimmedName.length in 1..120 && !isSaving
 }

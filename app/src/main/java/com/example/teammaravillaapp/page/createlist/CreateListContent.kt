@@ -84,7 +84,10 @@ fun CreateListContent(
                     },
                     placeholder = { Text(stringResource(R.string.create_list_name_placeholder)) },
                     modifier = Modifier.fillMaxWidth(),
-                    singleLine = true
+                    singleLine = true,
+                    enabled = !uiState.isSaving,
+                    isError = uiState.trimmedName.length > 120,
+                    supportingText = { Text("${uiState.trimmedName.length}/120") }
                 )
 
                 Spacer(Modifier.height(16.dp))
@@ -129,7 +132,8 @@ fun CreateListContent(
                             Log.d(TAG_GLOBAL, "CreateList → Cancel")
                             onBack()
                         },
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f),
+                        enabled = !uiState.isSaving
                     ) { Text(stringResource(R.string.common_cancel)) }
 
                     Button(
@@ -138,7 +142,7 @@ fun CreateListContent(
                             onSave()
                         },
                         modifier = Modifier.weight(1f),
-                        enabled = uiState.trimmedName.isNotBlank()
+                        enabled = uiState.canSave
                     ) { Text(stringResource(R.string.common_save)) }
                 }
             }

@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 /**
@@ -157,43 +158,28 @@ class CreateListViewModel @Inject constructor(
         }
     }
 
-    /**
-     * Guarda la lista con los datos actuales del estado.
-     *
-     * Validación:
-     * - Si el nombre está vacío tras trim, se notifica con snackbar informativa, pero se deja que
-     *   el repositorio/flujo de UI decida el nombre final (si quieres, puedes normalizar aquí).
-     *
-     * @param onListCreated Callback con el ID resultante de la lista persistida.
-     *                      No debe ser nulo.
-     * @return Unit.
-     *
-     * @throws Exception No se propaga; en caso de error se emite Snackbar genérico.
-     *
-     * Ejemplo:
-     * {@code
-     * vm.save { newId -> navController.navigate("listDetail/$newId") }
-     * }
-     */
     fun save(onListCreated: (String) -> Unit) {
         val state = _uiState.value
-        val name = state.trimmedName
-
-        if (name.isBlank()) {
-            _events.tryEmit(UiEvent.ShowSnackbar(R.string.snackbar_list_name_defaulted))
-        }
-
+        if (!state.canSave) return
+        _uiState.update { it.copy(isSaving = true) }
         val newList = UserList(
             id = "",
-            name = name,
+            name = state.trimmedName,
             background = state.selectedBackground,
             productIds = state.selectedProducts.map { it.id }
         )
-
         viewModelScope.launch {
-            runCatching { listsRepository.add(newList) }
-                .onSuccess { id -> onListCreated(id) }
-                .onFailure { _events.tryEmit(UiEvent.ShowSnackbar(R.string.snackbar_action_failed)) }
+            try {
+                val id = listsRepository.add(newList)
+                // Keep the successful attempt locked until navigation removes this screen.
+                onListCreated(id)
+            } catch (cancelled: CancellationException) {
+                _uiState.update { it.copy(isSaving = false) }
+                throw cancelled
+            } catch (_: Exception) {
+                _uiState.update { it.copy(isSaving = false) }
+                _events.tryEmit(UiEvent.ShowSnackbar(R.string.snackbar_action_failed))
+            }
         }
     }
 }

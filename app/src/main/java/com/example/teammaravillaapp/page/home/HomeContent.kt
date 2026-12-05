@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
@@ -87,7 +88,7 @@ import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
  *   onSearchChange = { vm.onSearchChange(it) },
  *   onNavigateCreateList = { nav.navigate("createList") },
  *   onOpenList = { id -> nav.navigate("listDetail/$id") },
- *   onDelete = { id -> vm.requestDelete(id) },
+ *   onDelete = { id -> vm.commitDelete(id) },
  *   onRename = { id, newName -> vm.renameList(id, newName) }
  * )
  * }
@@ -202,6 +203,7 @@ fun HomeContent(
                                 }
 
                                 SwipeRowActions(
+                                    modifier = Modifier.testTag("home-list-$id"),
                                     rowKey = id,
                                     onEdit = { renameTarget = id to list.name },
                                     onDelete = { onDelete(id) }
