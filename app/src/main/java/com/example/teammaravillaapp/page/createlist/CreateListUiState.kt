@@ -28,7 +28,7 @@ data class CreateListUiState(
     val selectedBackground: ListBackground = ListBackground.FONDO1,
 
     val isLoadingCatalog: Boolean = false,
-    @StringRes val catalogErrorResId: Int? = null,
+    @field:StringRes val catalogErrorResId: Int? = null,
 
     val catalogProducts: List<Product> = emptyList(),
 

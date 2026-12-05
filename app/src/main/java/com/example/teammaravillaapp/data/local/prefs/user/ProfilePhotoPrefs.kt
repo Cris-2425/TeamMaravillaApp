@@ -62,10 +62,10 @@ class ProfilePhotoPrefs @Inject constructor(
         var old: String? = null
         try {
             check(accounts.current() == owner)
-        context.userPrefsDataStore.edit { prefs ->
-            old = prefs[stringPreferencesKey("KEY_PROFILE_PHOTO_" + owner)]
-            prefs[stringPreferencesKey("KEY_PROFILE_PHOTO_" + owner)] = durable.toString()
-        }
+            context.userPrefsDataStore.edit { prefs ->
+                old = prefs[stringPreferencesKey("KEY_PROFILE_PHOTO_" + owner)]
+                prefs[stringPreferencesKey("KEY_PROFILE_PHOTO_" + owner)] = durable.toString()
+            }
         } catch (e: Exception) {
             photos.deleteProfile(owner, durable.toString())
             throw e

@@ -13,7 +13,7 @@ import javax.inject.Singleton
 /**
  * Repositorio encargado de recopilar estadísticas de la aplicación.
  *
- * Combina información de listas, productos, recetas y favoritos usando [StatsDao].
+ * Combina información de listas, productos, recetas y favoritos usando el DAO de estadísticas.
  * Devuelve un snapshot de estadísticas listo para presentar en UI.
  *
  * Ejemplo de uso:

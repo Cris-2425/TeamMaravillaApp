@@ -131,7 +131,6 @@ fun HistoryContent(
                         }
                     }
                 }
-                // TextButton(onClick = onBack) { Text(stringResource(R.string.common_back)) }
             }
         }
     }

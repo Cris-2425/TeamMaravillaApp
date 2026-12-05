@@ -392,4 +392,7 @@
     <string name="backend_auth_storage">No se pudo guardar la sesión de forma segura.</string>
     <string name="backend_registered">Cuenta creada. Inicia sesión con tus credenciales.</string>
     <string name="catalog_refresh_failed">Could not refresh the catalog. Stored products are still available.</string>
+    <string name="manual_previous">Previous</string>
+    <string name="manual_next">Next</string>
+    <string name="manual_load_failed">Could not open the help manual.</string>
 </resources>

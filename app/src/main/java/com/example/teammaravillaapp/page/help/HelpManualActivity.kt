@@ -1,21 +1,25 @@
 package com.example.teammaravillaapp.page.help
 
-import android.graphics.Bitmap
-import android.graphics.pdf.PdfRenderer
 import android.os.Bundle
-import android.os.ParcelFileDescriptor
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import androidx.activity.ComponentActivity
-import java.io.File
+import android.widget.Toast
+import androidx.lifecycle.lifecycleScope
+import com.example.teammaravillaapp.R
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class HelpManualActivity : ComponentActivity() {
 
-    private var pdfRenderer: PdfRenderer? = null
-    private var fileDescriptor: ParcelFileDescriptor? = null
+    private var pageCount = 0
+    private var renderJob: Job? = null
     private var currentPage = 0
 
     private lateinit var imageView: ImageView
@@ -27,18 +31,7 @@ class HelpManualActivity : ComponentActivity() {
 
         actionBar?.hide()
 
-        val file = File(cacheDir, "manual.pdf")
-
-        if (!file.exists()) {
-            assets.open("manual/TeamMaravilla_Manual.pdf").use { input ->
-                file.outputStream().use { output ->
-                    input.copyTo(output)
-                }
-            }
-        }
-
-        fileDescriptor = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
-        pdfRenderer = PdfRenderer(fileDescriptor!!)
+        currentPage = savedInstanceState?.getInt("manualPage") ?: 0
 
         imageView = ImageView(this).apply {
             adjustViewBounds = true
@@ -60,7 +53,7 @@ class HelpManualActivity : ComponentActivity() {
         }
 
         btnPrev = Button(this).apply {
-            text = "Anterior"
+            text = getString(R.string.manual_previous)
             setOnClickListener {
                 if (currentPage > 0) {
                     currentPage--
@@ -70,9 +63,9 @@ class HelpManualActivity : ComponentActivity() {
         }
 
         btnNext = Button(this).apply {
-            text = "Siguiente"
+            text = getString(R.string.manual_next)
             setOnClickListener {
-                if (currentPage < pdfRenderer!!.pageCount - 1) {
+                if (currentPage < pageCount - 1) {
                     currentPage++
                     showPage(currentPage)
                 }
@@ -107,26 +100,39 @@ class HelpManualActivity : ComponentActivity() {
     }
 
     private fun showPage(index: Int) {
-        val page = pdfRenderer!!.openPage(index)
+        renderJob?.cancel()
+        btnPrev.isEnabled = false
+        btnNext.isEnabled = false
+        renderJob = lifecycleScope.launch {
+            var rendered: ManualPdf.Page? = null
+            try {
+                withContext(Dispatchers.IO) { rendered = ManualPdf.render(applicationContext, index) }
+                val page = requireNotNull(rendered)
+                imageView.setImageBitmap(page.bitmap)
+                currentPage = page.index
+                pageCount = page.count
+                rendered = null
+                btnPrev.isEnabled = currentPage > 0
+                btnNext.isEnabled = currentPage < pageCount - 1
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                Toast.makeText(this@HelpManualActivity, R.string.manual_load_failed, Toast.LENGTH_LONG).show()
+            } finally {
+                // Only an unpublished bitmap can be explicitly recycled safely.
+                rendered?.bitmap?.recycle()
+            }
+        }
+    }
 
-        val bitmap = Bitmap.createBitmap(
-            page.width * 2,
-            page.height * 2,
-            Bitmap.Config.ARGB_8888
-        )
-
-        page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
-        page.close()
-
-        imageView.setImageBitmap(bitmap)
-
-        btnPrev.isEnabled = currentPage > 0
-        btnNext.isEnabled = currentPage < pdfRenderer!!.pageCount - 1
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putInt("manualPage", currentPage)
+        super.onSaveInstanceState(outState)
     }
 
     override fun onDestroy() {
-        pdfRenderer?.close()
-        fileDescriptor?.close()
+        renderJob?.cancel()
+        imageView.setImageDrawable(null)
         super.onDestroy()
     }
 }

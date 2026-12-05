@@ -32,7 +32,7 @@ sealed interface UiResult<out T> {
      * @param cause Excepción técnica opcional (logging/diagnóstico).
      */
     data class Error(
-        @StringRes val messageResId: Int,
+        @field:StringRes val messageResId: Int,
         val cause: Throwable? = null
     ) : UiResult<Nothing>
 }

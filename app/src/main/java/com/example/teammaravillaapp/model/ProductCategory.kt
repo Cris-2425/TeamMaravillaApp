@@ -17,7 +17,7 @@ import com.example.teammaravillaapp.R
  *
  * @property labelRes Recurso de texto que describe la categoría para la UI.
  */
-enum class ProductCategory(@StringRes val labelRes: Int) {
+enum class ProductCategory(@field:StringRes val labelRes: Int) {
     FRUITS(R.string.category_fruits),
     VEGETABLES(R.string.category_vegetables),
     DAIRY(R.string.category_dairy),

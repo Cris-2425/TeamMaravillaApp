@@ -17,7 +17,7 @@ import com.example.teammaravillaapp.R
  *
  * @property labelRes Recurso de texto asociado a la lista sugerida (`R.string.*`).
  */
-enum class SuggestedListName(@StringRes val labelRes: Int) {
+enum class SuggestedListName(@field:StringRes val labelRes: Int) {
     SUGGESTED_WEEKLY_SHOP(R.string.suggested_list_weekly_shop),
     SUGGESTED_BBQ(R.string.suggested_list_bbq),
     SUGGESTED_BREAKFAST(R.string.suggested_list_breakfast),
