@@ -1,5 +1,17 @@
 package com.example.teammaravillaapp.page.createlist
 
+import com.example.teammaravillaapp.component.SectionCard
+
+import com.example.teammaravillaapp.component.resource
+
+import com.example.teammaravillaapp.component.ForestScene
+
+import androidx.compose.foundation.layout.imePadding
+
+import androidx.compose.foundation.verticalScroll
+
+import androidx.compose.foundation.rememberScrollState
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -63,17 +75,19 @@ fun CreateListContent(
     onSave: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val backgroundRes = ListBackgrounds.getBackgroundRes(uiState.selectedBackground)
 
     Box(modifier = modifier.fillMaxSize()) {
-        GeneralBackground(bgRes = backgroundRes, overlayAlpha = 0.20f) {
+        GeneralBackground(bgRes = ForestScene.LISTS.resource()) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 16.dp)
+                    .imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)
             ) {
                 Spacer(Modifier.height(18.dp))
 
+                Text(stringResource(R.string.home_quick_new_list), style = MaterialTheme.typography.headlineMedium)
+                Spacer(Modifier.height(16.dp))
+                SectionCard {
                 OutlinedTextField(
                     value = uiState.name,
                     onValueChange = {
@@ -87,8 +101,10 @@ fun CreateListContent(
                     supportingText = { Text("${uiState.trimmedName.length}/120") }
                 )
 
+                }
                 Spacer(Modifier.height(16.dp))
 
+                SectionCard {
                 Text(
                     text = stringResource(R.string.create_list_background_title),
                     style = MaterialTheme.typography.titleMedium
@@ -102,8 +118,10 @@ fun CreateListContent(
                     onSelect = onBackgroundSelect
                 )
 
+                }
                 Spacer(Modifier.height(16.dp))
 
+                SectionCard {
                 Text(
                     text = stringResource(R.string.create_list_suggested_title),
                     style = MaterialTheme.typography.titleMedium
@@ -115,7 +133,8 @@ fun CreateListContent(
                     onSuggestedPick(picked.name, picked.productIds)
                 }
 
-                Spacer(Modifier.weight(1f))
+                }
+                Spacer(Modifier.height(24.dp))
 
                 Row(
                     modifier = Modifier

@@ -1,5 +1,11 @@
 package com.example.teammaravillaapp.page.categoryfilter
 
+import androidx.compose.foundation.layout.heightIn
+
+import androidx.compose.foundation.verticalScroll
+
+import androidx.compose.foundation.rememberScrollState
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -95,6 +101,7 @@ fun CategoryFilterContent(
         Column(
             modifier = Modifier
                 .padding(padding)
+                .verticalScroll(rememberScrollState())
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
@@ -125,6 +132,7 @@ fun CategoryFilterContent(
 
             ProductCategory.entries.forEach { category ->
                 FilterChip(
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     selected = category in uiState.selected,
                     onClick = { onToggle(category) },
                     label = { Text(stringResource(id = category.labelRes)) }

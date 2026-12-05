@@ -1,5 +1,15 @@
 package com.example.teammaravillaapp.component
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+
+import androidx.compose.material.icons.Icons
+
+import androidx.compose.material3.Icon
+
+import androidx.compose.ui.layout.ContentScale
+
+import androidx.compose.foundation.BorderStroke
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -58,8 +68,9 @@ fun ListCard(
             .clip(MaterialTheme.shapes.large)
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(24.dp),
-        color = cs.surfaceContainerLow,
-        tonalElevation = 6.dp
+        color = cs.surface.copy(alpha = 0.96f),
+        tonalElevation = 0.dp,
+        border = BorderStroke(1.dp, cs.outline)
     ) {
         Row(
             modifier = Modifier
@@ -71,15 +82,16 @@ fun ListCard(
             Surface(
                 shape = RoundedCornerShape(16.dp),
                 color = cs.surfaceVariant,
-                modifier = Modifier.size(64.dp),
+                modifier = Modifier.size(72.dp),
                 tonalElevation = 0.dp
             ) {
                 Image(
                     painter = painterResource(id = cardInfo.imageID),
+                    contentScale = ContentScale.Crop,
                     contentDescription = cardInfo.imageDescription,
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(6.dp)
+                        .padding(0.dp)
                 )
             }
 
@@ -88,7 +100,7 @@ fun ListCard(
                     text = cardInfo.title,
                     style = MaterialTheme.typography.titleMedium,
                     color = cs.onSurface,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 Spacer(Modifier.padding(top = 2.dp))
@@ -100,6 +112,7 @@ fun ListCard(
                     overflow = TextOverflow.Ellipsis
                 )
             }
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = cs.primary)
         }
     }
 }

@@ -1,5 +1,15 @@
 package com.example.teammaravillaapp.component
 
+import androidx.compose.ui.Alignment
+
+import androidx.compose.material3.Surface
+
+import androidx.compose.foundation.layout.padding
+
+import androidx.compose.foundation.layout.widthIn
+
+import androidx.compose.foundation.layout.Column
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyRow
@@ -48,19 +58,15 @@ fun QuickActionsRow(
         contentPadding = PaddingValues(horizontal = 2.dp)
     ) {
         items(actions) { action ->
-            ElevatedAssistChip(
-                onClick = { onClick(action) },
-                label = { Text(action.label) },
-                leadingIcon = {
-                    Icon(
-                        imageVector = action.icon,
-                        contentDescription = action.label
-                    )
-                },
-                colors = AssistChipDefaults.elevatedAssistChipColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
-                )
-            )
+            Surface(onClick = { onClick(action) }, shape = MaterialTheme.shapes.medium,
+                color = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer) {
+                Column(Modifier.widthIn(min = 96.dp).padding(horizontal = 16.dp, vertical = 14.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Icon(action.icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                    Text(action.label, style = MaterialTheme.typography.labelLarge)
+                }
+            }
         }
     }
 }

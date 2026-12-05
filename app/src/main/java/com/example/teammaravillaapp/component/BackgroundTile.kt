@@ -1,5 +1,9 @@
 package com.example.teammaravillaapp.component
 
+import androidx.compose.ui.semantics.Role
+
+import androidx.compose.foundation.selection.selectable
+
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -60,16 +64,16 @@ fun BackgroundTile(
 ) {
     Box(
         modifier = modifier
-            .height(76.dp)
+            .height(100.dp)
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp))
             .background(MaterialTheme.colorScheme.background)
             .border(
                 width = if (selected) 2.dp else 1.dp,
                 color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
-                shape = RoundedCornerShape(12.dp)
+                shape = RoundedCornerShape(16.dp)
             )
-            .clickable(onClick = onClick),
+            .selectable(selected = selected, onClick = onClick, role = Role.RadioButton),
         contentAlignment = Alignment.Center
     ) {
         Image(
@@ -95,7 +99,9 @@ fun BackgroundTile(
 
         Text(
             text = title,
-            color = MaterialTheme.colorScheme.onBackground
+            modifier = Modifier.align(Alignment.BottomStart).padding(8.dp)
+                .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(8.dp)).padding(horizontal = 8.dp, vertical = 4.dp),
+            color = MaterialTheme.colorScheme.onSurface
         )
     }
 }

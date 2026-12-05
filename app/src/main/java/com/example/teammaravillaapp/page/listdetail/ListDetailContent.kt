@@ -1,5 +1,11 @@
 package com.example.teammaravillaapp.page.listdetail
 
+import androidx.compose.foundation.layout.fillMaxWidth
+
+import androidx.compose.material3.LinearProgressIndicator
+
+import com.example.teammaravillaapp.component.SectionCard
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -114,6 +120,7 @@ fun ListDetailContent(
             }
 
             item {
+                SectionCard {
                 ListDetailHeader(
                     title = userList.name,
                     isCategoryFilterActive = isCategoryFilterActive,
@@ -128,6 +135,13 @@ fun ListDetailContent(
                     onOpenClearListConfirm = { confirmClearExpanded = true },
                     onOpenListViewTypes = onOpenListViewTypes
                 )
+                val checked = uiState.items.count { it.checked }
+                val total = uiState.items.size
+                Text(stringResource(R.string.home_list_subtitle_progress, checked, total),
+                    style = MaterialTheme.typography.bodyMedium)
+                Spacer(Modifier.height(12.dp))
+                LinearProgressIndicator(progress = { if (total == 0) 0f else checked.toFloat() / total }, modifier = Modifier.fillMaxWidth())
+                }
             }
 
             item {

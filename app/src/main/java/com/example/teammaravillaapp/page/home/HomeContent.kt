@@ -1,5 +1,23 @@
 package com.example.teammaravillaapp.page.home
 
+import com.example.teammaravillaapp.data.seed.ListBackgrounds
+
+import com.example.teammaravillaapp.component.ForestEmpty
+
+import androidx.compose.material.icons.filled.History
+
+import androidx.compose.ui.res.painterResource
+
+import androidx.compose.ui.Alignment
+
+import androidx.compose.material3.Button
+
+import androidx.compose.foundation.layout.size
+
+import androidx.compose.foundation.layout.Row
+
+import androidx.compose.foundation.Image
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -126,7 +144,7 @@ fun HomeContent(
     val quickActions = listOf(
         QuickActionData(Icons.Default.ShoppingCart, labelNewList),
         QuickActionData(Icons.Default.Favorite, labelFavorites),
-        QuickActionData(Icons.Default.Create, labelHistory)
+        QuickActionData(Icons.Default.History, labelHistory)
     )
 
     GeneralBackground(modifier = modifier.fillMaxSize()) {
@@ -138,7 +156,17 @@ fun HomeContent(
             contentPadding = PaddingValues(bottom = 120.dp)
         ) {
             item {
-                Spacer(Modifier.height(12.dp))
+                SectionCard {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(stringResource(R.string.forest_home_intro), style = MaterialTheme.typography.headlineSmall)
+                            Text(stringResource(R.string.forest_tagline), style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        Image(painterResource(R.drawable.cupito_default), null, Modifier.size(88.dp))
+                    }
+                }
+                Spacer(Modifier.height(16.dp))
 
                 SectionCard {
                     SearchField(
@@ -175,11 +203,11 @@ fun HomeContent(
                     Spacer(Modifier.height(10.dp))
 
                     if (uiState.rows.isEmpty()) {
-                        Text(
-                            text = stringResource(R.string.nav_title_lists),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                        ForestEmpty(title = stringResource(if (uiState.search.isBlank()) R.string.forest_home_empty else R.string.forest_no_results)) {
+                            Button(onClick = onNavigateCreateList, modifier = Modifier.fillMaxWidth()) {
+                                Text(stringResource(R.string.home_quick_new_list))
+                            }
+                        }
                     } else {
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             Text(
@@ -211,7 +239,7 @@ fun HomeContent(
                                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                         ListCard(
                                             cardInfo = CardInfo(
-                                                imageID = R.drawable.list_supermarket,
+                                                imageID = ListBackgrounds.getBackgroundRes(list.background),
                                                 imageDescription = list.name,
                                                 title = list.name,
                                                 subtitle = subtitle

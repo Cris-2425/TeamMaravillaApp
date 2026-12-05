@@ -50,7 +50,7 @@ fun ProductBubble(
     onClick: () -> Unit = {}
 ) {
     Column(
-        modifier = modifier.width(72.dp),
+        modifier = modifier.width(88.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Surface(
@@ -73,8 +73,8 @@ fun ProductBubble(
 
         Text(
             text = product.name,
-            style = MaterialTheme.typography.labelSmall,
-            maxLines = 1,
+            style = MaterialTheme.typography.labelMedium,
+            maxLines = 3,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.fillMaxWidth()

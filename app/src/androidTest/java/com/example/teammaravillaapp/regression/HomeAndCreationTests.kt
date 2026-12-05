@@ -4,6 +4,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.lifecycle.ViewModelStore
@@ -45,7 +46,7 @@ class HomeAndCreationTests {
                     Home(requestFocusSearch = false, vm = current)
                 } } }
                 compose.waitUntil(5_000) { current.uiState.value.rows.any { it.id == id } }
-                compose.onNodeWithTag("home-list-$id").performTouchInput { swipeLeft() }
+                compose.onNodeWithTag("home-list-$id").performScrollTo().performTouchInput { swipeLeft() }
                 compose.waitUntil(5_000) { runBlocking { f.local.get(id) == null } }
                 runBlocking {
                     assertTrue(f.db.syncDao().pending(f.owner).any { it.resourceId == id && it.deleted })
