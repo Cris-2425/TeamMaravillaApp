@@ -1,16 +1,18 @@
 package com.example.teammaravillaapp.ui.theme
 
-import android.os.Build
+import androidx.compose.material3.LocalContentColor
+
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
 
-private val lightScheme = lightColorScheme(
+val LocalForestDark = staticCompositionLocalOf { false }
+
+internal val lightScheme = lightColorScheme(
     primary = primaryLight,
     onPrimary = onPrimaryLight,
     primaryContainer = primaryContainerLight,
@@ -56,7 +58,7 @@ private val lightScheme = lightColorScheme(
     surfaceContainerHighest = surfaceContainerHighestLight,
 )
 
-private val darkScheme = darkColorScheme(
+internal val darkScheme = darkColorScheme(
     primary = primaryDark,
     onPrimary = onPrimaryDark,
     primaryContainer = primaryContainerDark,
@@ -105,22 +107,14 @@ private val darkScheme = darkColorScheme(
 @Composable
 fun TeamMaravillaAppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
-    val scheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val ctx = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(ctx) else dynamicLightColorScheme(ctx)
-        }
-        darkTheme -> darkScheme
-        else -> lightScheme
-    }
+    val scheme = if (darkTheme) darkScheme else lightScheme
 
     MaterialTheme(
         colorScheme = scheme,
         typography = AppTypography,
         shapes = AppShapes,
-        content = content
+        content = { CompositionLocalProvider(LocalForestDark provides darkTheme, LocalContentColor provides scheme.onBackground, content = content) }
     )
 }

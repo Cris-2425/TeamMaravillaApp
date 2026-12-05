@@ -1,5 +1,9 @@
 package com.example.teammaravillaapp.component
 
+import androidx.compose.material3.LocalContentColor
+
+import androidx.compose.runtime.CompositionLocalProvider
+
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -59,7 +63,7 @@ fun GeneralBackground(
     content: @Composable BoxScope.() -> Unit
 ) {
     val cs = MaterialTheme.colorScheme
-    val backgroundRes = bgRes ?: R.drawable.bg_app
+    val backgroundRes = bgRes ?: ForestScene.HOME.resource()
 
     Box(modifier = modifier.fillMaxSize()) {
 
@@ -86,25 +90,16 @@ fun GeneralBackground(
             )
         }
 
-        // Grain / noise
-        Image(
-            painter = painterResource(R.drawable.bg_noise),
-            contentDescription = null,
-            modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop,
-            alpha = 0.035f
-        )
-
         // Overlay para contraste
         if (overlayAlpha > 0f) {
             Box(
                 Modifier
                     .fillMaxSize()
-                    .background(overlayColor.copy(alpha = overlayAlpha))
+                    .background(overlayColor.copy(alpha = overlayAlpha.coerceAtLeast(0.82f)))
             )
         }
 
-        content()
+        CompositionLocalProvider(LocalContentColor provides cs.onBackground) { content() }
     }
 }
 

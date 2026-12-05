@@ -95,7 +95,7 @@ fun MainScaffold(
 
     val selectedTab = when (currentRoute) {
         NavRoute.Home.route -> OptionButton.HOME
-        NavRoute.Recipes.route -> OptionButton.RECIPES
+        NavRoute.Recipes.route, NavRoute.RecipesDetail.route -> OptionButton.RECIPES
         NavRoute.History.route -> OptionButton.HISTORY
         NavRoute.Profile.route -> OptionButton.PROFILE
         else -> OptionButton.HOME
@@ -103,7 +103,7 @@ fun MainScaffold(
 
     // Título de las pantallas
     val titleRes = when (currentRoute) {
-        NavRoute.Home.route -> R.string.home_title
+        NavRoute.Home.route -> R.string.app_title
         NavRoute.Recipes.route -> R.string.nav_title_recipes
         NavRoute.RecipesDetail.route -> R.string.recipes_preparation
         NavRoute.History.route -> R.string.nav_title_history
@@ -205,6 +205,7 @@ fun MainScaffold(
                 if (showTopBar) {
                     TopBar(
                         title = ctx.getString(titleRes),
+                        showLogo = currentRoute == NavRoute.Home.route,
                         onMenuClick = { scope.launch { drawerState.open() } },
                         onSearchClick = {
                             actions.toHomeSingleTop()

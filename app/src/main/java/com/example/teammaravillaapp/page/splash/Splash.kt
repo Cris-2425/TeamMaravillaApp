@@ -1,5 +1,9 @@
 package com.example.teammaravillaapp.page.splash
 
+import com.example.teammaravillaapp.component.resource
+
+import com.example.teammaravillaapp.component.ForestScene
+
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.teammaravillaapp.R
@@ -34,7 +38,7 @@ fun SplashScreen(
     onSplashFinished: () -> Unit = {}
 ) {
     SplashContent(
-        imageRes = R.drawable.splash_maravilla
+        imageRes = ForestScene.AUTH.resource()
     )
 }
 
@@ -44,7 +48,7 @@ fun SplashScreen(
 private fun PreviewSplash() {
     TeamMaravillaAppTheme {
         SplashContent(
-            imageRes = R.drawable.splash_maravilla
+            imageRes = ForestScene.AUTH.resource()
         )
     }
 }

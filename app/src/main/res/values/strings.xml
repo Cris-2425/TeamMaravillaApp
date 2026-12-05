@@ -1,8 +1,8 @@
 <resources>
 
-    <string name="app_name">TeamMaravillaApp</string>
-    <string name="app_title">Team Maravilla</string>
-    <string name="logo_content_description">Logo Team Maravilla</string>
+    <string name="app_name">MichiCesta</string>
+    <string name="app_title">MichiCesta</string>
+    <string name="logo_content_description">Logo MichiCesta</string>
 
     <!-- ******************************************************************************* -->
     <!-- Package page -->
@@ -257,7 +257,7 @@
     <string name="help_contact_body">Is something wrong or do you have an idea? Send me feedback.</string>
     <string name="help_contact_button">Send feedback</string>
     <string name="help_send_feedback_chooser">Send feedback</string>
-    <string name="help_feedback_subject">Feedback TeamMaravillaApp (%1$s)</string>
+    <string name="help_feedback_subject">Feedback MichiCesta (%1$s)</string>
     <string name="help_feedback_body">Hello!\n\nI want to share this feedback:\n\n\n---\nVersion: %1$s (%2$d)\n</string>
     <string name="help_version_format">v%1$s</string>
     <string name="help_manual_title">User manual</string>
@@ -329,7 +329,7 @@
     <string name="drawer_not_implemented">Not yet implemented</string>
     <string name="drawer_exit_hint">You can logout through Profile</string>
     <string name="drawer_share_title">Share</string>
-    <string name="drawer_share_text">See my list on TeamMaravillaApp 🧺✨</string>
+    <string name="drawer_share_text">See my list on MichiCesta 🧺✨</string>
     <string name="search_hint">Use the search bar above to filter your lists</string>
     <string name="drawer_hello_username">Hello, %1$s 😊</string>
     <string name="drawer_username_fallback">username</string>
@@ -395,4 +395,10 @@
     <string name="manual_previous">Previous</string>
     <string name="manual_next">Next</string>
     <string name="manual_load_failed">Could not open the help manual.</string>
+    <string name="forest_tagline">Your shopping, a little adventure.</string>
+    <string name="forest_home_intro">Your next shopping trip starts here</string>
+    <string name="forest_home_empty">Your basket is waiting for its first list</string>
+    <string name="forest_no_results">No lists match your search</string>
+    <string name="forest_password_show">Show password</string>
+    <string name="forest_password_hide">Hide password</string>
 </resources>

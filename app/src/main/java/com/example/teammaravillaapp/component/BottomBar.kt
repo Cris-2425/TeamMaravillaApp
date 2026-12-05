@@ -1,5 +1,7 @@
 package com.example.teammaravillaapp.component
 
+import androidx.compose.material3.MaterialTheme
+
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
@@ -56,7 +58,7 @@ fun BottomBar(
     onHistory: () -> Unit,
     onProfile: () -> Unit
 ) {
-    NavigationBar(modifier = modifier) {
+    NavigationBar(modifier = modifier, containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
         NavigationBarItem(
             selected = selectedButton == OptionButton.HOME,
             onClick = onHome,

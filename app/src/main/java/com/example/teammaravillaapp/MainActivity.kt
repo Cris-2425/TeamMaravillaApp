@@ -1,5 +1,9 @@
 package com.example.teammaravillaapp
 
+import androidx.core.view.WindowCompat
+
+import androidx.compose.runtime.SideEffect
+
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -66,6 +70,12 @@ class MainActivity : ComponentActivity() {
             key((session as? SessionState.LoggedIn)?.userId) {
             val navController = rememberNavController()
             TeamMaravillaAppTheme(darkTheme = darkTheme) {
+                SideEffect {
+                    WindowCompat.getInsetsController(window, window.decorView).apply {
+                        isAppearanceLightStatusBars = !darkTheme
+                        isAppearanceLightNavigationBars = !darkTheme
+                    }
+                }
                 TeamMaravillaNavHost(
                     navController = navController,
                     sessionViewModel = sessionViewModel

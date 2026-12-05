@@ -1,8 +1,8 @@
 <resources>
 
-    <string name="app_name">TeamMaravillaApp</string>
-    <string name="app_title">Team Maravilla</string>
-    <string name="logo_content_description">Logo Team Maravilla</string>
+    <string name="app_name">MichiCesta</string>
+    <string name="app_title">MichiCesta</string>
+    <string name="logo_content_description">Logo MichiCesta</string>
 
     <!-- ******************************************************************************* -->
     <!-- Package page -->
@@ -263,7 +263,7 @@
     <string name="help_contact_body">¿Algo no funciona o tienes una idea? Envíame un comentario.</string>
     <string name="help_contact_button">Enviar comentario</string>
     <string name="help_send_feedback_chooser">Enviar comentario</string>
-    <string name="help_feedback_subject">Feedback TeamMaravillaApp (%1$s)</string>
+    <string name="help_feedback_subject">Feedback MichiCesta (%1$s)</string>
     <string name="help_feedback_body">Hola!\n\nQuería comentar lo siguiente:\n\n\n---\nVersión: %1$s (%2$d)\n</string>
     <string name="help_version_format">v%1$s</string>
     <string name="help_manual_title">Manual de uso</string>
@@ -328,7 +328,7 @@
     <string name="drawer_not_implemented">Aún no implementado.</string>
     <string name="drawer_exit_hint">Puedes cerrar sesión desde Perfil.</string>
     <string name="drawer_share_title">Compartir</string>
-    <string name="drawer_share_text">Mira mi lista en TeamMaravillaApp 🧺✨</string>
+    <string name="drawer_share_text">Mira mi lista en MichiCesta 🧺✨</string>
     <string name="search_hint">Usa el buscador de arriba para filtrar tus listas.</string>
     <string name="drawer_hello_username">Hola, %1$s 😊</string>
     <string name="drawer_username_fallback">usuario</string>
@@ -395,4 +395,10 @@
     <string name="manual_previous">Anterior</string>
     <string name="manual_next">Siguiente</string>
     <string name="manual_load_failed">No se pudo abrir el manual de ayuda.</string>
+    <string name="forest_tagline">Tu compra, una pequeña aventura.</string>
+    <string name="forest_home_intro">Tu próxima compra empieza aquí</string>
+    <string name="forest_home_empty">Tu cesta espera su primera lista</string>
+    <string name="forest_no_results">No hay listas para esta búsqueda</string>
+    <string name="forest_password_show">Mostrar contraseña</string>
+    <string name="forest_password_hide">Ocultar contraseña</string>
 </resources>

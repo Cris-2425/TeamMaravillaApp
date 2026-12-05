@@ -19,7 +19,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_tm_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.TeamMaravillaApp.Splash">
+        android:theme="@style/Theme.TeamMaravillaApp">
         <provider android:name="androidx.startup.InitializationProvider"
             android:authorities="${applicationId}.androidx-startup" android:exported="false" tools:node="merge">
             <meta-data android:name="androidx.work.WorkManagerInitializer" tools:node="remove" />
@@ -27,7 +27,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.TeamMaravillaApp">
+            android:theme="@style/Theme.TeamMaravillaApp.Splash">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
