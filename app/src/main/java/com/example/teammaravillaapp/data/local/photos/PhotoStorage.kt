@@ -13,6 +13,16 @@ import javax.inject.Singleton
 
 @Singleton
 class PhotoStorage @Inject constructor(@param:ApplicationContext private val context: Context) {
+    fun profileCropFile(): File = File.createTempFile("crop_", ".jpg",
+        File(context.cacheDir, "profile_crops").apply { mkdirs() })
+
+    fun discardProfileCrop(uriString: String?) {
+        val uri = uriString?.let(Uri::parse) ?: return
+        if (uri.scheme != "file") return
+        val file = File(uri.path ?: return)
+        if (file.canonicalFile.parentFile == File(context.cacheDir, "profile_crops").canonicalFile) file.delete()
+    }
+
     fun captureFile(): File = File.createTempFile("capture_", ".jpg", File(context.cacheDir, "captures").apply { mkdirs() })
 
     fun discardCapture(path: String?) {

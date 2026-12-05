@@ -7,12 +7,13 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import com.example.teammaravillaapp.data.local.photos.PhotoStorage
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.yalantis.ucrop.UCrop
-import java.io.File
 
 @Composable
 internal fun rememberProfileImagePickers(
@@ -21,12 +22,13 @@ internal fun rememberProfileImagePickers(
     onCropError: () -> Unit
 ): ProfileImagePickers {
 
+    val photos = remember(context) { PhotoStorage(context.applicationContext) }
     var destination by rememberSaveable { mutableStateOf<String?>(null) }
     fun createCropDestUri(): Uri = Uri.fromFile(
-        File.createTempFile("profile_", ".jpg", context.cacheDir)
-    ).also { destination = it.path }
+        photos.profileCropFile()
+    ).also { destination = it.toString() }
     fun discard() {
-        destination?.let { File(it).delete() }
+        photos.discardProfileCrop(destination)
         destination = null
     }
 
@@ -38,7 +40,10 @@ internal fun rememberProfileImagePickers(
         when {
             result.resultCode == Activity.RESULT_OK && data != null -> {
                 val output = UCrop.getOutput(data)
-                if (output != null) onCropped(output.toString()) else onCropError()
+                if (output != null && output.toString() == destination) {
+                    destination = null // Ownership of this temporary passes to saveUri.
+                    onCropped(output.toString())
+                } else { discard(); onCropError() }
             }
 
             result.resultCode == UCrop.RESULT_ERROR -> { discard(); onCropError() }

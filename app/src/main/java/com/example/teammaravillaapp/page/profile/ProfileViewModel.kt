@@ -95,7 +95,11 @@ class ProfileViewModel @Inject constructor(
     }
 
     fun savePhoto(uriString: String) {
-        val owner = savedState.get<String>("photoOwner") ?: return
+        val owner = savedState.get<String>("photoOwner")
+        if (owner == null) {
+            viewModelScope.launch { photoPrefs.discardCrop(uriString) }
+            return
+        }
         savedState.remove<String>("photoOwner")
         viewModelScope.launch {
             runCatching { photoPrefs.saveUri(uriString, owner) }

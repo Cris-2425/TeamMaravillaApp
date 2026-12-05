@@ -12,6 +12,8 @@ import java.io.File
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -39,10 +41,22 @@ class ProfilePhotoPrefs @Inject constructor(
             if (accounts.current() == owner) uri else null
         }
 
+    suspend fun discardCrop(uriString: String) = withContext(Dispatchers.IO) {
+        photos.discardProfileCrop(uriString)
+    }
+
     suspend fun saveUri(uriString: String, expectedOwner: String? = null) {
+        try {
+            persistUri(uriString, expectedOwner)
+        } finally {
+            withContext(NonCancellable + Dispatchers.IO) { photos.discardProfileCrop(uriString) }
+        }
+    }
+
+    private suspend fun persistUri(uriString: String, expectedOwner: String?) {
         val owner = expectedOwner ?: accounts.current() ?: return
         check(accounts.current() == owner)
-        val durable = kotlinx.coroutines.withContext(Dispatchers.IO) {
+        val durable = withContext(Dispatchers.IO) {
             photos.persistProfile(owner, Uri.parse(uriString))
         }
         var old: String? = null
