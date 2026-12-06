@@ -17,8 +17,8 @@ import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.Button
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -42,7 +42,6 @@ import com.example.teammaravillaapp.component.ListCard
 import com.example.teammaravillaapp.component.QuickActionsRow
 import com.example.teammaravillaapp.component.RenameListDialog
 import com.example.teammaravillaapp.component.SearchField
-import com.example.teammaravillaapp.component.SectionCard
 import com.example.teammaravillaapp.component.SwipeRowActions
 import com.example.teammaravillaapp.data.seed.ListBackgrounds
 import com.example.teammaravillaapp.model.CardInfo
@@ -147,19 +146,22 @@ fun HomeContent(
             contentPadding = PaddingValues(bottom = 120.dp)
         ) {
             item {
-                SectionCard {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                Surface(shape = MaterialTheme.shapes.large,
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer) {
+                    Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Column(Modifier.weight(1f)) {
-                            Text(stringResource(R.string.forest_home_intro), style = MaterialTheme.typography.headlineSmall)
+                            Text(stringResource(R.string.forest_home_intro), style = MaterialTheme.typography.titleLarge)
                             Text(stringResource(R.string.forest_tagline), style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                color = MaterialTheme.colorScheme.onPrimaryContainer)
                         }
                         Image(painterResource(if (LocalForestDark.current) R.drawable.cupito_night else R.drawable.cupito_default), null, Modifier.size(88.dp))
                     }
                 }
                 Spacer(Modifier.height(16.dp))
 
-                SectionCard {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     SearchField(
                         modifier = Modifier.focusRequester(focusRequester),
                         searchData = SearchFieldData(
@@ -168,8 +170,6 @@ fun HomeContent(
                         ),
                         onValueChange = onSearchChange
                     )
-
-                    Spacer(Modifier.height(12.dp))
 
                     QuickActionsRow(
                         actions = quickActions,
@@ -185,13 +185,11 @@ fun HomeContent(
             }
 
             item {
-                SectionCard {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
                         text = stringResource(R.string.home_recent_lists_title),
                         style = MaterialTheme.typography.titleMedium
                     )
-
-                    Spacer(Modifier.height(10.dp))
 
                     if (uiState.rows.isEmpty()) {
                         ForestEmpty(title = stringResource(if (uiState.search.isBlank()) R.string.forest_home_empty else R.string.forest_no_results)) {
@@ -236,15 +234,9 @@ fun HomeContent(
                                                 subtitle = subtitle
                                             ),
                                             modifier = Modifier.fillMaxWidth(),
-                                            onClick = { onOpenList(id) }
+                                            onClick = { onOpenList(id) },
+                                            progress = if (p.totalCount > 0) p.checkedCount.toFloat() / p.totalCount else null
                                         )
-
-                                        if (p.totalCount > 0) {
-                                            LinearProgressIndicator(
-                                                progress = { p.checkedCount.toFloat() / p.totalCount.toFloat() },
-                                                modifier = Modifier.fillMaxWidth()
-                                            )
-                                        }
                                     }
                                 }
                             }

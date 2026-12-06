@@ -2,7 +2,7 @@ package com.example.teammaravillaapp.page.listdetail.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
@@ -47,7 +47,7 @@ internal fun QuantityControls(
     modifier: Modifier = Modifier
 ) {
     Row(
-        modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.large),
+        modifier = modifier.width(136.dp).background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.large),
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(onClick = onDec) {
@@ -60,7 +60,7 @@ internal fun QuantityControls(
             text = quantity.toString(),
             style = MaterialTheme.typography.titleMedium,
             textAlign = TextAlign.Center,
-            modifier = Modifier.widthIn(min = 32.dp)
+            modifier = Modifier.weight(1f)
         )
         IconButton(onClick = onInc) {
             Icon(

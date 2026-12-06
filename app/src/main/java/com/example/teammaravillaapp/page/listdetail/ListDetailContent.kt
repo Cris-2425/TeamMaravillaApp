@@ -100,11 +100,11 @@ fun ListDetailContent(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-            contentPadding = PaddingValues(bottom = 120.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            contentPadding = PaddingValues(top = 12.dp, bottom = 120.dp)
         ) {
-            item {
-                if (isCategoryFilterActive) {
+            if (isCategoryFilterActive) {
+                item {
                     Column {
                         ActiveFilterChip(
                             selectedCategories = uiState.selectedCategories,
@@ -118,26 +118,26 @@ fun ListDetailContent(
 
             item {
                 SectionCard {
-                ListDetailHeader(
-                    title = userList.name,
-                    isCategoryFilterActive = isCategoryFilterActive,
-                    anyChecked = uiState.anyChecked,
-                    canClear = uiState.canClear,
-                    menuExpanded = menuExpanded,
-                    onMenuExpandedChange = { menuExpanded = it },
-                    onOpenCategoryFilter = onOpenCategoryFilter,
-                    onClearCategoryFilter = onClearCategoryFilter,
-                    onRemoveChecked = { onAction(ListDetailAction.RemoveChecked) },
-                    onUncheckAll = { onAction(ListDetailAction.UncheckAll) },
-                    onOpenClearListConfirm = { confirmClearExpanded = true },
-                    onOpenListViewTypes = onOpenListViewTypes
-                )
-                val checked = uiState.items.count { it.checked }
-                val total = uiState.items.size
-                Text(stringResource(R.string.home_list_subtitle_progress, checked, total),
-                    style = MaterialTheme.typography.bodyMedium)
-                Spacer(Modifier.height(12.dp))
-                LinearProgressIndicator(progress = { if (total == 0) 0f else checked.toFloat() / total }, modifier = Modifier.fillMaxWidth())
+                    ListDetailHeader(
+                        title = userList.name,
+                        isCategoryFilterActive = isCategoryFilterActive,
+                        anyChecked = uiState.anyChecked,
+                        canClear = uiState.canClear,
+                        menuExpanded = menuExpanded,
+                        onMenuExpandedChange = { menuExpanded = it },
+                        onOpenCategoryFilter = onOpenCategoryFilter,
+                        onClearCategoryFilter = onClearCategoryFilter,
+                        onRemoveChecked = { onAction(ListDetailAction.RemoveChecked) },
+                        onUncheckAll = { onAction(ListDetailAction.UncheckAll) },
+                        onOpenClearListConfirm = { confirmClearExpanded = true },
+                        onOpenListViewTypes = onOpenListViewTypes
+                    )
+                    val checked = uiState.items.count { it.checked }
+                    val total = uiState.items.size
+                    Text(stringResource(R.string.home_list_subtitle_progress, checked, total),
+                        style = MaterialTheme.typography.bodyMedium)
+                    Spacer(Modifier.height(12.dp))
+                    LinearProgressIndicator(progress = { if (total == 0) 0f else checked.toFloat() / total }, modifier = Modifier.fillMaxWidth())
                 }
             }
 
