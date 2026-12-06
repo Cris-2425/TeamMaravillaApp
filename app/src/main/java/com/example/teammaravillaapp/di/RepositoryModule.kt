@@ -2,16 +2,16 @@ package com.example.teammaravillaapp.di
 
 import com.example.teammaravillaapp.data.local.prefs.repository.UserPrefsRepository
 import com.example.teammaravillaapp.data.local.prefs.repository.UserPrefsRepositoryImpl
-import com.example.teammaravillaapp.data.repository.users.UsersRepository
-import com.example.teammaravillaapp.data.repository.users.DefaultUsersRepository
 import com.example.teammaravillaapp.data.repository.favorites.DefaultFavoritesRepository
-import com.example.teammaravillaapp.data.repository.lists.DefaultListsRepository
-import com.example.teammaravillaapp.data.repository.products.DefaultProductRepository
-import com.example.teammaravillaapp.data.repository.recipes.DefaultRecipesRepository
 import com.example.teammaravillaapp.data.repository.favorites.FavoritesRepository
+import com.example.teammaravillaapp.data.repository.lists.DefaultListsRepository
 import com.example.teammaravillaapp.data.repository.lists.ListsRepository
+import com.example.teammaravillaapp.data.repository.products.DefaultProductRepository
 import com.example.teammaravillaapp.data.repository.products.ProductRepository
+import com.example.teammaravillaapp.data.repository.recipes.DefaultRecipesRepository
 import com.example.teammaravillaapp.data.repository.recipes.RecipesRepository
+import com.example.teammaravillaapp.data.repository.users.DefaultUsersRepository
+import com.example.teammaravillaapp.data.repository.users.UsersRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn

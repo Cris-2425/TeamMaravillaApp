@@ -17,7 +17,7 @@ import com.example.teammaravillaapp.R
  *
  * @property labelRes Recurso de string que describe la vista de lista en la UI.
  */
-enum class ListViewType(@StringRes val labelRes: Int) {
+enum class ListViewType(@field:StringRes val labelRes: Int) {
     BUBBLES(R.string.list_view_bubbles),
     LIST(R.string.list_view_list),
     COMPACT(R.string.list_view_compact)

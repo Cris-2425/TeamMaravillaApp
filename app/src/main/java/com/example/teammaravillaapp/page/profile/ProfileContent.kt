@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -22,9 +24,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
+import com.example.teammaravillaapp.component.ForestScene
 import com.example.teammaravillaapp.component.GeneralBackground
 import com.example.teammaravillaapp.component.OptionsGrid
 import com.example.teammaravillaapp.component.ProfileImage
+import com.example.teammaravillaapp.component.resource
 import com.example.teammaravillaapp.model.ProfileOption
 
 /**
@@ -85,10 +89,11 @@ fun ProfileContent(
     val options = ProfileOption.entries.toTypedArray()
 
     Box(Modifier.fillMaxSize()) {
-        GeneralBackground(overlayAlpha = 0.20f) {
+        GeneralBackground(bgRes = ForestScene.PROFILE.resource()) {
             Column(
                 Modifier
                     .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp, vertical = 14.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -177,7 +182,7 @@ fun ProfileContent(
                                 colors = ButtonDefaults.outlinedButtonColors(
                                     contentColor = MaterialTheme.colorScheme.error
                                 ),
-                                border = ButtonDefaults.outlinedButtonBorder
+                                border = ButtonDefaults.outlinedButtonBorder(enabled = true)
                             ) {
                                 Text(stringResource(R.string.profile_logout))
                             }

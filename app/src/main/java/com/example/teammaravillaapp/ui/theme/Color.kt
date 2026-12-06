@@ -2,106 +2,79 @@ package com.example.teammaravillaapp.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// ===================== LIGHT =====================
-
-val primaryLight = Color(0xFF805382)
+val primaryLight = Color(0xFF176B50)
 val onPrimaryLight = Color(0xFFFFFFFF)
-
-val primaryContainerLight = Color(0xFFEBDFE6)
-val onPrimaryContainerLight = Color(0xFF2C2730)
-
-val secondaryLight = Color(0xFF6A6470)
+val primaryContainerLight = Color(0xFFE4EDE2)
+val onPrimaryContainerLight = Color(0xFF18352E)
+val secondaryLight = Color(0xFF397E70)
 val onSecondaryLight = Color(0xFFFFFFFF)
-
-val secondaryContainerLight = Color(0xFFF0E6EE)
-val onSecondaryContainerLight = Color(0xFF3A353F)
-
-val tertiaryLight = Color(0xFF476B78)
+val secondaryContainerLight = Color(0xFFE4EDE2)
+val onSecondaryContainerLight = Color(0xFF18352E)
+val tertiaryLight = Color(0xFFA85316)
 val onTertiaryLight = Color(0xFFFFFFFF)
-
-val tertiaryContainerLight = Color(0xFFD3E3EB)
-val onTertiaryContainerLight = Color(0xFF1E3944)
-
-val errorLight = Color(0xFFB3261E)
+val tertiaryContainerLight = Color(0xFFF8EBDE)
+val onTertiaryContainerLight = Color(0xFF65300B)
+val errorLight = Color(0xFFBA1A1A)
 val onErrorLight = Color(0xFFFFFFFF)
-val errorContainerLight = Color(0xFFF1D8D6)
-val onErrorContainerLight = Color(0xFF410E0B)
-
-
-val backgroundLight = Color(0xFFFFF7FA)
-val onBackgroundLight = Color(0xFF26232A)
-
-val surfaceLight = Color(0xFFFFF7FA)
-val onSurfaceLight = Color(0xFF26232A)
-
-val surfaceVariantLight = Color(0xFFEBDFE6)
-val onSurfaceVariantLight = Color(0xFF504C56)
-
-val outlineLight = Color(0xFF8A8591)
-val outlineVariantLight = Color(0xFFD8CED7)
-
+val errorContainerLight = Color(0xFFFFDAD6)
+val onErrorContainerLight = Color(0xFF410002)
+val backgroundLight = Color(0xFFF2F6EF)
+val onBackgroundLight = Color(0xFF18352E)
+val surfaceLight = Color(0xFFFFFFFF)
+val onSurfaceLight = Color(0xFF18352E)
+val surfaceVariantLight = Color(0xFFE4EDE2)
+val onSurfaceVariantLight = Color(0xFF536D60)
+val outlineLight = Color(0xFFCEDDD1)
+val outlineVariantLight = Color(0xFFCEDDD1)
 val scrimLight = Color(0xFF000000)
-val inverseSurfaceLight = Color(0xFF343037)
-val inverseOnSurfaceLight = Color(0xFFFFF7FA)
+val inverseSurfaceLight = Color(0xFF193D32)
+val inverseOnSurfaceLight = Color(0xFFEAF4EA)
+val inversePrimaryLight = Color(0xFF8FE3B2)
+val surfaceDimLight = Color(0xFFE4EDE2)
+val surfaceBrightLight = Color(0xFFFFFFFF)
+val surfaceContainerLowestLight = Color(0xFFFFFFFF)
+val surfaceContainerLowLight = Color(0xFFF8FBF6)
+val surfaceContainerLight = Color(0xFFF8FBF6)
+val surfaceContainerHighLight = Color(0xFFE4EDE2)
+val surfaceContainerHighestLight = Color(0xFFE4EDE2)
 
-val inversePrimaryLight = Color(0xFFD8C3E6)
-
-// containers
-val surfaceDimLight = Color(0xFFF0E6EE)
-val surfaceBrightLight = Color(0xFFFFFBFF)
-val surfaceContainerLowestLight = Color(0xFFFFFBFF)
-val surfaceContainerLowLight = Color(0xFFFFF7FA)
-val surfaceContainerLight = Color(0xFFF6EBF2)
-val surfaceContainerHighLight = Color(0xFFF0E6EE)
-val surfaceContainerHighestLight = Color(0xFFEBDFE6)
-
-
-// ===================== DARK =====================
-val primaryDark = Color(0xFFD8C3E6)
-val onPrimaryDark = Color(0xFF2A262E)
-
-val primaryContainerDark = Color(0xFF40304A)
-val onPrimaryContainerDark = Color(0xFFEDE7F2)
-
-val secondaryDark = Color(0xFFCFC8D4)
-val onSecondaryDark = Color(0xFF322D36)
-
-val secondaryContainerDark = Color(0xFF4A4450)
-val onSecondaryContainerDark = Color(0xFFE7E2EA)
-
-val tertiaryDark = Color(0xFFAECBD6)
-val onTertiaryDark = Color(0xFF203B46)
-
-val tertiaryContainerDark = Color(0xFF324C58)
-val onTertiaryContainerDark = Color(0xFFD3E3EB)
-
-val errorDark = Color(0xFFF2B8B5)
-val onErrorDark = Color(0xFF601410)
-val errorContainerDark = Color(0xFF7B1E1A)
-val onErrorContainerDark = Color(0xFFF1D8D6)
-
-val backgroundDark = Color(0xFF18161C)
-val onBackgroundDark = Color(0xFFE3DEE6)
-
-val surfaceDark = Color(0xFF232027)
-val onSurfaceDark = Color(0xFFE3DEE6)
-
-val surfaceVariantDark = Color(0xFF514B58)
-val onSurfaceVariantDark = Color(0xFFD3CDD8)
-
-val outlineDark = Color(0xFF9B95A3)
-val outlineVariantDark = Color(0xFF514B58)
-
+val primaryDark = Color(0xFF8FE3B2)
+val onPrimaryDark = Color(0xFF09291B)
+val primaryContainerDark = Color(0xFF143D30)
+val onPrimaryContainerDark = Color(0xFFEAF4EA)
+val secondaryDark = Color(0xFF69B8A7)
+val onSecondaryDark = Color(0xFF09291B)
+val secondaryContainerDark = Color(0xFF214C3D)
+val onSecondaryContainerDark = Color(0xFFEAF4EA)
+val tertiaryDark = Color(0xFFF4A34F)
+val onTertiaryDark = Color(0xFF382000)
+val tertiaryContainerDark = Color(0xFF533516)
+val onTertiaryContainerDark = Color(0xFFFFE5C8)
+val errorDark = Color(0xFFFFB4AB)
+val onErrorDark = Color(0xFF690005)
+val errorContainerDark = Color(0xFF93000A)
+val onErrorContainerDark = Color(0xFFFFDAD6)
+val backgroundDark = Color(0xFF0B211A)
+val onBackgroundDark = Color(0xFFEAF4EA)
+val surfaceDark = Color(0xFF193D32)
+val onSurfaceDark = Color(0xFFEAF4EA)
+val surfaceVariantDark = Color(0xFF214C3D)
+val onSurfaceVariantDark = Color(0xFFA3BDB0)
+val outlineDark = Color(0xFF426B59)
+val outlineVariantDark = Color(0xFF426B59)
 val scrimDark = Color(0xFF000000)
-val inverseSurfaceDark = Color(0xFFE3DEE6)
-val inverseOnSurfaceDark = Color(0xFF343037)
-val inversePrimaryDark = Color(0xFF40304A)
+val inverseSurfaceDark = Color(0xFFEAF4EA)
+val inverseOnSurfaceDark = Color(0xFF18352E)
+val inversePrimaryDark = Color(0xFF176B50)
+val surfaceDimDark = Color(0xFF0B211A)
+val surfaceBrightDark = Color(0xFF214C3D)
+val surfaceContainerLowestDark = Color(0xFF0B211A)
+val surfaceContainerLowDark = Color(0xFF143D30)
+val surfaceContainerDark = Color(0xFF214C3D)
+val surfaceContainerHighDark = Color(0xFF214C3D)
+val surfaceContainerHighestDark = Color(0xFF214C3D)
 
-// containers
-val surfaceDimDark = Color(0xFF151318)
-val surfaceBrightDark = Color(0xFF3C3740)
-val surfaceContainerLowestDark = Color(0xFF121016)
-val surfaceContainerLowDark = Color(0xFF1C1A20)
-val surfaceContainerDark = Color(0xFF232027)
-val surfaceContainerHighDark = Color(0xFF2D2931)
-val surfaceContainerHighestDark = Color(0xFF38333D)
+val successLight = Color(0xFF247A43)
+val successDark = Color(0xFF75D69A)
+val warningLight = Color(0xFF825B13)
+val warningDark = Color(0xFFF5C568)

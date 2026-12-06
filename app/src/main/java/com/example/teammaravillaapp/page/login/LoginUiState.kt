@@ -1,5 +1,7 @@
 package com.example.teammaravillaapp.page.login
 
+import com.example.teammaravillaapp.data.repository.users.AuthValidation
+
 /**
  * Estado de UI del formulario de login.
  *
@@ -37,5 +39,5 @@ data class LoginUiState(
      * - No hay un login en curso.
      */
     val isLoginButtonEnabled: Boolean
-        get() = username.isNotBlank() && password.length >= 4 && !isLoading
+        get() = username.isNotBlank() && AuthValidation.validPassword(password, false) && !isLoading
 }

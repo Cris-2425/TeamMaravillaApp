@@ -26,7 +26,7 @@ import androidx.annotation.DrawableRes
  * @property subtitle Texto secundario de contexto (por ejemplo, “2/12 comprados”). Puede ser vacío si no aplica.
  */
 data class CardInfo(
-    @DrawableRes val imageID: Int,
+    @field:DrawableRes val imageID: Int,
     val imageDescription: String? = null,
     val title: String,
     val subtitle: String

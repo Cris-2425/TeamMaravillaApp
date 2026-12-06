@@ -6,11 +6,11 @@ import com.example.teammaravillaapp.data.local.prefs.datastore.userPrefsDataStor
 import com.example.teammaravillaapp.data.local.prefs.keys.PrefKeys
 import com.example.teammaravillaapp.model.ThemeMode
 import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * Gestión de preferencias relacionadas con el tema de la aplicación.
@@ -31,7 +31,7 @@ import javax.inject.Singleton
  */
 @Singleton
 class ThemePrefs @Inject constructor(
-    @ApplicationContext private val context: Context
+    @param:ApplicationContext private val context: Context
 ) {
 
     /** Flujo que emite el modo de tema actual, con valor por defecto [ThemeMode.SYSTEM] */

@@ -1,6 +1,7 @@
 package com.example.teammaravillaapp
 
 import android.app.Application
+import com.example.teammaravillaapp.data.sync.SyncWorkerFactory
 import dagger.hilt.android.HiltAndroidApp
 
 /**
@@ -14,4 +15,8 @@ import dagger.hilt.android.HiltAndroidApp
  *   ser ligera y preferiblemente delegada a módulos/servicios específicos.
  */
 @HiltAndroidApp
-class TeamMaravillaApp : Application()
+class TeamMaravillaApp : Application(), androidx.work.Configuration.Provider {
+    @javax.inject.Inject lateinit var syncWorkerFactory: SyncWorkerFactory
+    override val workManagerConfiguration: androidx.work.Configuration
+        get() = androidx.work.Configuration.Builder().setWorkerFactory(syncWorkerFactory).build()
+}

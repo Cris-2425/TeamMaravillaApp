@@ -1,7 +1,8 @@
 package com.example.teammaravillaapp.page.session
 
-import com.example.teammaravillaapp.page.session.SessionViewModel
 import com.example.teammaravillaapp.data.session.SessionStore
+import com.example.teammaravillaapp.page.session.SessionViewModel
+
 /**
  * Representa el estado global de sesión de la aplicación.
  *
@@ -45,6 +46,8 @@ sealed interface SessionState {
      */
     data class LoggedIn(
         val username: String?,
-        val canAutoLogin: Boolean
+        val canAutoLogin: Boolean,
+        val userId: String,
+        val networkAuthenticated: Boolean
     ) : SessionState
 }

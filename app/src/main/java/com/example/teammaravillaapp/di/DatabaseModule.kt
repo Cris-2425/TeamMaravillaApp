@@ -44,7 +44,10 @@ object DatabaseModule {
                 RoomMigrations.MIGRATION_5_6,
                 RoomMigrations.MIGRATION_6_7,
                 RoomMigrations.MIGRATION_7_8,
-                RoomMigrations.MIGRATION_8_9
+                RoomMigrations.MIGRATION_8_9,
+                RoomMigrations.MIGRATION_9_10,
+                RoomMigrations.MIGRATION_10_11,
+                RoomMigrations.MIGRATION_11_12
             )
             .build()
 

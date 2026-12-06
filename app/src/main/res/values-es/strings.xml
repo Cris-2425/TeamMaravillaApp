@@ -1,8 +1,8 @@
 <resources>
 
-    <string name="app_name">TeamMaravillaApp</string>
-    <string name="app_title">Team Maravilla</string>
-    <string name="logo_content_description">Logo Team Maravilla</string>
+    <string name="app_name">MichiCesta</string>
+    <string name="app_title">MichiCesta</string>
+    <string name="logo_content_description">Logo MichiCesta</string>
 
     <!-- ******************************************************************************* -->
     <!-- Package page -->
@@ -106,7 +106,7 @@
     <string name="list_detail_empty_subtitle">Crea una nueva lista para empezar a añadir productos</string>
     <string name="list_detail_current_products_title">Productos en la lista</string>
     <string name="list_detail_no_products">Todavía no hay productos</string>
-    <string name="list_detail_recent_used_title">Usados recientemente</string>
+    <string name="list_detail_recent_used_title">Productos sugeridos</string>
     <string name="list_detail_search_placeholder">Buscar producto…</string>
     <string name="list_detail_search_loading">Cargando catálogo…</string>
     <string name="list_detail_search_no_results">Sin resultados</string>
@@ -190,11 +190,11 @@
     <string name="camera_no_image">No hay imagen seleccionada</string>
     <string name="camera_image_cd">Imagen seleccionada</string>
     <string name="camera_pick_image">Elegir imagen</string>
-    <string name="camera_save_receipt">Guardar recibo</string>
+    <string name="camera_save_receipt">Guardar foto</string>
     <string name="camera_clear_selection">Eliminar selección</string>
     <string name="camera_error_no_list">No hay lista asociada. Abre la cámara desde una lista</string>
     <string name="camera_error_no_image">Selecciona una imagen primero</string>
-    <string name="camera_saved_ok">Recibo guardado ✅</string>
+    <string name="camera_saved_ok">Foto guardada en la galería</string>
     <string name="camera_permission_denied">Permiso de cámara denegado.</string>
     <string name="fab_open_camera_cd">Abrir cámara-</string>
     <string name="camera_permission_missing">No hay permiso de cámara.</string>
@@ -230,18 +230,18 @@
 
     <!-- Stats -->
     <string name="stats_title">Estadísticas</string>
-    <string name="stats_subtitle">Resumen de tu actividad en la aplicación</string>
+    <string name="stats_subtitle">Listas actuales y catálogo. Se cuentan entradas de producto, no cantidades ni compras históricas.</string>
     <string name="stats_totals">Totales</string>
-    <string name="stats_lists">Listas</string>
+    <string name="stats_lists">Listas existentes</string>
     <string name="stats_products">Productos</string>
     <string name="stats_recipes">Recetas</string>
     <string name="stats_favorites">Favoritos</string>
-    <string name="stats_items_total">Productos en la lista</string>
-    <string name="stats_items_checked">Comprados</string>
+    <string name="stats_items_total">Entradas en listas</string>
+    <string name="stats_items_checked">Marcadas ahora</string>
     <string name="stats_last7_title">Últimos 7 días</string>
-    <string name="stats_lists_created">Listas creadas</string>
-    <string name="stats_items_added">Productos añadidos</string>
-    <string name="stats_top_products">Principales productos</string>
+    <string name="stats_lists_created">Listas existentes creadas</string>
+    <string name="stats_items_added">Entradas que permanecen</string>
+    <string name="stats_top_products">Productos en más listas</string>
     <string name="stats_top_products_empty">Todavía no has añadidos productos a ninguna lista</string>
     <string name="stats_error_generic">No se pudieron cargar las estadísticas</string>
 
@@ -249,7 +249,7 @@
     <string name="help_title">Ayuda</string>
     <string name="help_subtitle">Guía rápida y preguntas frecuentes</string>
     <string name="help_quick_start_title">Guía rápida</string>
-    <string name="help_quick_start_body">Crea listas, añade productos, marca comprados y consulta recetas. Desliza una lista para borrarla (con opción de deshacer).</string>
+    <string name="help_quick_start_body">Crea listas, añade productos, marca los comprados y consulta recetas. Desliza una lista para acceder a la acción de borrado.</string>
     <string name="help_faq_title">Preguntas frecuentes</string>
     <string name="help_faq_q1">¿Cómo creo una lista?</string>
     <string name="help_faq_a1">Pulsa el botón + y elige un nombre y fondo.</string>
@@ -258,14 +258,19 @@
     <string name="help_faq_q3">¿Cómo marco cantidades y comprados?</string>
     <string name="help_faq_a3">Usa el checkbox y los botones + / - en cada producto.</string>
     <string name="help_faq_q4">¿Puedo recuperar una lista borrada?</string>
-    <string name="help_faq_a4">Sí: al borrarla aparece “Deshacer” durante unos segundos.</string>
+    <string name="help_faq_a4">No. El borrado de una lista es definitivo. Comprueba la lista antes de eliminarla.</string>
     <string name="help_contact_title">Contacto</string>
     <string name="help_contact_body">¿Algo no funciona o tienes una idea? Envíame un comentario.</string>
     <string name="help_contact_button">Enviar comentario</string>
     <string name="help_send_feedback_chooser">Enviar comentario</string>
-    <string name="help_feedback_subject">Feedback TeamMaravillaApp (%1$s)</string>
+    <string name="help_feedback_subject">Feedback MichiCesta (%1$s)</string>
     <string name="help_feedback_body">Hola!\n\nQuería comentar lo siguiente:\n\n\n---\nVersión: %1$s (%2$d)\n</string>
     <string name="help_version_format">v%1$s</string>
+    <string name="help_manual_title">Manual de uso</string>
+    <string name="help_manual_body">Consulta el manual completo de la aplicación en formato PDF sin conexión a internet.</string>
+    <string name="help_manual_button">Abrir manual offline</string>
+    <string name="help_manual_chooser">Abrir manual con</string>
+    <string name="help_manual_no_viewer">No hay ninguna aplicación instalada para abrir archivos PDF.</string>
 
     <!-- History -->
     <string name="history_title">Historial de navegación</string>
@@ -291,8 +296,8 @@
     <string name="settings_theme_title">Tema</string>
     <string name="settings_theme_subtitle">Elige si la app sigue al sistema o fuerza claro/oscuro</string>
     <string name="settings_theme_system">Automático (Sistema)</string>
-    <string name="settings_theme_light">Claro</string>
-    <string name="settings_theme_dark">Oscuro</string>
+    <string name="settings_theme_light">Forest Day · Claro</string>
+    <string name="settings_theme_dark">Forest Night · Oscuro</string>
 
     <!-- ******************************************************************************* -->
     <!-- Package component -->
@@ -323,7 +328,7 @@
     <string name="drawer_not_implemented">Aún no implementado.</string>
     <string name="drawer_exit_hint">Puedes cerrar sesión desde Perfil.</string>
     <string name="drawer_share_title">Compartir</string>
-    <string name="drawer_share_text">Mira mi lista en TeamMaravillaApp 🧺✨</string>
+    <string name="drawer_share_text">Mira mi lista en MichiCesta 🧺✨</string>
     <string name="search_hint">Usa el buscador de arriba para filtrar tus listas.</string>
     <string name="drawer_hello_username">Hola, %1$s 😊</string>
     <string name="drawer_username_fallback">usuario</string>
@@ -380,5 +385,24 @@
     <string name="rename_list_placeholder">Nombre de la lista</string>
     <string name="swipe_action_rename">Renombrar</string>
     <string name="swipe_action_delete">Borrar</string>
-    <string name="stats_times_format">×%1$d</string>
+    <string name="stats_times_format">En %1$d listas</string>
+    <string name="backend_auth_validation">Usuario: 3–30 letras, números, punto, guion o guion bajo. Correo válido. Contraseña de registro: mínimo 12 caracteres y máximo 72 bytes UTF-8.</string>
+    <string name="backend_auth_duplicate">El usuario o el correo ya está registrado.</string>
+    <string name="backend_auth_server">No se pudo completar la operación. Inténtalo de nuevo.</string>
+    <string name="backend_auth_storage">No se pudo guardar la sesión de forma segura.</string>
+    <string name="backend_registered">Cuenta creada. Inicia sesión con tus credenciales.</string>
+    <string name="catalog_refresh_failed">No se pudo actualizar el catálogo. Los productos guardados siguen disponibles.</string>
+    <string name="manual_previous">Anterior</string>
+    <string name="manual_next">Siguiente</string>
+    <string name="manual_load_failed">No se pudo abrir el manual de ayuda.</string>
+    <string name="forest_tagline">Tu compra, una pequeña aventura.</string>
+    <string name="forest_home_intro">Tu próxima compra empieza aquí</string>
+    <string name="forest_home_empty">Tu cesta espera su primera lista</string>
+    <string name="forest_no_results">No hay listas para esta búsqueda</string>
+    <string name="forest_password_show">Mostrar contraseña</string>
+    <string name="forest_password_hide">Ocultar contraseña</string>
+    <string name="forest_background_1">Huerto encantado</string>
+    <string name="forest_background_2">Mercado del bosque</string>
+    <string name="forest_background_3">Cocina acogedora</string>
+    <string name="forest_background_4">Bosque de aventura</string>
 </resources>

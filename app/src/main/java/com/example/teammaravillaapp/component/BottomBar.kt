@@ -1,5 +1,6 @@
 package com.example.teammaravillaapp.component
 
+import android.os.SystemClock
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
@@ -7,10 +8,12 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -54,12 +57,19 @@ fun BottomBar(
     onHome: () -> Unit,
     onRecipes: () -> Unit,
     onHistory: () -> Unit,
-    onProfile: () -> Unit
+    onProfile: () -> Unit,
+    onHomeDoubleTap: () -> Unit = onHome,
+    onProfileDoubleTap: () -> Unit = onProfile
 ) {
-    NavigationBar(modifier = modifier) {
+    val homeTaps = remember { HomeTapTracker() }
+    val profileTaps = remember { HomeTapTracker() }
+    NavigationBar(modifier = modifier, containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
         NavigationBarItem(
             selected = selectedButton == OptionButton.HOME,
-            onClick = onHome,
+            onClick = {
+                profileTaps.reset()
+                if (homeTaps.isDoubleTap(SystemClock.uptimeMillis())) onHomeDoubleTap() else onHome()
+            },
             icon = {
                 Icon(
                     imageVector = Icons.Default.Home,
@@ -72,7 +82,7 @@ fun BottomBar(
 
         NavigationBarItem(
             selected = selectedButton == OptionButton.RECIPES,
-            onClick = onRecipes,
+            onClick = { homeTaps.reset(); profileTaps.reset(); onRecipes() },
             icon = {
                 Icon(
                     imageVector = Icons.Default.Restaurant,
@@ -85,7 +95,7 @@ fun BottomBar(
 
         NavigationBarItem(
             selected = selectedButton == OptionButton.HISTORY,
-            onClick = onHistory,
+            onClick = { homeTaps.reset(); profileTaps.reset(); onHistory() },
             icon = {
                 Icon(
                     imageVector = Icons.Default.History,
@@ -98,7 +108,10 @@ fun BottomBar(
 
         NavigationBarItem(
             selected = selectedButton == OptionButton.PROFILE,
-            onClick = onProfile,
+            onClick = {
+                homeTaps.reset()
+                if (profileTaps.isDoubleTap(SystemClock.uptimeMillis())) onProfileDoubleTap() else onProfile()
+            },
             icon = {
                 Icon(
                     imageVector = Icons.Default.AccountCircle,

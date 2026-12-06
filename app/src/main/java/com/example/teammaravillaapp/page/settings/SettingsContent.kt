@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -16,9 +18,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
+import com.example.teammaravillaapp.component.ForestScene
 import com.example.teammaravillaapp.component.GeneralBackground
 import com.example.teammaravillaapp.component.ThemeModeRow
-import com.example.teammaravillaapp.component.Title
+import com.example.teammaravillaapp.component.resource
 import com.example.teammaravillaapp.model.ThemeMode
 
 /**
@@ -64,11 +67,12 @@ fun SettingsContent(
     onSelectMode: (ThemeMode) -> Unit
 ) {
     Box(Modifier.fillMaxSize()) {
-        GeneralBackground(overlayAlpha = 0.20f) {
+        GeneralBackground(bgRes = ForestScene.PROFILE.resource()) {
 
             Column(
                 Modifier
                     .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp, vertical = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
@@ -115,7 +119,6 @@ fun SettingsContent(
                     }
                 }
             }
-            // Box(Modifier.align(Alignment.BottomStart)) { BackButton(onClick = onBack) }
         }
     }
 }

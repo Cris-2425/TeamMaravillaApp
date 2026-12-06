@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
@@ -51,13 +52,13 @@ fun BackgroundGrid(
         ) {
             BackgroundTile(
                 selected = selectedBg == ListBackground.FONDO1,
-                title = ListBackground.FONDO1.name,
+                title = stringResource(R.string.forest_background_1),
                 imageRes = imageResProvider(ListBackground.FONDO1),
                 onClick = { onSelect(ListBackground.FONDO1) }
             )
             BackgroundTile(
                 selected = selectedBg == ListBackground.FONDO3,
-                title = ListBackground.FONDO3.name,
+                title = stringResource(R.string.forest_background_3),
                 imageRes = imageResProvider(ListBackground.FONDO3),
                 onClick = { onSelect(ListBackground.FONDO3) }
             )
@@ -69,13 +70,13 @@ fun BackgroundGrid(
         ) {
             BackgroundTile(
                 selected = selectedBg == ListBackground.FONDO2,
-                title = ListBackground.FONDO2.name,
+                title = stringResource(R.string.forest_background_2),
                 imageRes = imageResProvider(ListBackground.FONDO2),
                 onClick = { onSelect(ListBackground.FONDO2) }
             )
             BackgroundTile(
                 selected = selectedBg == ListBackground.FONDO4,
-                title = ListBackground.FONDO4.name,
+                title = stringResource(R.string.forest_background_4),
                 imageRes = imageResProvider(ListBackground.FONDO4),
                 onClick = { onSelect(ListBackground.FONDO4) }
             )

@@ -56,8 +56,8 @@ fun ProductImage(
     modifier: Modifier = Modifier,
     contentScale: ContentScale = ContentScale.Crop,
     showAbbrFallback: Boolean = true,
-    @DrawableRes placeholderRes: Int = R.drawable.logo,
-    @DrawableRes errorRes: Int = R.drawable.logo
+    @DrawableRes placeholderRes: Int = R.drawable.michi_symbol_day,
+    @DrawableRes errorRes: Int = R.drawable.michi_symbol_day
 ) {
     val context = LocalContext.current
     val abbr = name.trim().take(3).uppercase(Locale.getDefault()).ifEmpty { "?" }
@@ -156,7 +156,7 @@ fun ProductImage(
 @Suppress("unused")
 private object ProductImageSamples {
     @Composable
-    fun basic() {
+    fun Basic() {
         ProductImage(
             name = "Manzana",
             imageUrl = "https://example.com/images/apple.png",
@@ -172,7 +172,7 @@ private fun ProductImagePreview() {
         ProductImage(
             name = "Manzana",
             imageUrl = null,
-            imageRes = R.drawable.logo
+            imageRes = R.drawable.michi_symbol_day
         )
     }
 }

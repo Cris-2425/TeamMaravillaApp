@@ -1,13 +1,16 @@
 package com.example.teammaravillaapp.page.listdetail.component
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.model.ListViewType
@@ -52,37 +55,19 @@ internal fun ItemsContainer(
     onInc: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Surface(
-        modifier = modifier,
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        contentColor = MaterialTheme.colorScheme.onSurface
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(
-                    when (viewType) {
-                        ListViewType.COMPACT -> 10.dp
-                        else -> 12.dp
+    val fontScale = LocalDensity.current.fontScale
+    BoxWithConstraints(modifier.fillMaxWidth().testTag("shopping_items_${viewType.name}")) {
+        val columns = if (viewType == ListViewType.BUBBLES)
+            ((maxWidth + 8.dp) / (160.dp * fontScale.coerceAtLeast(1f) + 8.dp)).toInt().coerceIn(1, 4)
+        else 1
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            items.chunked(columns).forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { item ->
+                        ListItemRow(viewType, item, onToggleChecked, onRemove, onDec, onInc, Modifier.weight(1f))
                     }
-                ),
-            verticalArrangement = Arrangement.spacedBy(
-                when (viewType) {
-                    ListViewType.COMPACT -> 8.dp
-                    else -> 10.dp
+                    repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                 }
-            )
-        ) {
-            items.forEach { item ->
-                ListItemRow(
-                    viewType = viewType,
-                    item = item,
-                    onToggleChecked = onToggleChecked,
-                    onRemove = onRemove,
-                    onDec = onDec,
-                    onInc = onInc
-                )
             }
         }
     }

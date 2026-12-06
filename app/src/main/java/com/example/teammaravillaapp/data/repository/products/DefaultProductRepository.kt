@@ -1,27 +1,28 @@
 package com.example.teammaravillaapp.data.repository.products
 
-import com.example.teammaravillaapp.di.ApplicationScope
 import com.example.teammaravillaapp.data.local.repository.products.RoomProductRepository
 import com.example.teammaravillaapp.data.remote.datasource.products.RemoteProductDataSource
 import com.example.teammaravillaapp.data.seed.ProductData
+import com.example.teammaravillaapp.di.ApplicationScope
 import com.example.teammaravillaapp.model.Product
 import com.example.teammaravillaapp.model.ProductCategory
+import java.io.IOException
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import javax.inject.Inject
-import javax.inject.Singleton
 import retrofit2.HttpException
-import java.io.IOException
 
 /**
  * Implementación por defecto de [ProductRepository] con estrategia **offline-first**.
  *
  * Room es la **source of truth**: la UI consume siempre datos locales. Las operaciones de escritura
- * se aplican primero en local y la sincronización remota es *best-effort* para no penalizar UX.
+ * se mantienen locales; el catálogo remoto de Spring Boot es de solo lectura.
  *
  * ## Estrategia de refresco
  * - `observeProducts()` dispara un refresh remoto perezoso (`onStart`) para hidratar el caché.
@@ -50,7 +51,7 @@ import java.io.IOException
 class DefaultProductRepository @Inject constructor(
     private val remote: RemoteProductDataSource,
     private val local: RoomProductRepository,
-    @ApplicationScope private val appScope: CoroutineScope
+    @param:ApplicationScope private val appScope: CoroutineScope
 ) : ProductRepository {
 
     /**
@@ -104,10 +105,10 @@ class DefaultProductRepository @Inject constructor(
      * @return `Result.success(Unit)` si completa; `Result.failure` si ocurre error.
      */
     override suspend fun refreshProducts(): Result<Unit> =
-        runCatching { forceRefresh() }
+        runCatching { refreshMutex.withLock { forceRefresh() } }.onFailure { if (it is CancellationException) throw it }
 
     /**
-     * Inserta o actualiza un producto en local y replica en remoto (*best-effort*).
+     * Inserta o actualiza un producto solo en local.
      *
      * Se actualiza [lastRefreshMs] para evitar un pull inmediato que pueda sobrescribir el cambio.
      *
@@ -115,23 +116,21 @@ class DefaultProductRepository @Inject constructor(
      */
     override suspend fun upsert(product: Product) {
         local.upsert(product)
-        runCatching { remote.upsert(product) }
         lastRefreshMs = System.currentTimeMillis()
     }
 
     /**
-     * Elimina un producto por ID en local y replica en remoto (*best-effort*).
+     * Elimina un producto por ID solo en local.
      *
      * @param id ID del producto.
      */
     override suspend fun deleteById(id: String) {
         local.delete(id)
-        runCatching { remote.deleteById(id) }
         lastRefreshMs = System.currentTimeMillis()
     }
 
     /**
-     * Sobrescribe la colección completa en local y replica en remoto (*best-effort*).
+     * Sobrescribe la colección completa solo en local.
      *
      * Útil para sincronizaciones completas o importaciones.
      *
@@ -139,7 +138,6 @@ class DefaultProductRepository @Inject constructor(
      */
     override suspend fun saveProducts(products: List<Product>) {
         local.saveProducts(products)
-        runCatching { remote.overwriteAll(products) }
         lastRefreshMs = System.currentTimeMillis()
     }
 
@@ -150,7 +148,7 @@ class DefaultProductRepository @Inject constructor(
      */
     override suspend fun seedIfEmpty() {
         local.seedIfEmpty()
-        runCatching { refreshIfStale() }
+        runCatching { refreshIfStale() }.onFailure { if (it is CancellationException) throw it }
     }
 
     /**
@@ -166,7 +164,7 @@ class DefaultProductRepository @Inject constructor(
         refreshMutex.withLock {
             val nowLocked = System.currentTimeMillis()
             if (nowLocked - lastRefreshMs < refreshMinIntervalMs) return
-            runCatching { forceRefresh() }
+            runCatching { forceRefresh() }.onFailure { if (it is CancellationException) throw it }
         }
     }
 
@@ -183,23 +181,7 @@ class DefaultProductRepository @Inject constructor(
     private suspend fun forceRefresh() {
         val remoteList = remote.fetchAll()
 
-        val localById = local.getProducts().associateBy { it.id }
-
-        val merged = remoteList.map { remoteProduct ->
-            val localProduct = localById[remoteProduct.id]
-
-            remoteProduct.copy(
-                imageRes = remoteProduct.imageRes ?: localProduct?.imageRes,
-                imageUrl = remoteProduct.imageUrl ?: localProduct?.imageUrl,
-                category =
-                    if (remoteProduct.category == ProductCategory.OTHER)
-                        (localProduct?.category ?: remoteProduct.category)
-                    else
-                        remoteProduct.category
-            )
-        }
-
-        local.saveProducts(merged)
+        local.saveProducts(remoteList)
         lastRefreshMs = System.currentTimeMillis()
     }
 

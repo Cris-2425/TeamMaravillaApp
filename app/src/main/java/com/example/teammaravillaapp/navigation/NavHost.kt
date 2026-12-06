@@ -1,11 +1,13 @@
 package com.example.teammaravillaapp.navigation
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -91,6 +93,9 @@ fun TeamMaravillaNavHost(
     val isLoggedIn = sessionState is SessionState.LoggedIn
     val username = (sessionState as? SessionState.LoggedIn)?.username
 
+    val syncMessage by sessionViewModel.syncMessage.collectAsState()
+    val notice by sessionViewModel.notice.collectAsState()
+    if (sessionState == SessionState.Loading) { CircularProgressIndicator(); return }
     val actions = rememberNavActions(navController)
 
     SessionNavEffect(
@@ -104,17 +109,26 @@ fun TeamMaravillaNavHost(
         modifier = modifier
     ) { innerModifier, onUiEvent ->
 
+        Column {
+        notice?.let { Text(it) }
+        syncMessage?.let { message ->
+            Text(message)
+            androidx.compose.material3.TextButton(onClick = sessionViewModel::retrySync) { Text("Reintentar sincronización") }
+        }
+        if ((sessionState as? SessionState.LoggedIn)?.networkAuthenticated == false) {
+            Text("Sesión caducada: modo local. Cierra sesión y vuelve a entrar para conectar.")
+        }
         NavHost(
             navController = navController,
             startDestination = startDestination,
-            modifier = innerModifier
+            modifier = innerModifier.weight(1f)
         ) {
             composable(NavRoute.Splash.route) { SplashScreen() }
 
             composable(NavRoute.Login.route) {
                 Login(
                     onGoRegister = { actions.toRegister() },
-                    onLoggedIn = { actions.toHome() },
+                    onLoggedIn = { /* La sesión dirige la navegación. */ },
                     onUiEvent = onUiEvent
                 )
             }
@@ -122,7 +136,7 @@ fun TeamMaravillaNavHost(
             composable(NavRoute.Register.route) {
                 Register(
                     onBackToLogin = { actions.up() },
-                    onRegistered = { actions.toHome() },
+                    onRegistered = { actions.toLogin() },
                     onUiEvent = onUiEvent
                 )
             }
@@ -137,7 +151,7 @@ fun TeamMaravillaNavHost(
                         backStackEntry.savedStateHandle["focusSearch"] = false
                     },
                     onNavigateCreateList = { actions.toCreateList() },
-                    onNavigateRecipes = { actions.toRecipesSingleTop() },
+                    onNavigateRecipes = { actions.toRecipesSingleTop(favorites = true) },
                     onNavigateHistory = { actions.toHistorySingleTop() },
                     onOpenList = { listId -> actions.toListDetail(listId) },
                     onUiEvent = onUiEvent
@@ -170,8 +184,12 @@ fun TeamMaravillaNavHost(
                 )
             }
 
-            composable(NavRoute.Recipes.route) {
+            composable(NavRoute.Recipes.route, arguments = listOf(navArgument("favorites") {
+                type = NavType.BoolType
+                defaultValue = false
+            })) { entry ->
                 Recipes(
+                    initiallyShowFavorites = entry.arguments?.getBoolean("favorites") == true,
                     onBack = { actions.up() },
                     onRecipeClick = { id -> actions.toRecipesDetail(id) }
                 )
@@ -217,7 +235,7 @@ fun TeamMaravillaNavHost(
                     onNavigate = { option ->
                         when (option) {
                             ProfileOption.LISTS -> actions.toHomeSingleTop()
-                            ProfileOption.RECIPES -> actions.toRecipesSingleTop()
+                            ProfileOption.RECIPES -> actions.toRecipesSingleTop(favorites = true)
                             ProfileOption.SETTINGS -> actions.toSettings()
                             ProfileOption.STATS -> actions.toStats()
                             ProfileOption.HELP -> actions.toHelp()
@@ -290,6 +308,7 @@ fun TeamMaravillaNavHost(
                     onUiEvent = onUiEvent
                 )
             }
+        }
         }
     }
 }

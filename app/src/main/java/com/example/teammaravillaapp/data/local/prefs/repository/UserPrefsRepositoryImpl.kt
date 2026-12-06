@@ -1,18 +1,16 @@
 package com.example.teammaravillaapp.data.local.prefs.repository
 
-import android.util.Log
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import com.example.teammaravillaapp.data.local.prefs.keys.PrefKeys
 import com.example.teammaravillaapp.model.ListStyle
 import com.example.teammaravillaapp.model.ProductCategory
-import com.example.teammaravillaapp.util.TAG_GLOBAL
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * Implementación de [UserPrefsRepository] usando DataStore Preferences.
@@ -58,7 +56,6 @@ class UserPrefsRepositoryImpl @Inject constructor(
         dataStore.edit { prefs ->
             prefs[PrefKeys.KEY_LIST_STYLE] = style.name
         }
-        Log.d(TAG_GLOBAL, "Prefs(DataStore) → listStyle = $style")
     }
 
     /** Guarda el set completo de categorías ocultas. */
@@ -66,7 +63,6 @@ class UserPrefsRepositoryImpl @Inject constructor(
         dataStore.edit { prefs ->
             prefs[PrefKeys.KEY_CATEGORY_FILTER_SET] = hidden.map { it.name }.toSet()
         }
-        Log.d(TAG_GLOBAL, "Prefs(DataStore) → hiddenCategories = $hidden")
     }
 
     /** Alterna la visibilidad de una categoría individual. */
@@ -76,6 +72,5 @@ class UserPrefsRepositoryImpl @Inject constructor(
             if (!current.add(category.name)) current.remove(category.name)
             prefs[PrefKeys.KEY_CATEGORY_FILTER_SET] = current
         }
-        Log.d(TAG_GLOBAL, "Prefs(DataStore) → toggleCategory = $category")
     }
 }

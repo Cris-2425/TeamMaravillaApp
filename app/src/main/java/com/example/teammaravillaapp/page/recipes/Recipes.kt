@@ -1,6 +1,7 @@
 package com.example.teammaravillaapp.page.recipes
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -36,8 +37,10 @@ import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 fun Recipes(
     onBack: () -> Unit = {},
     onRecipeClick: (Int) -> Unit = {},
+    initiallyShowFavorites: Boolean = false,
     vm: RecipesViewModel = hiltViewModel()
 ) {
+    LaunchedEffect(vm, initiallyShowFavorites) { vm.setShowMine(initiallyShowFavorites) }
     val uiState = vm.uiState.collectAsStateWithLifecycle().value
 
     RecipesContent(

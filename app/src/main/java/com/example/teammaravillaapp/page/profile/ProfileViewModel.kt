@@ -1,12 +1,15 @@
 package com.example.teammaravillaapp.page.profile
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.data.local.prefs.user.ProfilePhotoPrefs
 import com.example.teammaravillaapp.data.repository.users.UsersRepository
+import com.example.teammaravillaapp.data.session.AccountStore
 import com.example.teammaravillaapp.ui.events.UiEvent
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -14,7 +17,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * ViewModel de Perfil.
@@ -43,7 +45,9 @@ import javax.inject.Inject
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
     private val photoPrefs: ProfilePhotoPrefs,
-    private val authRepository: UsersRepository
+    private val authRepository: UsersRepository,
+    private val accounts: AccountStore,
+    private val savedState: SavedStateHandle
 ) : ViewModel() {
 
     /**
@@ -82,9 +86,23 @@ class ProfileViewModel @Inject constructor(
      * vm.savePhoto(resultUri.toString())
      * }
      */
-    fun savePhoto(uriString: String) {
+    fun beginPhotoPick(launch: () -> Unit) {
         viewModelScope.launch {
-            runCatching { photoPrefs.saveUri(uriString) }
+            val owner = accounts.current() ?: return@launch
+            savedState["photoOwner"] = owner
+            launch()
+        }
+    }
+
+    fun savePhoto(uriString: String) {
+        val owner = savedState.get<String>("photoOwner")
+        if (owner == null) {
+            viewModelScope.launch { photoPrefs.discardCrop(uriString) }
+            return
+        }
+        savedState.remove<String>("photoOwner")
+        viewModelScope.launch {
+            runCatching { photoPrefs.saveUri(uriString, owner) }
                 .onFailure { _events.tryEmit(UiEvent.ShowSnackbar(R.string.snackbar_action_failed)) }
         }
     }

@@ -5,10 +5,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,6 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.component.GeneralBackground
+import com.example.teammaravillaapp.component.SectionCard
 import com.example.teammaravillaapp.data.seed.ListBackgrounds
 import com.example.teammaravillaapp.page.listdetail.component.ActiveFilterChip
 import com.example.teammaravillaapp.page.listdetail.component.CategorySection
@@ -34,8 +37,6 @@ import com.example.teammaravillaapp.page.listdetail.component.RecentUsedSection
 import com.example.teammaravillaapp.page.listdetail.component.RecentUsedTitle
 import com.example.teammaravillaapp.page.listdetail.component.SearchSection
 import com.example.teammaravillaapp.page.listdetail.usecase.ListDetailAction
-import kotlin.collections.component1
-import kotlin.collections.component2
 
 /**
  * UI pura de la pantalla ListDetail.
@@ -99,11 +100,11 @@ fun ListDetailContent(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-            contentPadding = PaddingValues(bottom = 120.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            contentPadding = PaddingValues(top = 12.dp, bottom = 120.dp)
         ) {
-            item {
-                if (isCategoryFilterActive) {
+            if (isCategoryFilterActive) {
+                item {
                     Column {
                         ActiveFilterChip(
                             selectedCategories = uiState.selectedCategories,
@@ -116,20 +117,28 @@ fun ListDetailContent(
             }
 
             item {
-                ListDetailHeader(
-                    title = userList.name,
-                    isCategoryFilterActive = isCategoryFilterActive,
-                    anyChecked = uiState.anyChecked,
-                    canClear = uiState.canClear,
-                    menuExpanded = menuExpanded,
-                    onMenuExpandedChange = { menuExpanded = it },
-                    onOpenCategoryFilter = onOpenCategoryFilter,
-                    onClearCategoryFilter = onClearCategoryFilter,
-                    onRemoveChecked = { onAction(ListDetailAction.RemoveChecked) },
-                    onUncheckAll = { onAction(ListDetailAction.UncheckAll) },
-                    onOpenClearListConfirm = { confirmClearExpanded = true },
-                    onOpenListViewTypes = onOpenListViewTypes
-                )
+                SectionCard {
+                    ListDetailHeader(
+                        title = userList.name,
+                        isCategoryFilterActive = isCategoryFilterActive,
+                        anyChecked = uiState.anyChecked,
+                        canClear = uiState.canClear,
+                        menuExpanded = menuExpanded,
+                        onMenuExpandedChange = { menuExpanded = it },
+                        onOpenCategoryFilter = onOpenCategoryFilter,
+                        onClearCategoryFilter = onClearCategoryFilter,
+                        onRemoveChecked = { onAction(ListDetailAction.RemoveChecked) },
+                        onUncheckAll = { onAction(ListDetailAction.UncheckAll) },
+                        onOpenClearListConfirm = { confirmClearExpanded = true },
+                        onOpenListViewTypes = onOpenListViewTypes
+                    )
+                    val checked = uiState.items.count { it.checked }
+                    val total = uiState.items.size
+                    Text(stringResource(R.string.home_list_subtitle_progress, checked, total),
+                        style = MaterialTheme.typography.bodyMedium)
+                    Spacer(Modifier.height(12.dp))
+                    LinearProgressIndicator(progress = { if (total == 0) 0f else checked.toFloat() / total }, modifier = Modifier.fillMaxWidth())
+                }
             }
 
             item {

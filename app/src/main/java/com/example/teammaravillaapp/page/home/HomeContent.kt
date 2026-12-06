@@ -1,20 +1,24 @@
 package com.example.teammaravillaapp.page.home
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Create
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.ShoppingCart
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -22,24 +26,28 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
+import com.example.teammaravillaapp.component.ForestEmpty
 import com.example.teammaravillaapp.component.GeneralBackground
 import com.example.teammaravillaapp.component.ListCard
 import com.example.teammaravillaapp.component.QuickActionsRow
 import com.example.teammaravillaapp.component.RenameListDialog
 import com.example.teammaravillaapp.component.SearchField
-import com.example.teammaravillaapp.component.SectionCard
 import com.example.teammaravillaapp.component.SwipeRowActions
+import com.example.teammaravillaapp.data.seed.ListBackgrounds
 import com.example.teammaravillaapp.model.CardInfo
 import com.example.teammaravillaapp.model.QuickActionData
 import com.example.teammaravillaapp.model.SearchFieldData
-import com.example.teammaravillaapp.page.recipes.RecipesUiState
+import com.example.teammaravillaapp.ui.theme.LocalForestDark
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
 /**
@@ -88,7 +96,7 @@ import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
  *   onSearchChange = { vm.onSearchChange(it) },
  *   onNavigateCreateList = { nav.navigate("createList") },
  *   onOpenList = { id -> nav.navigate("listDetail/$id") },
- *   onDelete = { id -> vm.requestDelete(id) },
+ *   onDelete = { id -> vm.commitDelete(id) },
  *   onRename = { id, newName -> vm.renameList(id, newName) }
  * )
  * }
@@ -126,7 +134,7 @@ fun HomeContent(
     val quickActions = listOf(
         QuickActionData(Icons.Default.ShoppingCart, labelNewList),
         QuickActionData(Icons.Default.Favorite, labelFavorites),
-        QuickActionData(Icons.Default.Create, labelHistory)
+        QuickActionData(Icons.Default.History, labelHistory)
     )
 
     GeneralBackground(modifier = modifier.fillMaxSize()) {
@@ -138,9 +146,22 @@ fun HomeContent(
             contentPadding = PaddingValues(bottom = 120.dp)
         ) {
             item {
-                Spacer(Modifier.height(12.dp))
+                Surface(shape = MaterialTheme.shapes.large,
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer) {
+                    Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Column(Modifier.weight(1f)) {
+                            Text(stringResource(R.string.forest_home_intro), style = MaterialTheme.typography.titleLarge)
+                            Text(stringResource(R.string.forest_tagline), style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer)
+                        }
+                        Image(painterResource(if (LocalForestDark.current) R.drawable.cupito_night else R.drawable.cupito_default), null, Modifier.size(88.dp))
+                    }
+                }
+                Spacer(Modifier.height(16.dp))
 
-                SectionCard {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     SearchField(
                         modifier = Modifier.focusRequester(focusRequester),
                         searchData = SearchFieldData(
@@ -149,8 +170,6 @@ fun HomeContent(
                         ),
                         onValueChange = onSearchChange
                     )
-
-                    Spacer(Modifier.height(12.dp))
 
                     QuickActionsRow(
                         actions = quickActions,
@@ -166,20 +185,18 @@ fun HomeContent(
             }
 
             item {
-                SectionCard {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
                         text = stringResource(R.string.home_recent_lists_title),
                         style = MaterialTheme.typography.titleMedium
                     )
 
-                    Spacer(Modifier.height(10.dp))
-
                     if (uiState.rows.isEmpty()) {
-                        Text(
-                            text = stringResource(R.string.nav_title_lists),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                        ForestEmpty(title = stringResource(if (uiState.search.isBlank()) R.string.forest_home_empty else R.string.forest_no_results)) {
+                            Button(onClick = onNavigateCreateList, modifier = Modifier.fillMaxWidth()) {
+                                Text(stringResource(R.string.home_quick_new_list))
+                            }
+                        }
                     } else {
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             Text(
@@ -203,6 +220,7 @@ fun HomeContent(
                                 }
 
                                 SwipeRowActions(
+                                    modifier = Modifier.testTag("home-list-$id"),
                                     rowKey = id,
                                     onEdit = { renameTarget = id to list.name },
                                     onDelete = { onDelete(id) }
@@ -210,21 +228,15 @@ fun HomeContent(
                                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                         ListCard(
                                             cardInfo = CardInfo(
-                                                imageID = R.drawable.list_supermarket,
+                                                imageID = ListBackgrounds.getBackgroundRes(list.background),
                                                 imageDescription = list.name,
                                                 title = list.name,
                                                 subtitle = subtitle
                                             ),
                                             modifier = Modifier.fillMaxWidth(),
-                                            onClick = { onOpenList(id) }
+                                            onClick = { onOpenList(id) },
+                                            progress = if (p.totalCount > 0) p.checkedCount.toFloat() / p.totalCount else null
                                         )
-
-                                        if (p.totalCount > 0) {
-                                            LinearProgressIndicator(
-                                                progress = { p.checkedCount.toFloat() / p.totalCount.toFloat() },
-                                                modifier = Modifier.fillMaxWidth()
-                                            )
-                                        }
                                     }
                                 }
                             }

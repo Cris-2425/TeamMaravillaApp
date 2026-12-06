@@ -1,5 +1,6 @@
 package com.example.teammaravillaapp.page.help.component
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -40,7 +41,8 @@ internal fun HelpCard(title: String, body: String) {
     Surface(
         shape = MaterialTheme.shapes.extraLarge,
         tonalElevation = 2.dp,
-        color = MaterialTheme.colorScheme.surface
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
     ) {
         Column(Modifier.fillMaxWidth().padding(14.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium)

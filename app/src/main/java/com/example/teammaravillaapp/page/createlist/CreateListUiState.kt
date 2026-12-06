@@ -1,9 +1,10 @@
 package com.example.teammaravillaapp.page.createlist
 
 import androidx.annotation.StringRes
+import com.example.teammaravillaapp.component.BackgroundGrid
 import com.example.teammaravillaapp.model.ListBackground
 import com.example.teammaravillaapp.model.Product
-import com.example.teammaravillaapp.component.BackgroundGrid
+
 /**
  * Estado de UI para la pantalla de **creación de listas**.
  *
@@ -23,10 +24,11 @@ import com.example.teammaravillaapp.component.BackgroundGrid
  */
 data class CreateListUiState(
     val name: String = "",
+    val isSaving: Boolean = false,
     val selectedBackground: ListBackground = ListBackground.FONDO1,
 
     val isLoadingCatalog: Boolean = false,
-    @StringRes val catalogErrorResId: Int? = null,
+    @field:StringRes val catalogErrorResId: Int? = null,
 
     val catalogProducts: List<Product> = emptyList(),
 
@@ -39,4 +41,5 @@ data class CreateListUiState(
      * @return Nombre “trimmed”.
      */
     val trimmedName: String get() = name.trim()
+    val canSave: Boolean get() = trimmedName.length in 1..120 && !isSaving
 }

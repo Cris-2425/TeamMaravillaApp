@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -17,10 +19,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
+import com.example.teammaravillaapp.component.ForestEmpty
+import com.example.teammaravillaapp.component.ForestScene
 import com.example.teammaravillaapp.component.GeneralBackground
 import com.example.teammaravillaapp.component.ListCard
 import com.example.teammaravillaapp.component.SectionCard
-import com.example.teammaravillaapp.component.Title
+import com.example.teammaravillaapp.component.resource
 import com.example.teammaravillaapp.model.CardInfo
 
 /**
@@ -69,11 +73,12 @@ fun HistoryContent(
     onRemove: (String) -> Unit
 ) {
     Box(Modifier.fillMaxSize()) {
-        GeneralBackground(overlayAlpha = 0.20f) {
+        GeneralBackground(bgRes = ForestScene.STATISTICS.resource()) {
             Column(
                 Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                    .padding(horizontal = 16.dp, vertical = 14.dp)
+                    .verticalScroll(rememberScrollState()).padding(bottom = 96.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 Spacer(Modifier.height(12.dp))
@@ -89,11 +94,7 @@ fun HistoryContent(
                         }
 
                         uiState.rows.isEmpty() -> {
-                            Text(
-                                text = stringResource(R.string.history_empty),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                            ForestEmpty(stringResource(R.string.history_empty))
                         }
 
                         else -> {
@@ -129,7 +130,6 @@ fun HistoryContent(
                         }
                     }
                 }
-                // TextButton(onClick = onBack) { Text(stringResource(R.string.common_back)) }
             }
         }
     }

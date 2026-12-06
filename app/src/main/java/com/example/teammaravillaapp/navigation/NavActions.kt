@@ -1,8 +1,8 @@
 package com.example.teammaravillaapp.navigation
 
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.NavOptionsBuilder
-import androidx.navigation.NavGraph.Companion.findStartDestination
 
 /**
  * Conjunto de acciones de navegación tipadas para centralizar rutas y opciones.
@@ -61,7 +61,7 @@ class NavActions(private val navController: NavHostController) {
     fun toListDetail(listId: String) =
         navigate(NavRoute.ListDetail.createRoute(listId))
 
-    fun toRecipes() = navigate(NavRoute.Recipes.route)
+    fun toRecipes() = navigate(NavRoute.Recipes.createRoute())
 
     fun toRecipesDetail(recipeId: Int) =
         navigate(NavRoute.RecipesDetail.createRoute(recipeId))
@@ -99,16 +99,36 @@ class NavActions(private val navController: NavHostController) {
         restoreState = true
     }
 
-    fun toRecipesSingleTop() = navigate(NavRoute.Recipes.route) {
+    fun toHomeRoot() {
+        if (!navController.popBackStack(NavRoute.Home.route, inclusive = false)) {
+            navigate(NavRoute.Home.route) { launchSingleTop = true }
+        }
+        navController.clearBackStack(NavRoute.Home.route)
+    }
+
+    fun toRecipesSingleTop(favorites: Boolean = false) = navigate(NavRoute.Recipes.createRoute(favorites)) {
         popUpTo(NavRoute.Home.route) { saveState = true }
         launchSingleTop = true
-        restoreState = true
+        // Un acceso explícito debe aplicar su filtro, no los argumentos de una pila guardada.
+        restoreState = false
     }
 
     fun toHistorySingleTop() = navigate(NavRoute.History.route) {
         popUpTo(NavRoute.Home.route) { saveState = true }
         launchSingleTop = true
         restoreState = true
+    }
+
+    fun toProfileRoot() {
+        if (navController.currentDestination?.route != NavRoute.Profile.route &&
+            !navController.popBackStack(NavRoute.Profile.route, inclusive = false)) {
+            navigate(NavRoute.Profile.route) {
+                popUpTo(NavRoute.Home.route) { inclusive = false }
+                launchSingleTop = true
+                restoreState = false
+            }
+        }
+        navController.clearBackStack(NavRoute.Profile.route)
     }
 
     fun toProfileSingleTop() = navigate(NavRoute.Profile.route) {

@@ -9,6 +9,7 @@ import com.example.teammaravillaapp.data.repository.recipes.RecipesRepository
 import com.example.teammaravillaapp.navigation.NavRoute
 import com.example.teammaravillaapp.ui.events.UiEvent
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -18,9 +19,8 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * ViewModel de la pantalla “Seleccionar lista”.
@@ -142,7 +142,7 @@ class SelectListViewModel @Inject constructor(
      * @throws IllegalArgumentException Validación de negocio: listId blank (si decides validarlo).
      * @throws Exception No se propaga: se captura y se notifica por snackbar.
      *
-     * @see ListsRepository.updateProductIds
+     * @see ListsRepository.addProductIds
      *
      * Ejemplo de uso:
      * {@code
@@ -163,31 +163,23 @@ class SelectListViewModel @Inject constructor(
             return
         }
 
+        if (_isSaving.value) return
+        _isSaving.value = true
         viewModelScope.launch {
-            if (_isSaving.value) return@launch
-            _isSaving.value = true
-
-            val result = runCatching {
-                val currentList = listsRepository.get(listId)
-                if (currentList == null) {
-                    _events.tryEmit(UiEvent.ShowSnackbar(R.string.snackbar_action_failed))
-                    return@launch
-                }
-
-                val mergedIds = (currentList.productIds + recipe.productIds).distinct()
-                listsRepository.updateProductIds(listId, mergedIds)
-            }
-
-            result
-                .onSuccess {
+            try {
+                if (listsRepository.addProductIds(listId, recipe.productIds)) {
                     _events.tryEmit(UiEvent.ShowSnackbar(R.string.ingredients_added_to_the_list))
                     onSuccessNavigate?.invoke()
-                }
-                .onFailure {
+                } else {
                     _events.tryEmit(UiEvent.ShowSnackbar(R.string.snackbar_action_failed))
                 }
-
-            _isSaving.update { false }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                _events.tryEmit(UiEvent.ShowSnackbar(R.string.snackbar_action_failed))
+            } finally {
+                _isSaving.value = false
+            }
         }
     }
 }

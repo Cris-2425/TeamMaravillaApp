@@ -5,11 +5,11 @@ import androidx.lifecycle.viewModelScope
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.data.repository.lists.ListsRepository
 import com.example.teammaravillaapp.data.repository.products.ProductRepository
-import com.example.teammaravillaapp.data.seed.ProductData
 import com.example.teammaravillaapp.model.ListBackground
 import com.example.teammaravillaapp.model.UserList
 import com.example.teammaravillaapp.ui.events.UiEvent
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -17,8 +17,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * ViewModel de la pantalla **CreateList**.
@@ -54,52 +54,29 @@ class CreateListViewModel @Inject constructor(
     val events: SharedFlow<UiEvent> = _events.asSharedFlow()
 
     init {
+        viewModelScope.launch {
+            productRepository.observeProducts().collect { products ->
+                _uiState.update { state ->
+                    state.copy(catalogProducts = products,
+                        selectedProducts = products.filter { product -> state.selectedProducts.any { it.id == product.id } })
+                }
+            }
+        }
         refreshCatalog()
     }
 
-    /**
-     * Refresca el catálogo de productos con enfoque “best effort”.
-     *
-     * Flujo:
-     * 1) Carga local (rápido) para mostrar contenido lo antes posible.
-     * 2) Lanza refresh remoto en segundo plano.
-     * 3) Si remoto falla y no había local, aplica seed de emergencia.
-     *
-     * @return Unit.
-     *
-     * @throws Exception No se propaga; se controla internamente usando `runCatching`.
-     *
-     * Ejemplo de uso:
-     * {@code
-     * vm.refreshCatalog()
-     * }
-     */
     fun refreshCatalog() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoadingCatalog = true, catalogErrorResId = null) }
-
-            val local = runCatching { productRepository.getLocalProducts() }.getOrDefault(emptyList())
-
-            _uiState.update {
-                it.copy(
-                    isLoadingCatalog = false,
-                    catalogProducts = local,
-                    catalogErrorResId = null
-                )
-            }
-
-            // Best-effort refresh (no bloquea UI)
-            val refreshOk = runCatching { productRepository.refreshProducts() }.isSuccess
-
-            if (!refreshOk && local.isEmpty()) {
-                _events.tryEmit(UiEvent.ShowSnackbar(R.string.snackbar_catalog_seeded))
-                _uiState.update {
-                    it.copy(
-                        catalogErrorResId = R.string.snackbar_catalog_seeded,
-                        catalogProducts = ProductData.allProducts
-                    )
-                }
-                runCatching { productRepository.saveProducts(ProductData.allProducts) }
+            try {
+                productRepository.refreshProducts().getOrThrow()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                _uiState.update { it.copy(catalogErrorResId = R.string.catalog_refresh_failed) }
+                _events.tryEmit(UiEvent.ShowSnackbar(R.string.catalog_refresh_failed))
+            } finally {
+                _uiState.update { it.copy(isLoadingCatalog = false) }
             }
         }
     }
@@ -157,43 +134,28 @@ class CreateListViewModel @Inject constructor(
         }
     }
 
-    /**
-     * Guarda la lista con los datos actuales del estado.
-     *
-     * Validación:
-     * - Si el nombre está vacío tras trim, se notifica con snackbar informativa, pero se deja que
-     *   el repositorio/flujo de UI decida el nombre final (si quieres, puedes normalizar aquí).
-     *
-     * @param onListCreated Callback con el ID resultante de la lista persistida.
-     *                      No debe ser nulo.
-     * @return Unit.
-     *
-     * @throws Exception No se propaga; en caso de error se emite Snackbar genérico.
-     *
-     * Ejemplo:
-     * {@code
-     * vm.save { newId -> navController.navigate("listDetail/$newId") }
-     * }
-     */
     fun save(onListCreated: (String) -> Unit) {
         val state = _uiState.value
-        val name = state.trimmedName
-
-        if (name.isBlank()) {
-            _events.tryEmit(UiEvent.ShowSnackbar(R.string.snackbar_list_name_defaulted))
-        }
-
+        if (!state.canSave) return
+        _uiState.update { it.copy(isSaving = true) }
         val newList = UserList(
             id = "",
-            name = name,
+            name = state.trimmedName,
             background = state.selectedBackground,
             productIds = state.selectedProducts.map { it.id }
         )
-
         viewModelScope.launch {
-            runCatching { listsRepository.add(newList) }
-                .onSuccess { id -> onListCreated(id) }
-                .onFailure { _events.tryEmit(UiEvent.ShowSnackbar(R.string.snackbar_action_failed)) }
+            try {
+                val id = listsRepository.add(newList)
+                // Keep the successful attempt locked until navigation removes this screen.
+                onListCreated(id)
+            } catch (cancelled: CancellationException) {
+                _uiState.update { it.copy(isSaving = false) }
+                throw cancelled
+            } catch (_: Exception) {
+                _uiState.update { it.copy(isSaving = false) }
+                _events.tryEmit(UiEvent.ShowSnackbar(R.string.snackbar_action_failed))
+            }
         }
     }
 }

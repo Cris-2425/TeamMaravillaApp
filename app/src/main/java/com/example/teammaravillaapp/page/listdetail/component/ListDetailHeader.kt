@@ -2,14 +2,12 @@ package com.example.teammaravillaapp.page.listdetail.component
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material3.Divider
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -20,9 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
-import com.example.teammaravillaapp.component.Title
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
 /**
@@ -79,13 +75,11 @@ internal fun ListDetailHeader(
     onOpenListViewTypes: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Spacer(Modifier.height(8.dp))
-
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.weight(1f)) { Title(texto = title) }
+        Text(title, Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
 
         Box {
             IconButton(onClick = { onMenuExpandedChange(true) }) {
@@ -116,7 +110,7 @@ internal fun ListDetailHeader(
                     }
                 )
 
-                Divider()
+                HorizontalDivider()
 
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.list_detail_menu_remove_checked)) },
@@ -136,7 +130,7 @@ internal fun ListDetailHeader(
                     }
                 )
 
-                Divider()
+                HorizontalDivider()
 
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.list_detail_menu_clear_list)) },
@@ -147,7 +141,7 @@ internal fun ListDetailHeader(
                     }
                 )
 
-                Divider()
+                HorizontalDivider()
 
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.list_detail_menu_view_type)) },

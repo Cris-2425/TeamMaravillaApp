@@ -42,7 +42,7 @@ import com.example.teammaravillaapp.R
  * usado para mostrar su nombre en la interfaz.
  */
 enum class ProfileOption(
-    @StringRes val labelRes: Int
+    @field:StringRes val labelRes: Int
 ) {
     /** Opción para ver las listas creadas por el usuario. */
     LISTS(R.string.profile_option_lists),

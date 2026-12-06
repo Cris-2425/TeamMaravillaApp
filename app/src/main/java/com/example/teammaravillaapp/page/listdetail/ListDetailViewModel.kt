@@ -14,6 +14,7 @@ import com.example.teammaravillaapp.page.listdetail.usecase.RefreshCatalogUseCas
 import com.example.teammaravillaapp.ui.events.UiEvent
 import com.example.teammaravillaapp.ui.events.UiResult
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -22,14 +23,13 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * ViewModel de la pantalla **ListDetail** (detalle de una lista).
  *
  * Responsabilidades:
  * - Exponer un [StateFlow] inmutable de [ListDetailUiState] para que la UI pinte sin lógica de negocio.
- * - Gestionar acciones del usuario mediante [com.example.teammaravillaapp.page.listdetail.usecase.ListDetailAction]:
+ * - Gestionar acciones del usuario mediante [ListDetailAction]:
  *   - Acciones de UI (ej. búsqueda) actualizan estado local (query).
  *   - Acciones de dominio/persistencia delegan en [ListDetailHandleActionUseCase].
  * - Emitir eventos de un solo uso (snackbars) a través de [events] con [UiEvent].
@@ -133,7 +133,7 @@ class ListDetailViewModel @Inject constructor(
      * Punto de entrada único para gestionar acciones del usuario.
      *
      * Reglas:
-     * - [com.example.teammaravillaapp.page.listdetail.usecase.ListDetailAction.QueryChanged] actualiza solo el estado local (no toca repositorio).
+     * - [ListDetailAction.QueryChanged] actualiza solo el estado local (no toca repositorio).
      * - El resto de acciones requieren un `listId` real; si no existe, se ignoran.
      * - Tras acciones relevantes, se emiten snackbars informativos.
      *

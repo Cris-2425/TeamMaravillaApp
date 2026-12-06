@@ -5,7 +5,6 @@ import android.content.Intent
 import androidx.core.net.toUri
 import com.example.teammaravillaapp.R
 
-
 /**
  * Construye un [Intent] ACTION_SENDTO para enviar feedback por email con asunto/cuerpo pre-rellenados.
  *

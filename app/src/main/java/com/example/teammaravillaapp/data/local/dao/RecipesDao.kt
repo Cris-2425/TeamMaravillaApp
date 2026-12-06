@@ -1,10 +1,9 @@
 package com.example.teammaravillaapp.data.local.dao
 
 import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
+import androidx.room.Upsert
 import com.example.teammaravillaapp.data.local.entity.RecipeEntity
 import com.example.teammaravillaapp.data.local.entity.RecipeIngredientLineRoom
 import com.example.teammaravillaapp.data.local.entity.RecipeIngredientsCrossRef
@@ -31,6 +30,16 @@ import kotlinx.coroutines.flow.Flow
  */
 @Dao
 interface RecipesDao {
+    @Query("DELETE FROM recipe_ingredients WHERE recipeId = :id")
+    suspend fun clearRefsFor(id: Int)
+
+    @Transaction
+    suspend fun updateCatalog(recipes: List<RecipeEntity>, refs: List<RecipeIngredientsCrossRef>) {
+        upsertRecipes(recipes)
+        recipes.forEach { clearRefsFor(it.id) }
+        upsertCrossRefs(refs)
+    }
+
 
     /**
      * Observa todas las recetas con sus ingredientes, ordenadas por `title`.
@@ -82,7 +91,7 @@ interface RecipesDao {
      *
      * @param items Recetas a persistir.
      */
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsertRecipes(items: List<RecipeEntity>)
 
     /**
@@ -92,7 +101,7 @@ interface RecipesDao {
      *
      * @param items Relaciones receta-producto a persistir.
      */
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsertCrossRefs(items: List<RecipeIngredientsCrossRef>)
 
     /**

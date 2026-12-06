@@ -1,11 +1,17 @@
 package com.example.teammaravillaapp.page.camera
 
+import android.net.Uri
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Cached
 import androidx.compose.material.icons.filled.FlashOff
@@ -25,13 +31,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.component.GeneralBackground
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Spacer
+import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
 /**
  * Pantalla de cámara (UI pura / capa de **presentación**).
@@ -44,7 +50,7 @@ import androidx.compose.foundation.layout.Spacer
  * 2) **Separación de responsabilidades**: evita recomposiciones “peligrosas” que rompan CameraX.
  *
  * @param uiState Estado inmutable que describe el “qué” se debe renderizar:
- * - permisos, capturando/guardando, flash/torch, zoom y [android.net.Uri] capturada.
+ * - permisos, capturando/guardando, flash/torch, zoom y [Uri] capturada.
  * Restricciones:
  * - `zoomRatio` debe estar en el rango `[1f..maxZoomRatio]` (se coacciona defensivamente en UI).
  * - `maxZoomRatio` debe ser >= 1f.
@@ -119,7 +125,8 @@ fun CameraContent(
 
     val back = stringResource(R.string.common_back)
 
-    GeneralBackground(overlayAlpha = 0.18f) {
+    TeamMaravillaAppTheme(darkTheme = true) {
+    GeneralBackground(overlayAlpha = 1f, showTopHalo = false) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -138,7 +145,13 @@ fun CameraContent(
                         modifier = Modifier.padding(12.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Text(permissionMissing)
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Image(painterResource(R.drawable.cupito_camera), null, Modifier.size(64.dp))
+                            Text(permissionMissing, modifier = Modifier.weight(1f))
+                        }
                         Button(onClick = onRequestPermission) { Text(permissionGrant) }
                     }
                 }
@@ -199,7 +212,9 @@ fun CameraContent(
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .fillMaxWidth()
-                        .padding(16.dp),
+                        .padding(12.dp)
+                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.96f), MaterialTheme.shapes.large)
+                        .padding(8.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Row(
@@ -257,5 +272,6 @@ fun CameraContent(
 
             OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text(back) }
         }
+    }
     }
 }

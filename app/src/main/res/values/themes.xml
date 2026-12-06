@@ -1,18 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <style name="Theme.TeamMaravillaApp" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.TeamMaravillaApp" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F2F6EF</item>
+        <item name="android:statusBarColor">#F2F6EF</item>
+        <item name="android:navigationBarColor">#F2F6EF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
     <style name="Theme.TeamMaravillaApp.Splash" parent="Theme.SplashScreen">
-        <!-- Fondo detrás del icono -->
-        <item name="windowSplashScreenBackground">@color/white</item>
-
-        <!-- Icono mostrado en el splash (lo normal es un logo simple). -->
-        <!-- Si quieres usar la ilustración completa, puede verse “demasiado grande”.
-             Recomendación: usa un logo y luego enseñas la imagen en tu SplashScreen composable. -->
-        <item name="windowSplashScreenAnimatedIcon">@drawable/logo</item>
-
-        <!-- Tema real al terminar el splash -->
+        <item name="windowSplashScreenBackground">#F2F6EF</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/michi_launcher_face</item>
         <item name="postSplashScreenTheme">@style/Theme.TeamMaravillaApp</item>
     </style>
-
 </resources>

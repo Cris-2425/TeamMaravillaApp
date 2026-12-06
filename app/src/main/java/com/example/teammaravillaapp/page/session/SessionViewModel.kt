@@ -2,76 +2,51 @@ package com.example.teammaravillaapp.page.session
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.teammaravillaapp.data.local.db.AppDatabase
+import com.example.teammaravillaapp.data.repository.users.UsersRepository
 import com.example.teammaravillaapp.data.session.SessionStore
+import com.example.teammaravillaapp.data.sync.SyncEngine
+import com.example.teammaravillaapp.data.sync.SyncResult
+import com.example.teammaravillaapp.data.sync.SyncScheduler
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.launch
 
-/**
- * ViewModel que materializa el estado de sesión global en un único [SessionState] observable.
- *
- * La UI consume un `StateFlow` estable en lugar de combinar manualmente múltiples `Flow` de [SessionStore].
- * Esto reduce complejidad en Compose y evita inconsistencias entre campos (p. ej. `loggedIn` y `username`).
- *
- * ### Regla de seguridad en arranque
- * Si existe una sesión marcada como activa pero `rememberMe == false`, se limpia la sesión al iniciar.
- * Esto previene “auto-login” indeseado tras reinicios cuando el usuario optó por no recordar sesión.
- *
- * ## Concurrencia
- * - Construye [sessionState] con `combine` y lo convierte a `StateFlow` mediante `stateIn`.
- * - `SharingStarted.WhileSubscribed(5_000)` evita trabajo continuo cuando no hay observadores.
- *
- * @property sessionState Estado de sesión listo para consumir en UI (Compose).
- * @constructor Inyecta [SessionStore] como fuente de verdad de sesión.
- *
- * @see SessionStore
- * @see SessionState
- */
 @HiltViewModel
-class SessionViewModel @Inject constructor(
-    private val sessionStore: SessionStore
-) : ViewModel() {
-
-    init {
-        viewModelScope.launch {
-            val loggedIn = sessionStore.isLoggedIn.first()
-            val remember = sessionStore.rememberMe.first()
-
-            if (loggedIn && !remember) {
-                sessionStore.clearSession()
-            }
-        }
-    }
-
-    /**
-     * Estado de sesión derivado de [SessionStore].
-     *
-     * - `Loading` como valor inicial para evitar estados transitorios durante el primer collect.
-     * - `distinctUntilChanged()` para minimizar recomposiciones en UI.
-     *
-     * @return `StateFlow` con el estado actual de sesión.
-     */
-    val sessionState: StateFlow<SessionState> =
-        combine(
-            sessionStore.isLoggedIn,
-            sessionStore.rememberMe,
-            sessionStore.username
-        ) { loggedIn, rememberMe, username ->
+class SessionViewModel @Inject constructor(store: SessionStore, users: UsersRepository,
+    private val scheduler: SyncScheduler,
+    db: AppDatabase,
+    sync: SyncEngine) : ViewModel() {
+    init { scheduler.start(); viewModelScope.launch { users.validateSession() } }
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val syncMessage = store.session.flatMapLatest { session ->
+        if (session == null) flowOf(null) else combine(db.syncDao().observe(session.userId), sync.status) { pending, status ->
             when {
-                !loggedIn -> SessionState.LoggedOut
-                else -> SessionState.LoggedIn(username = username, canAutoLogin = rememberMe)
+                pending.any { it.error != null } -> {
+                    val failed = pending.first { it.error != null }
+                    val label = if (failed.kind == "LIST") db.syncDao().list(session.userId, failed.resourceId)?.name ?: "Lista eliminada"
+                        else "Favorito ${failed.resourceId}"
+                    "$label: no se pudo sincronizar (${failed.error}). Corrige los datos o reintenta."
+                }
+                session.usableToken() == null && pending.isNotEmpty() -> "Cambios guardados localmente. Vuelve a iniciar sesión para sincronizar."
+                status == SyncResult.RETRY -> "Sin conexión con el servidor. Los cambios se conservan y se reintentarán."
+                status == SyncResult.BLOCKED -> "No se pudo sincronizar. Revisa los datos y reintenta."
+                pending.isNotEmpty() -> "Cambios guardados localmente: ${pending.size} pendientes de sincronizar."
+                else -> null
             }
         }
-            .distinctUntilChanged()
-            .stateIn(
-                scope = viewModelScope,
-                started = SharingStarted.WhileSubscribed(5_000),
-                initialValue = SessionState.Loading
-            )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    fun retrySync() { viewModelScope.launch { scheduler.retry() } }
+    val notice = combine(store.notice, sync.status) { message, status ->
+        if (status == SyncResult.DONE && message?.startsWith("Sin conexión con el servidor.") == true) null else message
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    val sessionState: StateFlow<SessionState> = combine(store.ready, store.session) { ready, session ->
+        when {
+            !ready -> SessionState.Loading
+            session == null -> SessionState.LoggedOut
+            else -> SessionState.LoggedIn(session.username, session.rememberMe, session.userId, session.usableToken() != null)
+        }
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, SessionState.Loading)
 }

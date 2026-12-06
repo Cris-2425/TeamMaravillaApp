@@ -3,45 +3,22 @@ package com.example.teammaravillaapp.page.profile
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.res.stringResource
+import com.example.teammaravillaapp.R
+import com.example.teammaravillaapp.data.local.photos.PhotoStorage
 import com.yalantis.ucrop.UCrop
-import java.io.File
 
-/**
- * Crea y recuerda los launchers necesarios para:
- * - seleccionar una imagen desde el sistema (GetContent)
- * - recortarla con UCrop (StartActivityForResult)
- *
- * Objetivo:
- * - Mantener la pantalla contenedora [Profile] limpia y legible.
- * - Encapsular detalles Android/UCrop en un único lugar reutilizable.
- *
- * @param context Contexto usado para crear el destino de cache y el Intent de UCrop.
- * Restricciones: no nulo.
- * @param onCropped Callback invocado cuando UCrop finaliza correctamente.
- * Recibe el Uri resultante en formato String (ej. "content://...").
- * Restricciones: no nulo.
- * @param onCropError Callback invocado cuando UCrop falla o devuelve un resultado inválido.
- * Restricciones: no nulo.
- *
- * @return [ProfileImagePickers] con una función [ProfileImagePickers.pickImage] lista para usarse desde UI.
- *
- * @see UCrop Librería de recorte utilizada.
- *
- * Ejemplo de uso:
- * {@code
- * val pickers = rememberProfileImagePickers(
- *   context = context,
- *   onCropped = { uri -> vm.savePhoto(uri) },
- *   onCropError = { vm.onCropError() }
- * )
- *
- * // desde un botón:
- * pickers.pickImage()
- * }
- */
 @Composable
 internal fun rememberProfileImagePickers(
     context: Context,
@@ -49,10 +26,17 @@ internal fun rememberProfileImagePickers(
     onCropError: () -> Unit
 ): ProfileImagePickers {
 
-    fun createCropDestUri(): android.net.Uri =
-        android.net.Uri.fromFile(
-            File(context.cacheDir, "profile_${System.currentTimeMillis()}.jpg")
-        )
+    val colors = MaterialTheme.colorScheme
+    val cropTitle = stringResource(R.string.profile_change_photo)
+    val photos = remember(context) { PhotoStorage(context.applicationContext) }
+    var destination by rememberSaveable { mutableStateOf<String?>(null) }
+    fun createCropDestUri(): Uri = Uri.fromFile(
+        photos.profileCropFile()
+    ).also { destination = it.toString() }
+    fun discard() {
+        photos.discardProfileCrop(destination)
+        destination = null
+    }
 
     val cropLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
@@ -62,10 +46,14 @@ internal fun rememberProfileImagePickers(
         when {
             result.resultCode == Activity.RESULT_OK && data != null -> {
                 val output = UCrop.getOutput(data)
-                if (output != null) onCropped(output.toString()) else onCropError()
+                if (output != null && output.toString() == destination) {
+                    destination = null // Ownership of this temporary passes to saveUri.
+                    onCropped(output.toString())
+                } else { discard(); onCropError() }
             }
 
-            result.resultCode == UCrop.RESULT_ERROR -> onCropError()
+            result.resultCode == UCrop.RESULT_ERROR -> { discard(); onCropError() }
+            else -> discard()
         }
     }
 
@@ -77,11 +65,19 @@ internal fun rememberProfileImagePickers(
         val destUri = createCropDestUri()
 
         val cropIntent = UCrop.of(pickedUri, destUri)
+            .withOptions(UCrop.Options().apply {
+                setToolbarColor(colors.surface.toArgb())
+                setToolbarWidgetColor(colors.onSurface.toArgb())
+                setActiveControlsWidgetColor(colors.primary.toArgb())
+                setRootViewBackgroundColor(colors.background.toArgb())
+                setToolbarTitle(cropTitle)
+            })
             .withAspectRatio(1f, 1f)
             .withMaxResultSize(700, 700)
             .getIntent(context)
 
-        cropLauncher.launch(cropIntent)
+        try { cropLauncher.launch(cropIntent) }
+        catch (_: RuntimeException) { discard(); onCropError() }
     }
 
     return ProfileImagePickers(
@@ -89,11 +85,6 @@ internal fun rememberProfileImagePickers(
     )
 }
 
-/**
- * Contenedor simple para exponer acciones de pick/crop sin filtrar implementaciones.
- *
- * @property pickImage Lanza el selector del sistema para elegir una imagen y recortarla.
- */
 internal data class ProfileImagePickers(
     val pickImage: () -> Unit
 )

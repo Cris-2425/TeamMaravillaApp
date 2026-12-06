@@ -20,8 +20,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
+import com.example.teammaravillaapp.component.ForestBrand
 import com.example.teammaravillaapp.component.GeneralBackground
-import com.example.teammaravillaapp.component.Title
 import com.example.teammaravillaapp.page.help.component.FaqItem
 import com.example.teammaravillaapp.page.help.component.HelpCard
 import com.example.teammaravillaapp.page.help.component.SectionCardHelp
@@ -54,9 +54,10 @@ import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 fun HelpContent(
     versionName: String,
     onSendFeedback: () -> Unit,
+    onOpenManual: () -> Unit,
     onBack: () -> Unit
 ) {
-    GeneralBackground(overlayAlpha = 0.20f) {
+    GeneralBackground(overlayAlpha = 1f, showTopHalo = false) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -64,6 +65,7 @@ fun HelpContent(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            ForestBrand()
             Spacer(Modifier.height(12.dp))
 
             Text(
@@ -121,7 +123,24 @@ fun HelpContent(
                     modifier = Modifier.align(Alignment.CenterHorizontally)
                 )
             }
-            //Spacer(Modifier.height(70.dp))
+
+            SectionCardHelp(title = stringResource(R.string.help_manual_title)) {
+                Text(
+                    text = stringResource(R.string.help_manual_body),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                Spacer(Modifier.height(10.dp))
+
+                Button(
+                    onClick = onOpenManual,
+                    modifier = Modifier.fillMaxWidth(),
+                    contentPadding = PaddingValues(vertical = 14.dp)
+                ) {
+                    Text(stringResource(R.string.help_manual_button))
+                }
+            }
         }
     }
 }
@@ -133,6 +152,7 @@ private fun PreviewHelpContent() {
         HelpContent(
             versionName = "1.2.0",
             onSendFeedback = {},
+            onOpenManual = { },
             onBack = {}
         )
     }

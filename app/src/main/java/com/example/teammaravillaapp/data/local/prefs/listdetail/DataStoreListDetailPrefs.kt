@@ -4,9 +4,9 @@ import com.example.teammaravillaapp.data.local.prefs.user.CategoryFilterPrefs
 import com.example.teammaravillaapp.data.local.prefs.user.ListViewTypePrefs
 import com.example.teammaravillaapp.model.ListViewType
 import com.example.teammaravillaapp.model.ProductCategory
-import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.flow.Flow
 
 /**
  * Implementación de [ListDetailPrefs] usando DataStore (Preferences).

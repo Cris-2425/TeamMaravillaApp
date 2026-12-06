@@ -7,6 +7,14 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+val apiUrl = providers.gradleProperty("SPRING_API_URL").orElse("http://10.0.2.2:8080/").get()
+val releaseApiUrl = providers.gradleProperty("SPRING_RELEASE_API_URL").orElse("https://api.example.invalid/").get()
+require(apiUrl.endsWith("/") && releaseApiUrl.endsWith("/")) { "La URL debe terminar en /" }
+require(releaseApiUrl.startsWith("https://")) { "Release requiere HTTPS" }
+require(listOf(apiUrl, releaseApiUrl).all { it.matches(Regex("https?://[a-zA-Z0-9.:-]+/")) }) {
+    "Usa una URL de origen sin credenciales, query ni rutas"
+}
+
 android {
     namespace = "com.example.teammaravillaapp"
     compileSdk = 36
@@ -22,10 +30,10 @@ android {
 
     buildTypes {
         debug {
-            buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:5131/\"")
+            buildConfigField("String", "BASE_URL", "\"$apiUrl\"")
         }
         release {
-            buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:5131/\"")
+            buildConfigField("String", "BASE_URL", "\"$releaseApiUrl\"")
         }
     }
 
@@ -33,7 +41,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlinOptions { jvmTarget = "11" }
 
     buildFeatures {
         compose = true
@@ -42,6 +49,7 @@ android {
 }
 
 dependencies {
+    implementation("androidx.work:work-runtime-ktx:2.10.5")
 
     // -------------------------
     // AndroidX Core + Lifecycle
@@ -89,12 +97,13 @@ dependencies {
     // -------------------------
     implementation(libs.retrofit2)
     implementation(libs.retrofit2.converter.gson)
-    implementation(libs.okhttp.logging)
+    implementation(libs.okhttp)
 
     // -------------------------
     // Coil (Images)
     // -------------------------
     implementation(libs.coil.compose)
+    implementation(libs.androidx.transition)
 
     // -------------------------
     // Room (DB)
@@ -118,8 +127,6 @@ dependencies {
     // -------------------------
     // Otros
     // -------------------------
-    implementation(libs.volley)
-    implementation(libs.androidx.benchmark.traceprocessor)
 
     // -------------------------
     // Tests
@@ -132,8 +139,11 @@ dependencies {
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+
 }
 
 kapt {
     correctErrorTypes = true
 }
+
+kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11) } }

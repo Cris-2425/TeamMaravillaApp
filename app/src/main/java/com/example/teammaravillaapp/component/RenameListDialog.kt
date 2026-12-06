@@ -2,8 +2,10 @@ package com.example.teammaravillaapp.component
 
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -56,6 +58,7 @@ fun RenameListDialog(
         title = { Text(title) },
         text = {
             OutlinedTextField(
+                        colors = OutlinedTextFieldDefaults.colors(unfocusedBorderColor = MaterialTheme.colorScheme.onSurfaceVariant),
                 value = nameValue,
                 onValueChange = onNameChange,
                 singleLine = true,

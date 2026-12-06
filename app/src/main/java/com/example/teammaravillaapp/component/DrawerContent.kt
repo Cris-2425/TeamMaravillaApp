@@ -48,6 +48,7 @@ fun DrawerContent(
             .background(MaterialTheme.colorScheme.secondaryContainer)
             .padding(vertical = 8.dp)
     ) {
+        ForestBrand(Modifier.padding(horizontal = 24.dp))
         Spacer(Modifier.height(12.dp))
 
         Text(

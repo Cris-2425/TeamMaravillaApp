@@ -35,7 +35,8 @@ interface FavoritesDao {
      *
      * @return `Flow` con la lista de `recipeId` favoritos (puede estar vacía).
      */
-    @Query("SELECT recipeId FROM favorite_recipes")
+    @Query("""SELECT recipeId FROM favorite_recipes WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1)
+""")
     fun observeIds(): Flow<List<Int>>
 
     /**
@@ -65,7 +66,7 @@ interface FavoritesDao {
      *
      * @param recipeId ID de la receta a eliminar de favoritos.
      */
-    @Query("DELETE FROM favorite_recipes WHERE recipeId = :recipeId")
+    @Query("""DELETE FROM favorite_recipes WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1) AND recipeId = :recipeId""")
     suspend fun remove(recipeId: Int)
 
     /**
@@ -74,7 +75,7 @@ interface FavoritesDao {
      * @param recipeId ID de la receta.
      * @return `true` si existe un registro en `favorite_recipes` para ese ID.
      */
-    @Query("SELECT EXISTS(SELECT 1 FROM favorite_recipes WHERE recipeId = :recipeId)")
+    @Query("""SELECT EXISTS(SELECT 1 FROM favorite_recipes WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1) AND recipeId = :recipeId)""")
     suspend fun isFavorite(recipeId: Int): Boolean
 
     /**
@@ -82,7 +83,8 @@ interface FavoritesDao {
      *
      * Útil para *logout*, cambio de perfil o reseteos de caché local.
      */
-    @Query("DELETE FROM favorite_recipes")
+    @Query("""DELETE FROM favorite_recipes WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1)
+""")
     suspend fun clearAll()
 
     /**
@@ -92,7 +94,8 @@ interface FavoritesDao {
      *
      * @return Lista de `recipeId` favoritos (puede estar vacía).
      */
-    @Query("SELECT recipeId FROM favorite_recipes")
+    @Query("""SELECT recipeId FROM favorite_recipes WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1)
+""")
     suspend fun getAllIdsOnce(): List<Int>
 
     /**

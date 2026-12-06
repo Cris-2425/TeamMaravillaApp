@@ -1,43 +1,39 @@
 package com.example.teammaravillaapp.page.listdetail.component
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
-import com.example.teammaravillaapp.component.ProductBubble
+import com.example.teammaravillaapp.R
+import com.example.teammaravillaapp.component.ProductImage
 import com.example.teammaravillaapp.model.ListViewType
-import com.example.teammaravillaapp.model.Product
-import com.example.teammaravillaapp.model.ProductCategory
 import com.example.teammaravillaapp.page.listdetail.ListItemUi
-import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Fila individual de producto dentro del detalle de lista.
- *
- * Renderiza el item con diferentes layouts según [viewType]:
- * - [ListViewType.BUBBLES]: burbuja + checkbox + controles de cantidad.
- * - [ListViewType.LIST]: burbuja + nombre + checkbox + controles.
- * - [ListViewType.COMPACT]: solo nombre + checkbox + controles.
- *
- * @param viewType Tipo de vista actual.
- * @param item Item a renderizar (producto + cantidad + checked).
- * @param onToggleChecked Acción al marcar/desmarcar (recibe id de producto).
- * @param onRemove Acción al eliminar (recibe id de producto).
- * @param onDec Acción al decrementar cantidad (recibe id de producto).
- * @param onInc Acción al incrementar cantidad (recibe id de producto).
- * @param modifier Modificador de Compose para controlar layout.
- */
 @Composable
 internal fun ListItemRow(
     viewType: ListViewType,
@@ -49,167 +45,86 @@ internal fun ListItemRow(
     modifier: Modifier = Modifier
 ) {
     val pid = item.product.id
-
-    when (viewType) {
-        ListViewType.BUBBLES -> {
-            Row(
-                modifier = modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Checkbox(checked = item.checked, onCheckedChange = { onToggleChecked(pid) })
-
-                ProductBubble(product = item.product, onClick = { onRemove(pid) })
-
-                Spacer(Modifier.weight(1f))
-
-                QuantityControls(
-                    quantity = item.quantity,
-                    onDec = { onDec(pid) },
-                    onInc = { onInc(pid) }
-                )
+    val colors = MaterialTheme.colorScheme
+    val deleteLabel = stringResource(R.string.swipe_action_delete)
+    val fontScale = LocalDensity.current.fontScale
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        color = if (item.checked) colors.secondaryContainer else colors.surface,
+        contentColor = if (item.checked) colors.onSecondaryContainer else colors.onSurface,
+        border = BorderStroke(1.dp, if (item.checked) colors.primary.copy(alpha = 0.45f) else colors.outlineVariant),
+        shadowElevation = if (item.checked) 0.dp else 1.dp
+    ) {
+        BoxWithConstraints(Modifier.padding(horizontal = 4.dp, vertical = 6.dp)) {
+            val inline = maxWidth >= 520.dp * fontScale
+            val besideImage = maxWidth >= 304.dp && fontScale <= 1.3f
+            val check: @Composable () -> Unit = {
+                Checkbox(item.checked, { onToggleChecked(pid) },
+                    modifier = Modifier.semantics { contentDescription = item.product.name })
             }
-        }
-
-        ListViewType.LIST -> {
-            Surface(
-                shape = MaterialTheme.shapes.large,
-                color = MaterialTheme.colorScheme.surface,
-                contentColor = MaterialTheme.colorScheme.onSurface,
-                modifier = modifier
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 10.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Checkbox(checked = item.checked, onCheckedChange = { onToggleChecked(pid) })
-
-                    ProductBubble(
-                        product = item.product,
-                        modifier = Modifier.width(72.dp),
-                        onClick = { onRemove(pid) }
-                    )
-
-                    Text(
-                        text = item.product.name,
-                        style = MaterialTheme.typography.titleSmall,
-                        modifier = Modifier.weight(1f),
-                        maxLines = 1
-                    )
-
-                    QuantityControls(
-                        quantity = item.quantity,
-                        onDec = { onDec(pid) },
-                        onInc = { onInc(pid) }
-                    )
+            val remove: @Composable () -> Unit = {
+                IconButton(onClick = { onRemove(pid) }) {
+                    Icon(Icons.Outlined.DeleteOutline, deleteLabel, tint = colors.onSurfaceVariant)
                 }
             }
-        }
-
-        ListViewType.COMPACT -> {
-            Surface(
-                shape = MaterialTheme.shapes.large,
-                color = MaterialTheme.colorScheme.surface,
-                contentColor = MaterialTheme.colorScheme.onSurface,
-                modifier = modifier
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Checkbox(checked = item.checked, onCheckedChange = { onToggleChecked(pid) })
-
-                    Text(
-                        text = item.product.name,
-                        style = MaterialTheme.typography.bodyLarge,
-                        modifier = Modifier.weight(1f),
-                        maxLines = 1
-                    )
-
-                    QuantityControls(
-                        quantity = item.quantity,
-                        onDec = { onDec(pid) },
-                        onInc = { onInc(pid) }
-                    )
+            val quantity: @Composable () -> Unit = {
+                QuantityControls(item.quantity, onDec = { onDec(pid) }, onInc = { onInc(pid) })
+            }
+            if (viewType == ListViewType.BUBBLES) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        check()
+                        remove()
+                    }
+                    ItemPhoto(item, viewType, deleteLabel) { onRemove(pid) }
+                    Text(item.product.name, style = MaterialTheme.typography.bodyLarge,
+                        textAlign = TextAlign.Center,
+                        textDecoration = if (item.checked) TextDecoration.LineThrough else TextDecoration.None)
+                    quantity()
+                }
+            } else if (inline || besideImage) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    check()
+                    ItemPhoto(item, viewType, deleteLabel) { onRemove(pid) }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        ItemName(item)
+                        if (!inline) quantity()
+                    }
+                    if (inline) quantity()
+                    remove()
+                }
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        check()
+                        ItemPhoto(item, viewType, deleteLabel) { onRemove(pid) }
+                        ItemName(item, Modifier.weight(1f))
+                        remove()
+                    }
+                    Row(Modifier.fillMaxWidth().padding(end = 4.dp), horizontalArrangement = Arrangement.End) {
+                        quantity()
+                    }
                 }
             }
         }
     }
 }
 
-private fun previewProduct(id: String, name: String) = Product(
-    id = id,
-    name = name,
-    imageRes = null,
-    category = ProductCategory.OTHER,
-    imageUrl = null
-)
-
-@Preview(showBackground = true)
 @Composable
-private fun ListItemRowPreviewBubbles() {
-    TeamMaravillaAppTheme {
-        ListItemRow(
-            viewType = ListViewType.BUBBLES,
-            item = ListItemUi(
-                product = previewProduct("p1", "Manzana"),
-                checked = false,
-                quantity = 2,
-                position = 0
-            ),
-            onToggleChecked = {},
-            onRemove = {},
-            onDec = {},
-            onInc = {},
-            modifier = Modifier.padding(16.dp)
-        )
-    }
+private fun ItemName(item: ListItemUi, modifier: Modifier = Modifier) {
+    Text(item.product.name, modifier, style = MaterialTheme.typography.bodyLarge,
+        textDecoration = if (item.checked) TextDecoration.LineThrough else TextDecoration.None)
 }
 
-@Preview(showBackground = true)
 @Composable
-private fun ListItemRowPreviewList() {
-    TeamMaravillaAppTheme {
-        ListItemRow(
-            viewType = ListViewType.LIST,
-            item = ListItemUi(
-                product = previewProduct("p2", "Leche"),
-                checked = true,
-                quantity = 1,
-                position = 1
-            ),
-            onToggleChecked = {},
-            onRemove = {},
-            onDec = {},
-            onInc = {},
-            modifier = Modifier.padding(16.dp)
-        )
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun ListItemRowPreviewCompact() {
-    TeamMaravillaAppTheme {
-        ListItemRow(
-            viewType = ListViewType.COMPACT,
-            item = ListItemUi(
-                product = previewProduct("p3", "Pan"),
-                checked = false,
-                quantity = 3,
-                position = 2
-            ),
-            onToggleChecked = {},
-            onRemove = {},
-            onDec = {},
-            onInc = {},
-            modifier = Modifier.padding(16.dp)
-        )
+private fun ItemPhoto(item: ListItemUi, viewType: ListViewType, deleteLabel: String, onRemove: () -> Unit) {
+    if (viewType != ListViewType.COMPACT) {
+        ProductImage(item.product.name, item.product.imageUrl, item.product.imageRes,
+            modifier = Modifier.size(if (viewType == ListViewType.BUBBLES) 80.dp else 48.dp)
+                .clip(if (viewType == ListViewType.BUBBLES) CircleShape else MaterialTheme.shapes.medium)
+                .clickable(onClickLabel = deleteLabel, onClick = onRemove))
     }
 }

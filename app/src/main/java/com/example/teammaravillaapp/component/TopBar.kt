@@ -1,11 +1,10 @@
 package com.example.teammaravillaapp.component
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.HelpOutline
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.QueryStats
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.DropdownMenu
@@ -109,7 +108,7 @@ fun TopBar(
 
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.topbar_menu_help)) },
-                    leadingIcon = { Icon(Icons.Default.HelpOutline, contentDescription = null) },
+                    leadingIcon = { Icon(Icons.AutoMirrored.Filled.HelpOutline, contentDescription = null) },
                     onClick = {
                         moreExpanded = false
                         onOpenHelp()
@@ -118,7 +117,7 @@ fun TopBar(
             }
         },
         colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-            containerColor = MaterialTheme.colorScheme.surface
+            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.97f)
         )
     )
 }

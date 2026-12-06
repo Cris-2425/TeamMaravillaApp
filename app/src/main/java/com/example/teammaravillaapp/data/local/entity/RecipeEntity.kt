@@ -25,5 +25,6 @@ data class RecipeEntity(
     @PrimaryKey val id: Int,
     val title: String,
     val imageRes: Int?,
-    val instructions: String
+    val instructions: String,
+    val imageUrl: String? = null
 )

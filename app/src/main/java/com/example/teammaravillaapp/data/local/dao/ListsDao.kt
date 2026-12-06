@@ -41,7 +41,7 @@ interface ListsDao {
      * @return `Flow` con el conjunto de listas y sus items.
      */
     @Transaction
-    @Query("SELECT * FROM user_lists ORDER BY createdAt DESC")
+    @Query("""SELECT * FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1) ORDER BY createdAt DESC""")
     fun observeAll(): Flow<List<ListWithItemsRoom>>
 
     /**
@@ -51,7 +51,7 @@ interface ListsDao {
      * @return La lista con items o `null` si no existe.
      */
     @Transaction
-    @Query("SELECT * FROM user_lists WHERE id = :id LIMIT 1")
+    @Query("""SELECT * FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1) AND id = :id LIMIT 1""")
     suspend fun getById(id: String): ListWithItemsRoom?
 
     /**
@@ -59,7 +59,8 @@ interface ListsDao {
      *
      * @return Total de listas almacenadas.
      */
-    @Query("SELECT COUNT(*) FROM user_lists")
+    @Query("""SELECT COUNT(*) FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1)
+""")
     suspend fun count(): Int
 
     /**
@@ -79,7 +80,8 @@ interface ListsDao {
      * Nota: no elimina items salvo que exista una FK con cascada en el esquema. Para borrado completo
      * controlado, usa [clearLists] + [clearItems] o [replaceAllFromRemote].
      */
-    @Query("DELETE FROM user_lists")
+    @Query("""DELETE FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1)
+""")
     suspend fun clear()
 
     /**
@@ -87,7 +89,7 @@ interface ListsDao {
      *
      * @param id Identificador de la lista.
      */
-    @Query("DELETE FROM user_lists WHERE id = :id")
+    @Query("""DELETE FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1) AND id = :id""")
     suspend fun deleteById(id: String)
 
     /**
@@ -112,7 +114,7 @@ interface ListsDao {
      * @param listId ID de la lista.
      * @return `Flow` reactivo con los items de la lista.
      */
-    @Query("SELECT * FROM list_items WHERE listId = :listId ORDER BY position ASC")
+    @Query("""SELECT * FROM list_items WHERE listId IN (SELECT id FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1)) AND listId = :listId ORDER BY position ASC""")
     fun observeItems(listId: String): Flow<List<ListItemEntity>>
 
     /**
@@ -121,7 +123,7 @@ interface ListsDao {
      * @param listId ID de la lista.
      * @return Lista de items (puede estar vacía).
      */
-    @Query("SELECT * FROM list_items WHERE listId = :listId ORDER BY position ASC")
+    @Query("""SELECT * FROM list_items WHERE listId IN (SELECT id FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1)) AND listId = :listId ORDER BY position ASC""")
     suspend fun getItems(listId: String): List<ListItemEntity>
 
     /**
@@ -131,7 +133,7 @@ interface ListsDao {
      * @param productId ID del producto.
      * @return El item si existe, o `null` si no está en la lista.
      */
-    @Query("SELECT * FROM list_items WHERE listId = :listId AND productId = :productId LIMIT 1")
+    @Query("""SELECT * FROM list_items WHERE listId IN (SELECT id FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1)) AND listId = :listId AND productId = :productId LIMIT 1""")
     suspend fun getItem(listId: String, productId: String): ListItemEntity?
 
     /**
@@ -143,7 +145,7 @@ interface ListsDao {
      * @param productId ID del producto.
      * @return La posición o `null` si el item no existe.
      */
-    @Query("SELECT position FROM list_items WHERE listId = :listId AND productId = :productId")
+    @Query("""SELECT position FROM list_items WHERE listId IN (SELECT id FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1)) AND listId = :listId AND productId = :productId""")
     suspend fun getItemPosition(listId: String, productId: String): Int?
 
     /**
@@ -152,7 +154,7 @@ interface ListsDao {
      * @param listId ID de la lista.
      * @param productId ID del producto.
      */
-    @Query("DELETE FROM list_items WHERE listId = :listId AND productId = :productId")
+    @Query("""DELETE FROM list_items WHERE listId IN (SELECT id FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1)) AND listId = :listId AND productId = :productId""")
     suspend fun deleteItem(listId: String, productId: String)
 
     /**
@@ -165,13 +167,11 @@ interface ListsDao {
      * @param listId ID de la lista.
      * @param fromPosition Posición eliminada; se ajustan los items con `position > fromPosition`.
      */
-    @Query(
-        """
+    @Query("""
         UPDATE list_items
         SET position = position - 1
-        WHERE listId = :listId AND position > :fromPosition
-    """
-    )
+        WHERE listId IN (SELECT id FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1)) AND listId = :listId AND position > :fromPosition
+    """)
     suspend fun shiftPositionsAfter(listId: String, fromPosition: Int)
 
     /**
@@ -179,7 +179,7 @@ interface ListsDao {
      *
      * @param listId ID de la lista.
      */
-    @Query("DELETE FROM list_items WHERE listId = :listId")
+    @Query("""DELETE FROM list_items WHERE listId IN (SELECT id FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1)) AND listId = :listId""")
     suspend fun deleteItemsForList(listId: String)
 
     /**
@@ -211,13 +211,11 @@ interface ListsDao {
      * @param listId ID de la lista.
      * @param productId ID del producto.
      */
-    @Query(
-        """
+    @Query("""
         UPDATE list_items
         SET checked = CASE checked WHEN 1 THEN 0 ELSE 1 END
-        WHERE listId = :listId AND productId = :productId
-    """
-    )
+        WHERE listId IN (SELECT id FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1)) AND listId = :listId AND productId = :productId
+    """)
     suspend fun toggleChecked(listId: String, productId: String)
 
     /**
@@ -227,13 +225,11 @@ interface ListsDao {
      * @param productId ID del producto.
      * @param quantity Cantidad a persistir.
      */
-    @Query(
-        """
+    @Query("""
         UPDATE list_items
         SET quantity = :quantity
-        WHERE listId = :listId AND productId = :productId
-    """
-    )
+        WHERE listId IN (SELECT id FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1)) AND listId = :listId AND productId = :productId
+    """)
     suspend fun setQuantity(listId: String, productId: String, quantity: Int)
 
     /**
@@ -244,13 +240,11 @@ interface ListsDao {
      * @param listId ID de la lista.
      * @param checked Nuevo estado para todos los items.
      */
-    @Query(
-        """
+    @Query("""
         UPDATE list_items
         SET checked = :checked
-        WHERE listId = :listId
-    """
-    )
+        WHERE listId IN (SELECT id FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1)) AND listId = :listId
+    """)
     suspend fun setAllChecked(listId: String, checked: Boolean)
 
     /**
@@ -258,12 +252,10 @@ interface ListsDao {
      *
      * @param listId ID de la lista.
      */
-    @Query(
-        """
+    @Query("""
         DELETE FROM list_items
-        WHERE listId = :listId AND checked = 1
-    """
-    )
+        WHERE listId IN (SELECT id FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1)) AND listId = :listId AND checked = 1
+    """)
     suspend fun deleteChecked(listId: String)
 
     /**
@@ -279,16 +271,14 @@ interface ListsDao {
      *
      * @see ListProgressRow
      */
-    @Query(
-        """
+    @Query("""
         SELECT
             listId AS listId,
             COALESCE(SUM(CASE WHEN checked = 1 THEN 1 ELSE 0 END), 0) AS checkedCount,
             COUNT(*) AS totalCount
-        FROM list_items
+        FROM list_items WHERE listId IN (SELECT id FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1))
         GROUP BY listId
-    """
-    )
+    """)
     fun observeProgress(): Flow<List<ListProgressRow>>
 
     /**
@@ -336,7 +326,7 @@ interface ListsDao {
      * @param listId ID de la lista.
      * @param productId ID del producto.
      */
-    @Query("UPDATE list_items SET quantity = quantity + 1 WHERE listId = :listId AND productId = :productId")
+    @Query("""UPDATE list_items SET quantity = quantity + 1 WHERE listId IN (SELECT id FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1)) AND listId = :listId AND productId = :productId""")
     suspend fun incQuantity(listId: String, productId: String)
 
     /**
@@ -348,13 +338,11 @@ interface ListsDao {
      * @param listId ID de la lista.
      * @param productId ID del producto.
      */
-    @Query(
-        """
+    @Query("""
         UPDATE list_items 
         SET quantity = CASE WHEN quantity > 1 THEN quantity - 1 ELSE 1 END
-        WHERE listId = :listId AND productId = :productId
-    """
-    )
+        WHERE listId IN (SELECT id FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1)) AND listId = :listId AND productId = :productId
+    """)
     suspend fun decQuantityMin1(listId: String, productId: String)
 
     /**
@@ -365,7 +353,7 @@ interface ListsDao {
      * @return Listas con sus items, ordenadas por `createdAt` descendente.
      */
     @Transaction
-    @Query("SELECT * FROM user_lists ORDER BY createdAt DESC")
+    @Query("""SELECT * FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1) ORDER BY createdAt DESC""")
     suspend fun getAllSnapshot(): List<ListWithItemsRoom>
 
     /**
@@ -373,7 +361,8 @@ interface ListsDao {
      *
      * Usado típicamente en reemplazos completos o reseteos locales.
      */
-    @Query("DELETE FROM list_items")
+    @Query("""DELETE FROM list_items WHERE listId IN (SELECT id FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1))
+""")
     suspend fun clearItems()
 
     /**
@@ -381,7 +370,8 @@ interface ListsDao {
      *
      * Usado típicamente en reemplazos completos o reseteos locales.
      */
-    @Query("DELETE FROM user_lists")
+    @Query("""DELETE FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1)
+""")
     suspend fun clearLists()
 
     /**
