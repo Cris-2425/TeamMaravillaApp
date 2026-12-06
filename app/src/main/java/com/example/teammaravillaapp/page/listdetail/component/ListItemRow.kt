@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material3.Checkbox
@@ -25,6 +26,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
@@ -69,7 +71,21 @@ internal fun ListItemRow(
             val quantity: @Composable () -> Unit = {
                 QuantityControls(item.quantity, onDec = { onDec(pid) }, onInc = { onInc(pid) })
             }
-            if (inline || besideImage) {
+            if (viewType == ListViewType.BUBBLES) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        check()
+                        remove()
+                    }
+                    ItemPhoto(item, viewType, deleteLabel) { onRemove(pid) }
+                    Text(item.product.name, style = MaterialTheme.typography.bodyLarge,
+                        textAlign = TextAlign.Center,
+                        textDecoration = if (item.checked) TextDecoration.LineThrough else TextDecoration.None)
+                    quantity()
+                }
+            } else if (inline || besideImage) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     check()
                     ItemPhoto(item, viewType, deleteLabel) { onRemove(pid) }
@@ -107,8 +123,8 @@ private fun ItemName(item: ListItemUi, modifier: Modifier = Modifier) {
 private fun ItemPhoto(item: ListItemUi, viewType: ListViewType, deleteLabel: String, onRemove: () -> Unit) {
     if (viewType != ListViewType.COMPACT) {
         ProductImage(item.product.name, item.product.imageUrl, item.product.imageRes,
-            modifier = Modifier.size(if (viewType == ListViewType.BUBBLES) 56.dp else 48.dp)
-                .clip(MaterialTheme.shapes.medium)
+            modifier = Modifier.size(if (viewType == ListViewType.BUBBLES) 80.dp else 48.dp)
+                .clip(if (viewType == ListViewType.BUBBLES) CircleShape else MaterialTheme.shapes.medium)
                 .clickable(onClickLabel = deleteLabel, onClick = onRemove))
     }
 }

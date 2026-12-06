@@ -235,7 +235,7 @@ fun TeamMaravillaNavHost(
                     onNavigate = { option ->
                         when (option) {
                             ProfileOption.LISTS -> actions.toHomeSingleTop()
-                            ProfileOption.RECIPES -> actions.toRecipesSingleTop()
+                            ProfileOption.RECIPES -> actions.toRecipesSingleTop(favorites = true)
                             ProfileOption.SETTINGS -> actions.toSettings()
                             ProfileOption.STATS -> actions.toStats()
                             ProfileOption.HELP -> actions.toHelp()

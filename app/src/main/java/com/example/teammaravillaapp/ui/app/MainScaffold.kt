@@ -172,7 +172,7 @@ fun MainScaffold(
                         username = username,
                         onMyRecipes = {
                             scope.launch { drawerState.close() }
-                            actions.toRecipes()
+                            actions.toRecipesSingleTop(favorites = true)
                         },
                         onShare = {
                             scope.launch { drawerState.close() }
@@ -229,6 +229,7 @@ fun MainScaffold(
                     BottomBar(
                         selectedButton = selectedTab,
                         onHome = { actions.toHomeSingleTop() },
+                        onHomeDoubleTap = { actions.toHomeRoot() },
                         onRecipes = { actions.toRecipesSingleTop() },
                         onHistory = { actions.toHistorySingleTop() },
                         onProfile = { actions.toProfileSingleTop() }

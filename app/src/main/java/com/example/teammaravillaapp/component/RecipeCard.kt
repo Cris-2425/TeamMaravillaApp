@@ -1,5 +1,6 @@
 package com.example.teammaravillaapp.component
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -42,7 +43,8 @@ fun RecipeCard(
     val imageModifier = Modifier.fillMaxWidth().height(180.dp)
     Surface(onClick = onClick, modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large, color = colors.surface,
-        contentColor = colors.onSurface, shadowElevation = 2.dp) {
+        contentColor = colors.onSurface, shadowElevation = 3.dp,
+        border = BorderStroke(1.dp, colors.outlineVariant)) {
         Column {
             Box {
                 when {

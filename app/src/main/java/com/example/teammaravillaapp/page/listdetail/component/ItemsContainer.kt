@@ -1,11 +1,16 @@
 package com.example.teammaravillaapp.page.listdetail.component
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.model.ListViewType
@@ -50,9 +55,20 @@ internal fun ItemsContainer(
     onInc: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        items.forEach { item ->
-            ListItemRow(viewType, item, onToggleChecked, onRemove, onDec, onInc)
+    val fontScale = LocalDensity.current.fontScale
+    BoxWithConstraints(modifier.fillMaxWidth().testTag("shopping_items_${viewType.name}")) {
+        val columns = if (viewType == ListViewType.BUBBLES)
+            ((maxWidth + 8.dp) / (160.dp * fontScale.coerceAtLeast(1f) + 8.dp)).toInt().coerceIn(1, 4)
+        else 1
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            items.chunked(columns).forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { item ->
+                        ListItemRow(viewType, item, onToggleChecked, onRemove, onDec, onInc, Modifier.weight(1f))
+                    }
+                    repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
         }
     }
 }

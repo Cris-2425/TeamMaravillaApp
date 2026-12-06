@@ -99,10 +99,18 @@ class NavActions(private val navController: NavHostController) {
         restoreState = true
     }
 
+    fun toHomeRoot() {
+        if (!navController.popBackStack(NavRoute.Home.route, inclusive = false)) {
+            navigate(NavRoute.Home.route) { launchSingleTop = true }
+        }
+        navController.clearBackStack(NavRoute.Home.route)
+    }
+
     fun toRecipesSingleTop(favorites: Boolean = false) = navigate(NavRoute.Recipes.createRoute(favorites)) {
         popUpTo(NavRoute.Home.route) { saveState = true }
         launchSingleTop = true
-        restoreState = true
+        // Un acceso explícito debe aplicar su filtro, no los argumentos de una pila guardada.
+        restoreState = false
     }
 
     fun toHistorySingleTop() = navigate(NavRoute.History.route) {

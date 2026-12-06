@@ -93,7 +93,7 @@
     <string name="list_view_types_option_list">List</string>
     <string name="list_view_types_option_mosaic">Mosaic</string>
     <string name="list_view_types_option_other">Other</string>
-    <string name="list_view_types_bubbles">Bubles</string>
+    <string name="list_view_types_bubbles">Bubbles</string>
     <string name="list_view_types_bubbles_desc">Chip/bubble view</string>
     <string name="list_view_types_list">List</string>
     <string name="list_view_types_list_desc">Vertical list with more information</string>
