@@ -37,7 +37,14 @@ fun GeneralBackground(
     val cs = MaterialTheme.colorScheme
     val backgroundRes = bgRes ?: ForestScene.HOME.resource()
     val isForest = ForestScene.entries.any { it.day == backgroundRes || it.night == backgroundRes }
-    val minimumScrim = if (!isForest) 0.82f else if (LocalForestDark.current) 0.76f else 0.62f
+    val dark = LocalForestDark.current
+    // Keep saved list artwork visible; bright images need more contrast in the dark theme.
+    val minimumScrim = when {
+        !isForest && dark -> 0.60f
+        !isForest -> 0.32f
+        dark -> 0.50f
+        else -> 0.38f
+    }
 
     Box(modifier = modifier.fillMaxSize().background(cs.background)) {
 

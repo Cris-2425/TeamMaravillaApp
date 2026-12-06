@@ -58,13 +58,16 @@ fun BottomBar(
     onRecipes: () -> Unit,
     onHistory: () -> Unit,
     onProfile: () -> Unit,
-    onHomeDoubleTap: () -> Unit = onHome
+    onHomeDoubleTap: () -> Unit = onHome,
+    onProfileDoubleTap: () -> Unit = onProfile
 ) {
     val homeTaps = remember { HomeTapTracker() }
+    val profileTaps = remember { HomeTapTracker() }
     NavigationBar(modifier = modifier, containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
         NavigationBarItem(
             selected = selectedButton == OptionButton.HOME,
             onClick = {
+                profileTaps.reset()
                 if (homeTaps.isDoubleTap(SystemClock.uptimeMillis())) onHomeDoubleTap() else onHome()
             },
             icon = {
@@ -79,7 +82,7 @@ fun BottomBar(
 
         NavigationBarItem(
             selected = selectedButton == OptionButton.RECIPES,
-            onClick = { homeTaps.reset(); onRecipes() },
+            onClick = { homeTaps.reset(); profileTaps.reset(); onRecipes() },
             icon = {
                 Icon(
                     imageVector = Icons.Default.Restaurant,
@@ -92,7 +95,7 @@ fun BottomBar(
 
         NavigationBarItem(
             selected = selectedButton == OptionButton.HISTORY,
-            onClick = { homeTaps.reset(); onHistory() },
+            onClick = { homeTaps.reset(); profileTaps.reset(); onHistory() },
             icon = {
                 Icon(
                     imageVector = Icons.Default.History,
@@ -105,7 +108,10 @@ fun BottomBar(
 
         NavigationBarItem(
             selected = selectedButton == OptionButton.PROFILE,
-            onClick = { homeTaps.reset(); onProfile() },
+            onClick = {
+                homeTaps.reset()
+                if (profileTaps.isDoubleTap(SystemClock.uptimeMillis())) onProfileDoubleTap() else onProfile()
+            },
             icon = {
                 Icon(
                     imageVector = Icons.Default.AccountCircle,

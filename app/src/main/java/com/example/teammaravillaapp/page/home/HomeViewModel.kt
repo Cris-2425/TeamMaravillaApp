@@ -26,13 +26,11 @@ import kotlinx.coroutines.launch
  * - Exponer un [HomeUiState] reactivo para que la UI sea “tonta” (solo pinta).
  * - Aplicar la lógica de filtrado por búsqueda.
  * - Integrar datos de listas + progreso (items marcados/total) en un modelo de presentación [HomeListRow].
- * - Gestionar operaciones del usuario: abrir lista (persistir en recientes), borrar con “soft delete” (undo),
- *   renombrar y commit de borrado.
+ * - Gestionar operaciones del usuario: abrir lista (persistir en recientes), borrar y renombrar.
  * - Emitir eventos one-shot mediante [events] (por ejemplo Snackbar ante errores).
  *
  * Decisiones de diseño:
- * - “Borrado diferido” (pending deletes): al hacer swipe delete se oculta la lista del UIState,
- *   pero no se elimina hasta commit. Esto permite implementar Undo de forma sencilla y estable.
+ * - El borrado se delega al repositorio para persistir la eliminación y su sincronización.
  *
  * @param listsRepository Repositorio de listas (source-of-truth).
  * @param recentListsPrefs Persistencia de listas recientes (DataStore).

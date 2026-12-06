@@ -119,6 +119,18 @@ class NavActions(private val navController: NavHostController) {
         restoreState = true
     }
 
+    fun toProfileRoot() {
+        if (navController.currentDestination?.route != NavRoute.Profile.route &&
+            !navController.popBackStack(NavRoute.Profile.route, inclusive = false)) {
+            navigate(NavRoute.Profile.route) {
+                popUpTo(NavRoute.Home.route) { inclusive = false }
+                launchSingleTop = true
+                restoreState = false
+            }
+        }
+        navController.clearBackStack(NavRoute.Profile.route)
+    }
+
     fun toProfileSingleTop() = navigate(NavRoute.Profile.route) {
         popUpTo(NavRoute.Home.route) { saveState = true }
         launchSingleTop = true

@@ -243,7 +243,7 @@
     <string name="help_title">Help</string>
     <string name="help_subtitle">Quick guide and frequently asked questions</string>
     <string name="help_quick_start_title">Quick guide</string>
-    <string name="help_quick_start_body">Create lists, add products, brand purchases and consult recipes. Swipe a list to delete it (with undo option)</string>
+    <string name="help_quick_start_body">Create lists, add products, mark items as purchased and browse recipes. Swipe a list to access the delete action.</string>
     <string name="help_faq_title">Frequently asked questions</string>
     <string name="help_faq_q1">How do I create a list?</string>
     <string name="help_faq_a1">Press the + button and choose a name and background.</string>
@@ -252,7 +252,7 @@
     <string name="help_faq_q3">How do I mark quantities and purchases?</string>
     <string name="help_faq_a3">Use the checkbox and + / - buttons on each product.</string>
     <string name="help_faq_q4">Can I recover a deleted list?</string>
-    <string name="help_faq_a4">Yes: when you delete it, “Undo” appears for a few seconds.</string>
+    <string name="help_faq_a4">No. Deleting a list is permanent. Check the list before deleting it.</string>
     <string name="help_contact_title">Contact</string>
     <string name="help_contact_body">Is something wrong or do you have an idea? Send me feedback.</string>
     <string name="help_contact_button">Send feedback</string>

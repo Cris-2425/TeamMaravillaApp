@@ -232,7 +232,8 @@ fun MainScaffold(
                         onHomeDoubleTap = { actions.toHomeRoot() },
                         onRecipes = { actions.toRecipesSingleTop() },
                         onHistory = { actions.toHistorySingleTop() },
-                        onProfile = { actions.toProfileSingleTop() }
+                        onProfile = { actions.toProfileSingleTop() },
+                        onProfileDoubleTap = { actions.toProfileRoot() }
                     )
                 }
             },

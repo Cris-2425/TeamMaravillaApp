@@ -32,6 +32,7 @@ class FinalNavigationTests {
                 composable(NavRoute.Recipes.route,
                     arguments = listOf(navArgument("favorites") { type = NavType.BoolType; defaultValue = false })) { Text("Recipes") }
                 composable(NavRoute.Profile.route) { Text("Profile") }
+                composable(NavRoute.Settings.route) { Text("Settings") }
             }
         }
         compose.waitForIdle()
@@ -55,6 +56,31 @@ class FinalNavigationTests {
             nav.popBackStack()
         }
         compose.runOnIdle { assertEquals(NavRoute.Home.route, nav.currentDestination?.route) }
+    }
+
+    @Test fun profileSingleTapRestoresSettingsAndRootActionRemovesItWithoutDuplicates() {
+        graph()
+        compose.runOnIdle { actions.toProfileSingleTop() }
+        compose.runOnIdle { actions.toSettings() }
+        compose.runOnIdle { actions.toHomeSingleTop() }
+        compose.runOnIdle { actions.toProfileSingleTop() }
+        compose.runOnIdle {
+            assertEquals(NavRoute.Settings.route, nav.currentDestination?.route)
+            actions.toProfileRoot()
+        }
+        compose.runOnIdle {
+            assertEquals(NavRoute.Profile.route, nav.currentDestination?.route)
+            actions.toProfileRoot()
+        }
+        compose.runOnIdle {
+            assertEquals(NavRoute.Profile.route, nav.currentDestination?.route)
+            nav.popBackStack()
+        }
+        compose.runOnIdle {
+            assertEquals(NavRoute.Home.route, nav.currentDestination?.route)
+            actions.toProfileSingleTop()
+        }
+        compose.runOnIdle { assertEquals(NavRoute.Profile.route, nav.currentDestination?.route) }
     }
 
     @Test fun homeSingleTapRestoresDetailAndRootActionRemovesItWithoutDuplicates() {

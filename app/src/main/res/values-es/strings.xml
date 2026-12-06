@@ -249,7 +249,7 @@
     <string name="help_title">Ayuda</string>
     <string name="help_subtitle">Guía rápida y preguntas frecuentes</string>
     <string name="help_quick_start_title">Guía rápida</string>
-    <string name="help_quick_start_body">Crea listas, añade productos, marca comprados y consulta recetas. Desliza una lista para borrarla (con opción de deshacer).</string>
+    <string name="help_quick_start_body">Crea listas, añade productos, marca los comprados y consulta recetas. Desliza una lista para acceder a la acción de borrado.</string>
     <string name="help_faq_title">Preguntas frecuentes</string>
     <string name="help_faq_q1">¿Cómo creo una lista?</string>
     <string name="help_faq_a1">Pulsa el botón + y elige un nombre y fondo.</string>
@@ -258,7 +258,7 @@
     <string name="help_faq_q3">¿Cómo marco cantidades y comprados?</string>
     <string name="help_faq_a3">Usa el checkbox y los botones + / - en cada producto.</string>
     <string name="help_faq_q4">¿Puedo recuperar una lista borrada?</string>
-    <string name="help_faq_a4">Sí: al borrarla aparece “Deshacer” durante unos segundos.</string>
+    <string name="help_faq_a4">No. El borrado de una lista es definitivo. Comprueba la lista antes de eliminarla.</string>
     <string name="help_contact_title">Contacto</string>
     <string name="help_contact_body">¿Algo no funciona o tienes una idea? Envíame un comentario.</string>
     <string name="help_contact_button">Enviar comentario</string>
