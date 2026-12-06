@@ -8,6 +8,8 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import androidx.activity.ComponentActivity
 import android.widget.Toast
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.teammaravillaapp.R
 import kotlinx.coroutines.CancellationException
@@ -94,7 +96,16 @@ class HelpManualActivity : ComponentActivity() {
             addView(buttonRow)
         }
 
+        ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { view, insets ->
+            val safeArea = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            view.setPadding(safeArea.left, safeArea.top, safeArea.right, safeArea.bottom)
+            insets
+        }
+
         setContentView(rootLayout)
+        ViewCompat.requestApplyInsets(rootLayout)
 
         showPage(currentPage)
     }
