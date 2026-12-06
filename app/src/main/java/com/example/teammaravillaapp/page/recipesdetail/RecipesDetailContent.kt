@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -37,6 +38,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.teammaravillaapp.R
+import com.example.teammaravillaapp.component.ForestEmpty
 import com.example.teammaravillaapp.component.ForestScene
 import com.example.teammaravillaapp.component.GeneralBackground
 import com.example.teammaravillaapp.component.ProductBubble
@@ -84,20 +86,11 @@ fun RecipesDetailContent(
                 }
 
                 uiState.isNotFound -> {
-                    Surface(
-                        shape = MaterialTheme.shapes.extraLarge,
-                        tonalElevation = 2.dp,
-                        modifier = Modifier
-                            .align(Alignment.Center)
-                            .padding(horizontal = 18.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.recipe_not_found),
-                            style = MaterialTheme.typography.titleMedium,
-                            modifier = Modifier.padding(16.dp),
-                            textAlign = TextAlign.Center
-                        )
-                    }
+                    ForestEmpty(
+                        title = stringResource(R.string.recipe_not_found),
+                        image = R.drawable.cupito_error,
+                        modifier = Modifier.align(Alignment.Center).padding(horizontal = 16.dp)
+                    )
                 }
 
                 else -> {
@@ -134,8 +127,7 @@ fun RecipesDetailContent(
                                         Text(
                                             text = recipe.title,
                                             style = MaterialTheme.typography.headlineSmall,
-                                            modifier = Modifier.weight(1f),
-                                            maxLines = 4
+                                            modifier = Modifier.weight(1f)
                                         )
 
                                         IconButton(onClick = onToggleFavorite) {
@@ -236,11 +228,18 @@ fun RecipesDetailContent(
 
                         if (recipe.instructions.isNotBlank()) {
                             item {
-                                Text(
-                                    text = stringResource(R.string.recipe_instructions_title),
-                                    style = MaterialTheme.typography.titleMedium,
-                                    modifier = Modifier.fillMaxWidth()
-                                )
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                                ) {
+                                    Image(painterResource(R.drawable.cupito_chef), null, Modifier.size(56.dp))
+                                    Text(
+                                        text = stringResource(R.string.recipe_instructions_title),
+                                        style = MaterialTheme.typography.titleMedium,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
                             }
 
                             item {

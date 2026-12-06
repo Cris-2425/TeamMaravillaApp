@@ -101,11 +101,13 @@ fun RecipesContent(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         FilterRecipes(
+                            modifier = Modifier.weight(1f),
                             text = stringResource(R.string.recipes_filter_all),
                             selected = !uiState.showMine,
                             onClick = onShowAll
                         )
                         FilterRecipes(
+                            modifier = Modifier.weight(1f),
                             text = stringResource(R.string.recipes_filter_mine),
                             selected = uiState.showMine,
                             onClick = onShowMine
@@ -126,7 +128,7 @@ fun RecipesContent(
                         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                             ForestEmpty(
                                 title = stringResource(if (uiState.showMine) R.string.recipes_empty_mine else R.string.recipes_empty_all),
-                                image = if (uiState.showMine) R.drawable.cupito_favorite else R.drawable.cupito_empty
+                                image = if (uiState.showMine) R.drawable.cupito_favorite else R.drawable.cupito_chef
                             )
                         }
                     }

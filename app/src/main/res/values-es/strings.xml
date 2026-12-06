@@ -401,4 +401,8 @@
     <string name="forest_no_results">No hay listas para esta búsqueda</string>
     <string name="forest_password_show">Mostrar contraseña</string>
     <string name="forest_password_hide">Ocultar contraseña</string>
+    <string name="forest_background_1">Huerto encantado</string>
+    <string name="forest_background_2">Mercado del bosque</string>
+    <string name="forest_background_3">Cocina acogedora</string>
+    <string name="forest_background_4">Bosque de aventura</string>
 </resources>

@@ -401,4 +401,8 @@
     <string name="forest_no_results">No lists match your search</string>
     <string name="forest_password_show">Show password</string>
     <string name="forest_password_hide">Hide password</string>
+    <string name="forest_background_1">Enchanted garden</string>
+    <string name="forest_background_2">Woodland market</string>
+    <string name="forest_background_3">Cozy kitchen</string>
+    <string name="forest_background_4">Adventure forest</string>
 </resources>

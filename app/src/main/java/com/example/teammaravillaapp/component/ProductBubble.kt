@@ -74,7 +74,6 @@ fun ProductBubble(
         Text(
             text = product.name,
             style = MaterialTheme.typography.labelMedium,
-            maxLines = 3,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.fillMaxWidth()

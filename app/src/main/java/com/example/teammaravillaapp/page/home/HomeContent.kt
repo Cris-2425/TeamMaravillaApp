@@ -48,6 +48,7 @@ import com.example.teammaravillaapp.data.seed.ListBackgrounds
 import com.example.teammaravillaapp.model.CardInfo
 import com.example.teammaravillaapp.model.QuickActionData
 import com.example.teammaravillaapp.model.SearchFieldData
+import com.example.teammaravillaapp.ui.theme.LocalForestDark
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
 /**
@@ -153,7 +154,7 @@ fun HomeContent(
                             Text(stringResource(R.string.forest_tagline), style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        Image(painterResource(R.drawable.cupito_default), null, Modifier.size(88.dp))
+                        Image(painterResource(if (LocalForestDark.current) R.drawable.cupito_night else R.drawable.cupito_default), null, Modifier.size(88.dp))
                     }
                 }
                 Spacer(Modifier.height(16.dp))
