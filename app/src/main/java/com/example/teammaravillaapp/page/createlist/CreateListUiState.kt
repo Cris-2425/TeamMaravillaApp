@@ -14,7 +14,6 @@ data class CreateListUiState(
 
     val catalogProducts: List<Product> = emptyList(),
 
-    // productos que tendrá la lista al crearla (vía sugeridas)
     val selectedProducts: List<Product> = emptyList()
 ) {
     val trimmedName: String get() = name.trim()

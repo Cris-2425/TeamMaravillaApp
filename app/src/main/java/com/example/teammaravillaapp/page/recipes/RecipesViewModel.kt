@@ -48,7 +48,6 @@ class RecipesViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            // Si falla, seguimos con lo que haya en local.
             runCatching { recipesRepository.seedIfEmpty() }
         }
     }

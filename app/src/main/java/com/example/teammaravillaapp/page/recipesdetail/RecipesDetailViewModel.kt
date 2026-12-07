@@ -77,7 +77,6 @@ class RecipesDetailViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             runCatching { recipesRepository.seedIfEmpty() }
-            // Si falla la red, se conserva el catálogo local.
             runCatching { productRepository.refreshProducts() }
         }
     }

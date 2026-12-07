@@ -49,7 +49,6 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
             _status.value = if (sessions.accepts(lease)) result else SyncResult.IDLE
             result
         } finally {
-            // El mutex impide que otra ejecución publique su estado antes de liberar el bloqueo.
             if (_status.value == SyncResult.RUNNING) _status.value = SyncResult.IDLE
         }
     }
@@ -67,7 +66,6 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
                 }
                 db.withTransaction {
                     active(lease)
-                    // La edición durante HTTP obtiene otro sequence y no se elimina aquí.
                     dao.acknowledge(lease.ownerId, op.sequence)
                 }
             } catch (e: HttpException) {
@@ -130,7 +128,6 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
             try { remote(lease) { api.create(lease, CreateListBody(op.resourceId, draft.name, draft.background)) } }
             catch (e: HttpException) {
                 if (e.code() !in setOf(409, 404)) throw e
-                // Respuesta de creación perdida o carrera: comprobar propiedad antes de continuar.
                 remote(lease) { api.get(lease, op.resourceId) }
             }
         }
@@ -140,7 +137,6 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
         for (item in server.items.filter { it.productId !in desired }) {
             remote(lease) { api.deleteItem(lease, op.resourceId, item.productId) }
         }
-        // Estados absolutos; repetir una respuesta perdida nunca vuelve a incrementar.
         for (item in draft.items.sortedBy { it.position }) {
             remote(lease) { api.putItem(lease, op.resourceId, item.productId, PutItemBody(item.quantity, item.checked)) }
         }
@@ -160,7 +156,6 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
                 dao.clearItems(lease.ownerId, id); dao.removeList(lease.ownerId, id)
             }
             remote.forEach { row ->
-                // Nunca sobrescribir una lista heredada sin dueño ni una de otra cuenta.
                 require(dao.exists(row.id) == 0 || dao.ownerOf(row.id) == lease.ownerId)
                 val old = local[row.id]
                 dao.saveList(ListEntity(row.id, row.name, row.background,
@@ -169,7 +164,6 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
                 require(row.items.all { it.quantity >= 1 && it.productId.isNotBlank() })
                 require(row.items.map { it.productId }.distinct().size == row.items.size)
                 val previous = dao.items(lease.ownerId, row.id).associateBy { it.productId }
-                // Mantener orden/fecha locales conocidos; importar los del servidor para items nuevos.
                 val byId = row.items.associateBy { it.productId }
                 val order = previous.values.sortedBy { it.position }.map { it.productId }.filter { it in byId } +
                     row.items.sortedBy { it.position }.map { it.productId }.filter { it !in previous }

@@ -10,7 +10,6 @@ class SyncWorker(context: Context, parameters: WorkerParameters, private val eng
         val owner = inputData.getString("owner") ?: return Result.failure()
         return when (engine.synchronize(owner)) {
             SyncResult.RETRY, SyncResult.DEFERRED -> Result.retry()
-            // Auth y validación requieren acción; no se elimina ningún pendiente.
             else -> Result.success()
         }
     }

@@ -47,7 +47,6 @@ fun MainScaffold(
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
 
-    // Pantallas sin barra arriba y abajo
     val authRoutes = remember {
         setOf(
             NavRoute.Splash.route,
@@ -56,7 +55,6 @@ fun MainScaffold(
         )
     }
 
-    // Pantallas con barra inferior
     val bottomTabs = remember {
         setOf(
             NavRoute.Home.route,
@@ -75,7 +73,6 @@ fun MainScaffold(
     val showBottomBar = showBars && currentRoute in bottomTabs
     val showTopBar = showBars && currentRoute in bottomTabs
 
-    // No poner el FAB con la cámara activa
     val isCameraRoute = currentRoute?.startsWith("camera") == true
     val showFab = showBottomBar && !isCameraRoute
 

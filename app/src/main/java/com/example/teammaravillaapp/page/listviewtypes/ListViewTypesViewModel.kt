@@ -29,7 +29,6 @@ class ListViewTypesViewModel @Inject constructor(
     val events: SharedFlow<UiEvent> = _events.asSharedFlow()
 
     init {
-        // Carga inicial desde DataStore
         viewModelScope.launch {
             prefs.observe().collect { saved ->
                 _uiState.update {

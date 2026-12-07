@@ -42,7 +42,6 @@ class MainActivity : ComponentActivity() {
             val sessionViewModel: SessionViewModel = hiltViewModel()
 
             val session by sessionViewModel.sessionState.collectAsStateWithLifecycle()
-            // Un grafo por identidad: tampoco reutilizar backstacks guardados de otra cuenta.
             key((session as? SessionState.LoggedIn)?.userId) {
             val navController = rememberNavController()
             TeamMaravillaAppTheme(darkTheme = darkTheme) {

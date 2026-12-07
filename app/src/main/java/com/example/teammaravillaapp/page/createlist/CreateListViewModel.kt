@@ -94,7 +94,6 @@ class CreateListViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 val id = listsRepository.add(newList)
-                // Mantener el bloqueo hasta salir de la pantalla evita crear otra lista.
                 onListCreated(id)
             } catch (cancelled: CancellationException) {
                 _uiState.update { it.copy(isSaving = false) }

@@ -125,7 +125,6 @@ class CameraViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 check(accounts.current() == owner)
-                // Conservar la URI publicada evita duplicar la foto al pulsar Guardar otra vez.
                 val uri = savedState.get<String>("publishedUri")?.let(Uri::parse)
                     ?: kotlinx.coroutines.withContext(Dispatchers.IO) { photos.publishCapture(path) }
                         .also { savedState["publishedUri"] = it.toString() }
