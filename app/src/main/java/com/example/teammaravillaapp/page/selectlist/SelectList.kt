@@ -12,32 +12,6 @@ import com.example.teammaravillaapp.model.UserList
 import com.example.teammaravillaapp.ui.events.UiEvent
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Contenedor de la pantalla “Seleccionar lista”.
- *
- * Responsabilidades:
- * - Recolectar estado desde [SelectListViewModel].
- * - Escuchar eventos one-shot del VM y reenviarlos a [onUiEvent].
- * - Delegar la UI a [SelectListContent] (presentación pura).
- *
- * @param onBack Navegación hacia atrás.
- * @param onCreateList Navegación a la creación de una nueva lista.
- * @param onListSelected Navegación al detalle de la lista (solo tras éxito).
- * @param onUiEvent Consumidor de eventos (snackbar).
- * @param vm ViewModel inyectado por Hilt (override para tests).
- *
- * @see SelectListContent
- *
- * Ejemplo de uso:
- * {@code
- * SelectList(
- *   onBack = navController::popBackStack,
- *   onCreateList = { navController.navigate(NavRoute.CreateList.route) },
- *   onListSelected = { id -> navController.navigate("listdetail/$id") },
- *   onUiEvent = { event -> ... }
- * )
- * }
- */
 @Composable
 fun SelectList(
     onBack: () -> Unit,

@@ -22,36 +22,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
-/**
- * ViewModel de la pantalla “Seleccionar lista”.
- *
- * Responsabilidades:
- * - Obtener el id de receta desde navegación ([SavedStateHandle]).
- * - Observar la receta objetivo (si existe) y el listado de listas.
- * - Gestionar el estado de guardado (evitar doble click / reintentos concurrentes).
- * - Ejecutar la operación de negocio: añadir productIds de la receta a una lista.
- * - Emitir eventos one-shot ([UiEvent]) para feedback (snackbars).
- *
- * Motivo:
- * - Mantener la UI libre de lógica de repositorios y de control de concurrencia.
- *
- * @param listsRepository Repositorio de listas (fuente de listas y operaciones de update).
- * @param recipesRepository Repositorio de recetas para resolver la receta objetivo.
- * @param savedStateHandle Fuente de argumentos de navegación. Debe contener [NavRoute.SelectList.ARG_RECIPE_ID].
- *
- * @throws IllegalStateException No se lanza directamente, pero si falta el argumento se usa -1 y
- * la receta será considerada no encontrada.
- *
- * @see SelectListUiState Estado expuesto a UI.
- * @see ListsRepository
- * @see RecipesRepository
- *
- * Ejemplo de uso:
- * {@code
- * val vm: SelectListViewModel = hiltViewModel()
- * val st by vm.uiState.collectAsStateWithLifecycle()
- * }
- */
 @HiltViewModel
 class SelectListViewModel @Inject constructor(
     private val listsRepository: ListsRepository,
@@ -59,35 +29,15 @@ class SelectListViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
-    /**
-     * Id de receta recibido por navegación.
-     *
-     * Restricciones:
-     * - Si no existe el argumento, se usa -1 (id inválido).
-     */
     private val recipeId: Int =
         savedStateHandle.get<Int>(NavRoute.SelectList.ARG_RECIPE_ID) ?: -1
 
     private val _events = MutableSharedFlow<UiEvent>(extraBufferCapacity = 1)
 
-    /**
-     * Flujo de eventos one-shot (snackbar).
-     *
-     * Motivo:
-     * - No mezclar efectos secundarios con el estado estable de UI.
-     */
     val events: SharedFlow<UiEvent> = _events.asSharedFlow()
 
     private val _isSaving = MutableStateFlow(false)
 
-    /**
-     * Estado combinado:
-     * - receta (puede ser null si no existe)
-     * - listas disponibles
-     * - flag isSaving
-     *
-     * @return [StateFlow] con el [SelectListUiState] listo para pintar.
-     */
     val uiState: StateFlow<SelectListUiState> =
         combine(
             recipesRepository.observeRecipe(recipeId),
@@ -123,32 +73,6 @@ class SelectListViewModel @Inject constructor(
         viewModelScope.launch { listsRepository.seedIfEmpty() }
     }
 
-    /**
-     * Maneja el click en una lista: añade los ingredientes de la receta a la lista seleccionada.
-     *
-     * Reglas:
-     * - Si no hay receta cargada, falla con snackbar.
-     * - Si ya hay una operación de guardado en curso, ignora el nuevo intento.
-     * - La navegación hacia el destino debería ocurrir SOLO si la operación finaliza con éxito
-     * (por eso se admite un callback [onSuccessNavigate]).
-     *
-     * @param listId Id de la lista destino.
-     * Restricciones:
-     * - No debe ser blank.
-     * @param onSuccessNavigate Callback opcional para navegar al detalle de lista tras éxito.
-     * Restricciones:
-     * - Debe ser rápido y no bloquear (se ejecuta en hilo principal).
-     *
-     * @throws IllegalArgumentException Validación de negocio: listId blank (si decides validarlo).
-     * @throws Exception No se propaga: se captura y se notifica por snackbar.
-     *
-     * @see ListsRepository.addProductIds
-     *
-     * Ejemplo de uso:
-     * {@code
-     * vm.onListClicked(listId) { navController.navigate(...) }
-     * }
-     */
     internal fun onListClicked(
         listId: String,
         onSuccessNavigate: (() -> Unit)? = null

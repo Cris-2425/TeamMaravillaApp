@@ -9,11 +9,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Título de la sección de “usados recientemente” (para añadir rápido a la lista).
- *
- * @param modifier Modificador de Compose para controlar layout.
- */
 @Composable
 internal fun RecentUsedTitle(
     modifier: Modifier = Modifier

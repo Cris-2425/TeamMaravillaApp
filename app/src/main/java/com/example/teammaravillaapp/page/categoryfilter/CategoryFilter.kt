@@ -10,28 +10,6 @@ import com.example.teammaravillaapp.model.ProductCategory
 import com.example.teammaravillaapp.ui.events.UiEvent
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Route/Contenedor de **CategoryFilter**.
- *
- * Responsabilidad:
- * - Obtener ViewModel con Hilt.
- * - Recoger uiState y eventos.
- * - Delegar el pintado a {@link CategoryFilterContent} (UI pura).
- *
- * @param onSave Acción de UI cuando el usuario confirma guardar (normalmente navegar atrás).
- * @param onCancel Acción al cancelar (normalmente navegar atrás sin cambios).
- * @param onUiEvent Consumidor de eventos one-shot (snackbars, etc.). No debe ser nulo.
- * @param vm ViewModel inyectado por Hilt. En ejecución normal no se pasa manualmente.
- *
- * Ejemplo de uso:
- * {@code
- * CategoryFilterRoute(
- *   onSave = { navController.popBackStack() },
- *   onCancel = { navController.popBackStack() },
- *   onUiEvent = { event -> /* snackbar */ }
- * )
- * }
- */
 @Composable
 fun CategoryFilter(
     onSave: () -> Unit,

@@ -11,25 +11,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Diálogo de confirmación para vaciar completamente una lista.
- *
- * Componente de presentación: no realiza acciones por sí mismo, delega en callbacks.
- *
- * @param onDismiss Acción al cerrar el diálogo (tap fuera o botón “No”).
- * @param onConfirm Acción al confirmar el vaciado (botón “Sí”).
- * @param modifier Modificador de Compose para personalizar el diálogo (opcional).
- *
- * Ejemplo de uso:
- * {@code
- * if (uiState.showClearDialog) {
- *   ClearListDialog(
- *     onDismiss = viewModel::onDismissClearDialog,
- *     onConfirm = viewModel::onConfirmClearList
- *   )
- * }
- * }
- */
 @Composable
 internal fun ClearListDialog(
     onDismiss: () -> Unit,

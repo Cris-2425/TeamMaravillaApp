@@ -14,24 +14,6 @@ import com.example.teammaravillaapp.model.Product
 import com.example.teammaravillaapp.model.ProductCategory
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Sección que muestra productos de una categoría concreta en formato burbuja.
- *
- * Cada producto se renderiza mediante [ProductBubble] y al pulsarlo se invoca [onAdd]
- * con el id del producto.
- *
- * @param products Lista de productos a mostrar.
- * @param onAdd Acción al pulsar un producto (recibe su id).
- * @param modifier Modificador de Compose para controlar layout.
- *
- * Ejemplo de uso:
- * {@code
- * CategorySection(
- *   products = uiState.filteredProducts,
- *   onAdd = viewModel::onAddProduct
- * )
- * }
- */
 @Composable
 internal fun CategorySection(
     products: List<Product>,

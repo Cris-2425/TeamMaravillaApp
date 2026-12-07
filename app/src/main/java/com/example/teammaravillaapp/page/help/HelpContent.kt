@@ -27,29 +27,6 @@ import com.example.teammaravillaapp.page.help.component.HelpCard
 import com.example.teammaravillaapp.page.help.component.SectionCardHelp
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * UI pura de la pantalla de Ayuda.
- *
- * Esta función NO:
- * - accede a Context directamente para lanzar intents
- * - usa ViewModel
- * - ejecuta side-effects (solo render + callbacks)
- *
- * @param versionName Versión visible a mostrar (ej. "1.2.0"). Restricciones: no nulo.
- * @param onSendFeedback Acción de UI para enviar feedback (el contenedor lanzará el Intent). Restricciones: no nulo.
- * @param onBack Acción para volver (si decides pintar un botón “Volver”). Restricciones: no nulo.
- *
- * @see HelpScreen Contenedor que implementa la lógica de plataforma.
- *
- * Ejemplo de uso:
- * {@code
- * HelpContent(
- *   versionName = "1.0.0",
- *   onSendFeedback = { /* launch intent */ },
- *   onBack = { navController.popBackStack() }
- * )
- * }
- */
 @Composable
 fun HelpContent(
     versionName: String,

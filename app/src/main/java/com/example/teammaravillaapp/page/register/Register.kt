@@ -9,40 +9,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.teammaravillaapp.ui.events.UiEvent
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Pantalla contenedora de Registro.
- *
- * Responsabilidades:
- * - Resolver el [RegisterViewModel] mediante Hilt.
- * - Recolectar [RegisterViewModel.uiState] como fuente de verdad.
- * - Escuchar [RegisterViewModel.events] (one-shot) y reenviarlos a [onUiEvent].
- * - Delegar la UI pura a [RegisterContent] para facilitar testeo y @Preview.
- *
- * @param onBackToLogin Navegación hacia la pantalla de login.
- * Restricciones:
- * - No nulo.
- * - Debe ejecutarse rápido (UI thread).
- * @param onRegistered Callback a ejecutar cuando el registro finaliza con éxito.
- * Restricciones:
- * - No nulo.
- * - Debe encargarse de la navegación posterior (ej. volver a login o entrar a home).
- * @param onUiEvent Consumidor de eventos de UI (snackbars, etc.).
- * Restricciones:
- * - No nulo.
- * @param vm ViewModel inyectado por Hilt. Se permite override para tests.
- *
- * @see RegisterContent Render de presentación.
- * @see RegisterViewModel Lógica de validación y registro.
- *
- * Ejemplo de uso:
- * {@code
- * RegisterScreen(
- *   onBackToLogin = { navController.popBackStack() },
- *   onRegistered = { navController.navigate("home") },
- *   onUiEvent = { event -> handleUiEvent(event) }
- * )
- * }
- */
 @Composable
 fun Register(
     onBackToLogin: () -> Unit,

@@ -9,40 +9,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.teammaravillaapp.ui.events.UiEvent
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Pantalla contenedora de Login.
- *
- * Responsabilidades:
- * - Resolver el [LoginViewModel] mediante Hilt.
- * - Recolectar [LoginViewModel.uiState] como fuente de verdad.
- * - Escuchar [LoginViewModel.events] (one-shot) y reenviarlos a [onUiEvent].
- * - Delegar la UI pura a [LoginContent] para facilitar testeo y @Preview.
- *
- * @param onGoRegister Navegación hacia la pantalla de registro.
- * Restricciones:
- * - No nulo.
- * - Debe ejecutarse rápido (UI thread).
- * @param onLoggedIn Navegación/callback que se ejecuta cuando el login finaliza con éxito.
- * Restricciones:
- * - No nulo.
- * - Debe encargarse de cambiar de pantalla (ej. ir a Home).
- * @param onUiEvent Consumidor de eventos de UI (snackbars, etc.).
- * Restricciones:
- * - No nulo.
- * @param vm ViewModel inyectado por Hilt. Se permite override para tests.
- *
- * @see LoginContent Render de presentación.
- * @see LoginViewModel Lógica de login y validaciones.
- *
- * Ejemplo de uso:
- * {@code
- * LoginScreen(
- *   onGoRegister = { navController.navigate("register") },
- *   onLoggedIn = { navController.navigate("home") { popUpTo("login") { inclusive = true } } },
- *   onUiEvent = { event -> handleUiEvent(event) }
- * )
- * }
- */
 @Composable
 fun Login(
     onGoRegister: () -> Unit,

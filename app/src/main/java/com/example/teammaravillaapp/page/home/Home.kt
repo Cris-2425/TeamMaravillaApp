@@ -13,54 +13,6 @@ import com.example.teammaravillaapp.ui.events.UiEvent
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 import kotlinx.coroutines.flow.collectLatest
 
-/**
- * Pantalla **Home** (contenedor).
- *
- * Este Composable actúa como *puente* entre la capa de UI y la lógica de aplicación:
- * - Obtiene el {@link HomeViewModel} mediante Hilt.
- * - Observa el {@link HomeUiState} de forma lifecycle-aware.
- * - Escucha eventos de un solo uso (por ejemplo, Snackbars) y los delega hacia fuera.
- * - Delega el pintado real a {@link HomeContent}, manteniendo una separación clara
- *   entre contenedor (orquestación) y presentación (UI pura).
- *
- * ¿Por qué así?
- * - Facilita pruebas y previews (el Content se puede previsualizar sin ViewModel).
- * - Evita lógica de negocio dentro de Composables de UI.
- * - Cumple MVVM y las buenas prácticas de Compose.
- *
- * @param requestFocusSearch Indica si la pantalla debe solicitar foco para el campo de búsqueda al entrar.
- *        Normalmente viene de navegación (por ejemplo, cuando vuelves desde otra pantalla).
- * @param onFocusSearchConsumed Callback para “consumir” {@code requestFocusSearch} tras aplicar el foco.
- *        Debe llamarse para evitar que el foco se solicite repetidamente en recomposiciones.
- * @param onNavigateCreateList Acción de navegación hacia la pantalla de crear lista.
- * @param onNavigateRecipes Acción de navegación hacia la pantalla de recetas.
- * @param onNavigateHistory Acción de navegación hacia la pantalla de historial.
- * @param onOpenList Acción de navegación hacia el detalle de una lista concreta.
- *        Recibe el {@code id} de la lista (no nulo y no vacío).
- * @param onUiEvent Callback para propagar eventos de UI (por ejemplo, Snackbars) al scaffold superior.
- *        Permite centralizar el manejo de UI events en un nivel superior (MainScaffold).
- * @param vm Instancia del {@link HomeViewModel}. Por defecto se obtiene con {@code hiltViewModel()}.
- *
- * @throws IllegalStateException Puede ocurrir si Hilt no está correctamente configurado
- *         o si este Composable se invoca fuera de un {@code NavBackStackEntry} válido (caso raro).
- *
- * @see HomeViewModel
- * @see HomeContent
- * @see HomeUiState
- *
- * Ejemplo de uso:
- * {@code
- * NavHost(navController, startDestination = "home") {
- *   composable("home") {
- *     Home(
- *       requestFocusSearch = false,
- *       onNavigateCreateList = { navController.navigate("createList") },
- *       onOpenList = { id -> navController.navigate("listDetail/$id") },
- *       onUiEvent = { event -> scaffoldState.showSnackbar(...) }
- *     )
- *   }
- * }
- */
 @Composable
 fun Home(
     requestFocusSearch: Boolean,

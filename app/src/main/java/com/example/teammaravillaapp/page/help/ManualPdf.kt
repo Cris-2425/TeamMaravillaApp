@@ -9,7 +9,6 @@ import java.io.File
 internal object ManualPdf {
     data class Page(val bitmap: Bitmap, val index: Int, val count: Int)
 
-    /** Called on Dispatchers.IO. A private copy always reflects the currently installed asset. */
     fun render(context: Context, requestedPage: Int): Page {
         val file = File.createTempFile("manual_", ".pdf", context.cacheDir)
         try {

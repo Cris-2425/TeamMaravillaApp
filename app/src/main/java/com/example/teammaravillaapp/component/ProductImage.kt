@@ -20,34 +20,7 @@ import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 import java.util.Locale
 
-/**
- * Renderiza la imagen de un producto con soporte **offline-friendly**:
- * - **Remoto** vía URL (Coil)
- * - **Local** vía `@DrawableRes` (seed / fallback)
- * - **Fallback textual** (abreviatura) cuando no hay imagen usable
- *
- * ### Prioridad de renderizado
- * 1) Si `imageUrl` no es nula ni vacía → carga remota con Coil.
- * 2) Si no, si `imageRes` es válido → muestra drawable local.
- * 3) Si no, si `showAbbrFallback` es `true` → muestra abreviatura derivada de `name`.
- * 4) Si no → muestra `errorRes` como último recurso.
- *
- * ### Por qué `SubcomposeAsyncImage`
- * Permite **componer UI distinta** según el estado del painter (Loading/Error/Success) sin duplicar el
- * contenedor, manteniendo una experiencia consistente incluso con recursos locales.
- *
- * ## Concurrencia
- * Función **pura de UI**: no bloquea hilos. La carga de imagen ocurre en background gestionada por Coil.
- *
- * @param name Nombre del producto. Se usa como `contentDescription` y para construir la abreviatura.
- * @param imageUrl URL remota opcional (p. ej. la devuelta por tu API).
- * @param imageRes Drawable local opcional (p. ej. productos seed).
- * @param modifier Modificador de Compose (tamaño, clip, padding, etc.).
- * @param contentScale Escalado de la imagen dentro del contenedor.
- * @param showAbbrFallback Si `true`, muestra abreviatura cuando no hay imagen disponible.
- * @param placeholderRes Drawable usado mientras carga la imagen remota (o si no hay `imageRes` local).
- * @param errorRes Drawable usado como último recurso si falla la carga y no se muestra abreviatura.
- */
+/** Imagen remota con recurso local o abreviatura como alternativa si falla la carga. */
 @Composable
 fun ProductImage(
     name: String,
@@ -147,21 +120,6 @@ fun ProductImage(
                 modifier = modifier
             )
         }
-    }
-}
-
-/**
- * Muestras de uso para KDoc.
- */
-@Suppress("unused")
-private object ProductImageSamples {
-    @Composable
-    fun Basic() {
-        ProductImage(
-            name = "Manzana",
-            imageUrl = "https://example.com/images/apple.png",
-            imageRes = null
-        )
     }
 }
 

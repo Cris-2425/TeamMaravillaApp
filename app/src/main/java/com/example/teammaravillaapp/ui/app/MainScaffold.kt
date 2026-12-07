@@ -31,20 +31,6 @@ import com.example.teammaravillaapp.ui.events.UiEvent
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 
-/**
- * Scaffold principal de la aplicación.
- *
- * Responsabilidades:
- * - Proveer estructura común: TopBar, BottomBar, Drawer, FAB y Snackbars globales.
- * - Delegar el contenido real a [content] (normalmente un NavHost).
- * - Centralizar “plataforma/UI”: permisos de cámara, share intent, snackbars.
- *
- * @param navController Controlador de navegación.
- * @param modifier Modifier para el Scaffold.
- * @param content Contenido de pantalla. Recibe:
- *  - `innerModifier`: padding del Scaffold
- *  - `onUiEvent`: callback para emitir [UiEvent] globales (snackbars, etc.)
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainScaffold(
@@ -70,7 +56,7 @@ fun MainScaffold(
         )
     }
 
-    // Pantallitas con barra abajo
+    // Pantallas con barra inferior
     val bottomTabs = remember {
         setOf(
             NavRoute.Home.route,

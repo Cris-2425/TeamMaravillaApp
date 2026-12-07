@@ -12,26 +12,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Elemento individual del menú lateral (drawer).
- *
- * Representa una opción textual clicable dentro de un menú lateral.
- * No contiene lógica de negocio ni navegación, delegando la acción en [onClick].
- *
- * @param modifier Modificador de Compose para controlar layout, padding o accesibilidad.
- * @param text Texto mostrado en la opción.
- * @param onClick Acción a ejecutar al pulsar el elemento.
- *
- * @see DrawerContent
- *
- * Ejemplo de uso:
- * {@code
- * DrawerItem(
- *   text = stringResource(R.string.drawer_options),
- *   onClick = { viewModel.onOptionsClick() }
- * )
- * }
- */
 @Composable
 fun DrawerItem(
     modifier: Modifier = Modifier,

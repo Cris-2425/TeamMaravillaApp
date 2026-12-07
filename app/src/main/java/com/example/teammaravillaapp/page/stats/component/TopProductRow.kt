@@ -17,22 +17,6 @@ import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Fila de ranking para mostrar un producto "top" en la pantalla de estadísticas.
- *
- * @param rank Posición en el ranking (1, 2, 3...).
- * @param name Nombre del producto.
- * @param times Número de veces registrado (por ejemplo, comprado o añadido).
- *
- * Ejemplo de uso:
- * {@code
- * TopProductRow(
- *   rank = 1,
- *   name = "Manzana",
- *   times = 24
- * )
- * }
- */
 @Composable
 internal fun TopProductRow(
     rank: Int,

@@ -11,24 +11,7 @@ import com.example.teammaravillaapp.data.seed.SuggestedListData
 import com.example.teammaravillaapp.model.SuggestedList
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Sección que muestra listas sugeridas en una rejilla fluida.
- *
- * No incluye scroll por sí misma: si es necesario, debe colocarse dentro de un contenedor con scroll
- * (por ejemplo, `LazyColumn` o `Column.verticalScroll`).
- *
- * @param modifier Modificador de Compose para controlar layout y tamaño.
- * @param items Listas sugeridas a renderizar.
- * @param onPick Callback invocado cuando el usuario selecciona una lista sugerida.
- *
- * Ejemplo de uso:
- * {@code
- * SuggestedListSection(
- *   items = uiState.suggestedLists,
- *   onPick = viewModel::onSuggestedListPicked
- * )
- * }
- */
+/** La sección no gestiona su propio desplazamiento. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SuggestedListSection(

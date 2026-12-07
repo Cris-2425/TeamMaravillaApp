@@ -11,33 +11,6 @@ import com.example.teammaravillaapp.page.help.component.buildFeedbackEmailIntent
 import com.example.teammaravillaapp.ui.events.UiEvent
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Pantalla contenedora de Ayuda.
- *
- * Responsabilidades:
- * - Resolver dependencias Android (Context, Intent, BuildConfig).
- * - Construir y lanzar el intent de envío de feedback por email.
- * - Traducir errores de plataforma (sin app de email) a eventos de UI vía [onUiEvent].
- * - Delegar la UI a [HelpContent] (presentación pura).
- *
- * Motivo de diseño:
- * - Esta pantalla no tiene “estado de negocio” ni datos que observar; no compensa un ViewModel.
- * - El único efecto lateral es lanzar un Intent, que es responsabilidad típica del contenedor.
- *
- * @param onBack Callback para navegación hacia atrás. Restricciones: no nulo.
- * @param onUiEvent Consumidor de eventos one-shot (snackbars). Restricciones: no nulo.
- *
- * @see HelpContent UI pura.
- * @see buildFeedbackEmailIntent Construcción del Intent (testable y reutilizable).
- *
- * Ejemplo de uso:
- * {@code
- * HelpScreen(
- *   onBack = navController::popBackStack,
- *   onUiEvent = { event -> handleUiEvent(event) }
- * )
- * }
- */
 @Composable
 fun Help(
     onBack: () -> Unit,

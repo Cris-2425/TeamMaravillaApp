@@ -15,27 +15,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Tarjeta simple para mostrar un bloque informativo (título + cuerpo).
- *
- * Se utiliza para el bloque “Inicio rápido” en la pantalla de ayuda.
- *
- * @param title Título principal de la tarjeta. Restricciones: no nulo, preferiblemente no vacío.
- * @param body Texto descriptivo. Restricciones: no nulo (puede ser largo).
- *
- * @throws IllegalArgumentException No se lanza directamente, pero se recomienda que el caller
- * no pase cadenas vacías si espera una UI significativa.
- *
- * @see SectionCardHelp Variante de tarjeta para secciones con contenido arbitrario.
- *
- * Ejemplo de uso:
- * {@code
- * HelpCard(
- *   title = "Inicio rápido",
- *   body = "Crea una lista y añade productos..."
- * )
- * }
- */
 @Composable
 internal fun HelpCard(title: String, body: String) {
     Surface(

@@ -14,34 +14,6 @@ import com.example.teammaravillaapp.model.ProfileOption
 import com.example.teammaravillaapp.ui.events.UiEvent
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Pantalla contenedora de Perfil.
- *
- * Responsabilidades:
- * - Recolectar estado del [ProfileViewModel] (URI de foto de perfil).
- * - Escuchar eventos one-shot del ViewModel y reenviarlos a [onUiEvent].
- * - Gestionar integraciones Android (picker de imagen + recorte) mediante helpers.
- * - Delegar el render a [ProfileContent] (presentación pura).
- *
- * @param onBack Navegación hacia atrás. Restricciones: no nulo.
- * @param onNavigate Navegación a una opción del perfil. Restricciones: no nulo.
- * @param onUiEvent Consumidor de eventos de UI (snackbars). Restricciones: no nulo.
- * @param username Nombre visible. Si es null, se mostrará placeholder.
- * @param isLoggedIn Indica si el usuario tiene sesión iniciada (habilita “Cerrar sesión”).
- * @param vm ViewModel inyectado por Hilt. Se permite override para tests.
- *
- * @see ProfileContent Presentación pura.
- * @see rememberProfileImagePickers Helper para pick/crop.
- *
- * Ejemplo de uso:
- * {@code
- * Profile(
- *   onBack = navController::popBackStack,
- *   onNavigate = { opt -> navController.navigate(opt.route) },
- *   onUiEvent = { event -> handleUiEvent(event) }
- * )
- * }
- */
 @Composable
 fun Profile(
     onBack: () -> Unit,

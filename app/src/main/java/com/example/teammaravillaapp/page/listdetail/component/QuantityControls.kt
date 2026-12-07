@@ -20,25 +20,6 @@ import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Controles de cantidad: botón de restar, valor y botón de sumar.
- *
- * Componente de presentación: delega las acciones a [onDec] y [onInc].
- *
- * @param quantity Cantidad actual (se muestra como texto).
- * @param onDec Acción al pulsar “-”.
- * @param onInc Acción al pulsar “+”.
- * @param modifier Modificador de Compose para controlar layout.
- *
- * Ejemplo de uso:
- * {@code
- * QuantityControls(
- *   quantity = item.quantity,
- *   onDec = { viewModel.dec(item.productId) },
- *   onInc = { viewModel.inc(item.productId) }
- * )
- * }
- */
 @Composable
 internal fun QuantityControls(
     quantity: Int,

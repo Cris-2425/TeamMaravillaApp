@@ -9,66 +9,27 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
-/**
- * Caso de uso para refrescar el catálogo de productos con estrategia “best effort”.
- *
- * Objetivo:
- * - Intentar traer datos desde API (vía [ProductRepository.refreshProducts]).
- * - Si falla, no molestar al usuario si ya existe caché local en Room.
- * - Si no hay caché, intentar un seed local forzado como plan B.
- *
- * Esto mejora UX:
- * - Evita spamear errores si el usuario ya tiene datos.
- * - Garantiza que la pantalla no quede “vacía” en primera ejecución sin red.
- *
- * @property productRepository Repositorio de productos/catálogo.
- * @property io Dispatcher de IO para ejecutar operaciones de red/DB fuera del main thread.
- *
- * Ejemplo de uso:
- * {@code
- * val result = refreshCatalogUseCase.executeBestEffort()
- * if (result is UiResult.Error) emitEventSnackbar(result.messageResId)
- * }
- */
+/** Refresco remoto con respaldo en Room; si no hay catálogo local, intenta cargar los datos iniciales. */
 class RefreshCatalogUseCase @Inject constructor(
     private val productRepository: ProductRepository,
     @param:IoDispatcher private val io: CoroutineDispatcher
 ) {
 
-    /**
-     * Ejecuta el refresco del catálogo “lo mejor posible” sin degradar la experiencia.
-     *
-     * @return [UiResult.Success] si:
-     * - el refresh remoto funciona, o
-     * - falla pero existe caché en Room.
-     *
-     * Devuelve [UiResult.Error] si:
-     * - falla el refresh remoto, y
-     * - no hay caché local, y
-     * - el seed forzado no consigue datos suficientes (o no se puede garantizar éxito).
-     *
-     * @throws Exception No suele lanzar: se captura la consulta a Room con runCatching,
-     * pero puede propagar si el repositorio lanza excepciones no encapsuladas.
-     */
     suspend fun executeBestEffort(): UiResult<Unit> = withContext(io) {
 
-        // 1) Intenta refrescar (Result<Unit>)
         val refresh = productRepository.refreshProducts()
 
         if (refresh.isSuccess) {
             return@withContext UiResult.Success(Unit)
         }
 
-        // 2) Si falla, mira si hay cache en Room
         val cached = runCatching { productRepository.observeProducts().first() }
             .getOrDefault(emptyList())
 
         if (cached.isNotEmpty()) {
-            // Hay datos: no molesta al usuario
             return@withContext UiResult.Success(Unit)
         }
 
-        // 3) Si no hay cache, intenta seed forzado local
         val seeded = productRepository.forceSeed().isSuccess
 
         UiResult.Error(

@@ -1,6 +1,5 @@
 package com.example.teammaravillaapp.page.camera
 
-import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -39,58 +38,6 @@ import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.component.GeneralBackground
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Pantalla de cámara (UI pura / capa de **presentación**).
- *
- * Renderiza el estado de [CameraUiState] y expone callbacks para que el contenedor ([CameraScreen])
- * ejecute la lógica de permisos, CameraX y guardado.
- *
- * Se diseña así por dos motivos:
- * 1) **Reutilización y testabilidad**: esta UI se puede previsualizar sin depender de hardware/cámara.
- * 2) **Separación de responsabilidades**: evita recomposiciones “peligrosas” que rompan CameraX.
- *
- * @param uiState Estado inmutable que describe el “qué” se debe renderizar:
- * - permisos, capturando/guardando, flash/torch, zoom y [Uri] capturada.
- * Restricciones:
- * - `zoomRatio` debe estar en el rango `[1f..maxZoomRatio]` (se coacciona defensivamente en UI).
- * - `maxZoomRatio` debe ser >= 1f.
- * @param onRequestPermission Acción para solicitar permiso cuando no está concedido.
- * Debe ser idempotente (se puede pulsar varias veces).
- * @param onToggleLens Acción para alternar lente trasera/delantera.
- * @param onToggleFlash Acción para alternar flash (aplica a captura, no a linterna continua).
- * @param onToggleTorch Acción para alternar la linterna continua (torch).
- * @param onZoomChange Callback al mover el slider. Restricciones:
- * - Se recibe un `Float` en rango `[1f..maxZoomRatio]`.
- * - Se recomienda que la capa superior lo “clamp” también por seguridad.
- * @param onCapture Acción para capturar una foto. Debe manejar:
- * - crear URI de salida
- * - disparar CameraX
- * - actualizar estado en VM
- * @param onRetake Acción para descartar la captura y volver al preview.
- * @param onSaveReceipt Acción para guardar el ticket asociado a una lista.
- * @param onBack Acción de navegación hacia atrás.
- * @param canSaveReceipt Indica si “Guardar ticket” está permitido (regla de negocio).
- * Normalmente es `true` solo si existe `listId` válido.
- * @param previewContent Contenido opcional para reemplazar el preview real en @Preview.
- * - En runtime debería ser `null` para que el contenedor pinte el [androidx.camera.view.PreviewView].
- *
- * @throws IllegalArgumentException No se lanza directamente aquí, pero puede propagarse si el caller
- * pasa rangos inválidos (por ejemplo, `maxZoomRatio < 1f`) y luego usa esos valores en CameraX.
- *
- * @see CameraScreen Contenedor que implementa permisos + CameraX.
- * @see CameraUiState Modelo de estado.
- *
- * Ejemplo de uso:
- * {@code
- * CameraContent(
- *   uiState = uiState,
- *   onToggleTorch = viewModel::toggleTorch,
- *   onZoomChange = viewModel::setZoomRatio,
- *   onCapture = { captureWithController() },
- *   canSaveReceipt = !listId.isNullOrBlank()
- * )
- * }
- */
 
 @Composable
 fun CameraContent(

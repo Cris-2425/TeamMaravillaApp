@@ -38,24 +38,6 @@ import com.example.teammaravillaapp.page.listdetail.component.RecentUsedTitle
 import com.example.teammaravillaapp.page.listdetail.component.SearchSection
 import com.example.teammaravillaapp.page.listdetail.usecase.ListDetailAction
 
-/**
- * UI pura de la pantalla ListDetail.
- *
- * **Presentación**:
- * - No conoce ViewModel.
- * - No conoce repositorios.
- * - Pinta únicamente en base a [uiState].
- * - Emite intenciones/acciones mediante callbacks.
- *
- * Estado UI local permitido:
- * - Menús, diálogos, flags visuales (ej. `menuExpanded`, `confirmClearExpanded`).
- *
- * @param uiState Estado completo de la pantalla.
- * @param onOpenCategoryFilter Acción para abrir el selector de categorías.
- * @param onOpenListViewTypes Acción para abrir el selector de tipo de vista.
- * @param onClearCategoryFilter Limpia el filtro de categorías persistido.
- * @param onAction Dispatcher de acciones del usuario (intenciones).
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ListDetailContent(

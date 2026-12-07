@@ -19,27 +19,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
-/**
- * ViewModel de la pantalla Home.
- *
- * Responsabilidades:
- * - Exponer un [HomeUiState] reactivo para que la UI sea “tonta” (solo pinta).
- * - Aplicar la lógica de filtrado por búsqueda.
- * - Integrar datos de listas + progreso (items marcados/total) en un modelo de presentación [HomeListRow].
- * - Gestionar operaciones del usuario: abrir lista (persistir en recientes), borrar y renombrar.
- * - Emitir eventos one-shot mediante [events] (por ejemplo Snackbar ante errores).
- *
- * Decisiones de diseño:
- * - El borrado se delega al repositorio para persistir la eliminación y su sincronización.
- *
- * @param listsRepository Repositorio de listas (source-of-truth).
- * @param recentListsPrefs Persistencia de listas recientes (DataStore).
- *
- * @see HomeUiState
- * @see HomeListRow
- * @see ListsRepository
- * @see RecentListsPrefs
- */
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val listsRepository: ListsRepository,

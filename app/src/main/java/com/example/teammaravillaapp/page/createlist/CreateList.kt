@@ -10,28 +10,6 @@ import com.example.teammaravillaapp.model.ListBackground
 import com.example.teammaravillaapp.ui.events.UiEvent
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Route/Contenedor de la pantalla **CreateList**.
- *
- * Responsabilidad:
- * - Obtener el ViewModel mediante Hilt.
- * - Recoger [uiState] y eventos one-shot.
- * - Delegar el pintado a [CreateListContent] (UI pura).
- *
- * @param onBack Acción al cancelar/volver. No debe ser nulo.
- * @param onListCreated Acción al crear correctamente la lista. Recibe el ID creado.
- * @param onUiEvent Consumidor de eventos one-shot (snackbar, etc.).
- * @param vm ViewModel inyectado por Hilt. En ejecución normal no se pasa manualmente.
- *
- * Ejemplo:
- * {@code
- * CreateListRoute(
- *   onBack = { nav.popBackStack() },
- *   onListCreated = { id -> nav.navigate("listDetail/$id") },
- *   onUiEvent = { /* snackbar */ }
- * )
- * }
- */
 @Composable
 fun CreateList(
     onBack: () -> Unit,

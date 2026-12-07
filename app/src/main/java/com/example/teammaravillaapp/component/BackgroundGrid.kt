@@ -15,26 +15,6 @@ import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.model.ListBackground
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Cuadrícula de selección de fondos para una lista.
- *
- * Muestra 4 opciones (2x2) y notifica la selección al exterior mediante [onSelect].
- * El componente no gestiona estado interno: recibe el fondo seleccionado a través de [selectedBg].
- *
- * @param modifier Modificador para controlar layout, padding y anchura.
- * @param selectedBg Fondo actualmente seleccionado.
- * @param imageResProvider Función que devuelve el recurso drawable asociado a cada [ListBackground].
- * @param onSelect Callback invocado cuando el usuario selecciona un fondo.
- *
- * Ejemplo de uso:
- * {@code
- * BackgroundGrid(
- *   selectedBg = uiState.selectedBackground,
- *   imageResProvider = { bg -> ListBackgrounds.getBackgroundRes(bg) },
- *   onSelect = viewModel::onBackgroundSelected
- * )
- * }
- */
 @Composable
 fun BackgroundGrid(
     modifier: Modifier = Modifier,

@@ -24,42 +24,6 @@ import com.example.teammaravillaapp.component.ThemeModeRow
 import com.example.teammaravillaapp.component.resource
 import com.example.teammaravillaapp.model.ThemeMode
 
-/**
- * UI pura de la pantalla de Ajustes.
- *
- * Esta función NO:
- * - depende de Hilt
- * - lee DataStore directamente
- * - conoce ViewModels
- *
- * Renderiza el estado ya resuelto y expone callbacks para que el contenedor decida la acción.
- *
- * @param mode Modo de tema actualmente seleccionado.
- * Restricciones:
- * - No nulo.
- * @param onBack Acción de navegación hacia atrás (opcional si añades BackButton).
- * Restricciones:
- * - No nulo.
- * @param onSelectMode Acción cuando el usuario selecciona un modo de tema.
- * Restricciones:
- * - No nulo.
- * - Debe aceptar cualquier valor de [ThemeMode].
- *
- * @throws IllegalArgumentException No se lanza directamente, pero si tu implementación de [onSelectMode]
- * valida estados o restringe opciones podría lanzarse en esa capa.
- *
- * @see ThemeMode
- * @see ThemeModeRow
- *
- * Ejemplo de uso:
- * {@code
- * SettingsContent(
- *   mode = ThemeMode.SYSTEM,
- *   onBack = {},
- *   onSelectMode = { selected -> viewModel.setThemeMode(selected) }
- * )
- * }
- */
 @Composable
 fun SettingsContent(
     mode: ThemeMode,

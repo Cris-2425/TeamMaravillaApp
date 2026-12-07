@@ -51,15 +51,11 @@ android {
 dependencies {
     implementation("androidx.work:work-runtime-ktx:2.10.5")
 
-    // -------------------------
     // AndroidX Core + Lifecycle
-    // -------------------------
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
 
-    // -------------------------
     // Compose (BOM + UI)
-    // -------------------------
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.ui)
@@ -75,62 +71,41 @@ dependencies {
     // Splash Screen
     implementation(libs.androidx.core.splashscreen)
 
-    // -------------------------
     // Navigation
-    // -------------------------
     implementation(libs.androidx.navigation.compose)
 
-    // -------------------------
     // DataStore (Preferences)
-    // -------------------------
     implementation(libs.androidx.datastore.preferences)
 
-    // -------------------------
     // Hilt (DI)
-    // -------------------------
     implementation(libs.hilt.android)
     kapt(libs.hilt.compiler)
     implementation(libs.androidx.hilt.navigation.compose)
 
-    // -------------------------
     // Retrofit / OkHttp
-    // -------------------------
     implementation(libs.retrofit2)
     implementation(libs.retrofit2.converter.gson)
     implementation(libs.okhttp)
 
-    // -------------------------
     // Coil (Images)
-    // -------------------------
     implementation(libs.coil.compose)
     implementation(libs.androidx.transition)
 
-    // -------------------------
     // Room (DB)
-    // -------------------------
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
 
-    // -------------------------
     // CameraX
-    // -------------------------
     implementation(libs.camerax.camera2)
     implementation(libs.camerax.lifecycle)
     implementation(libs.camerax.view)
 
-    // -------------------------
     // Crop (uCrop)
-    // -------------------------
     implementation(libs.ucrop)
 
-    // -------------------------
-    // Otros
-    // -------------------------
 
-    // -------------------------
     // Tests
-    // -------------------------
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

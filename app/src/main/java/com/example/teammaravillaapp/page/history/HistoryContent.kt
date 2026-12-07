@@ -27,43 +27,6 @@ import com.example.teammaravillaapp.component.SectionCard
 import com.example.teammaravillaapp.component.resource
 import com.example.teammaravillaapp.model.CardInfo
 
-/**
- * Render “UI pura” del historial de listas recientes.
- *
- * Esta función:
- * - No accede a ViewModel.
- * - No lanza efectos (LaunchedEffect / collect).
- * - Solo pinta el estado y expone callbacks.
- *
- * Motivo: cumplir separación “contenedor vs presentación” y habilitar @Preview sin Hilt.
- *
- * @param uiState Estado de pantalla (loading + filas).
- * Restricciones:
- * - No nulo.
- * - Si [HistoryUiState.isLoading] es true, se prioriza la vista de carga.
- * @param onBack Acción de navegación hacia atrás.
- * @param onOpenList Acción de abrir el detalle de una lista por id.
- * Restricciones:
- * - El id recibido debe ser no vacío.
- * @param onClearAll Acción de borrar todo el historial.
- * @param onRemove Acción para eliminar una sola entrada del historial.
- *
- * @throws IllegalArgumentException No se lanza directamente, pero se recomienda que el caller
- * no invoque [onOpenList] con ids vacíos.
- *
- * @see HistoryUiState Modelo de estado de la pantalla.
- * @see HistoryRow Modelo de fila.
- *
- * Ejemplo de uso:
- * {@code
- * HistoryContent(
- *   uiState = uiState,
- *   onOpenList = { id -> navToDetail(id) },
- *   onClearAll = viewModel::onClearAll,
- *   onRemove = viewModel::onRemove
- * )
- * }
- */
 @Composable
 fun HistoryContent(
     uiState: HistoryUiState,

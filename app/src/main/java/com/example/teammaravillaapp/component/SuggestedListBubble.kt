@@ -24,24 +24,6 @@ import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.model.SuggestedList
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Burbuja circular para representar una lista sugerida (imagen + etiqueta).
- *
- * Componente de presentación: muestra una imagen circular y, sobre ella, una banda inferior con el nombre.
- * La interacción se delega a [onClick].
- *
- * @param suggested Modelo con el nombre e imagen de la lista sugerida.
- * @param modifier Modificador de Compose para controlar tamaño/posición. Por defecto aplica un tamaño compacto.
- * @param onClick Acción a ejecutar cuando el usuario pulsa la burbuja.
- *
- * Ejemplo de uso:
- * {@code
- * SuggestedListBubble(
- *   suggested = item,
- *   onClick = { viewModel.onSuggestedListSelected(item) }
- * )
- * }
- */
 @Composable
 fun SuggestedListBubble(
     suggested: SuggestedList,

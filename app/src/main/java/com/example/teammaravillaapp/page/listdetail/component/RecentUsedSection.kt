@@ -18,19 +18,6 @@ import com.example.teammaravillaapp.component.ProductBubble
 import com.example.teammaravillaapp.model.Product
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Sección de productos usados recientemente (acceso rápido).
- *
- * - En modo loading muestra un texto de carga.
- * - Si está vacío, muestra un mensaje (error si existe, o “vacío”).
- * - Si hay productos, los pinta como [ProductBubble] clicables.
- *
- * @param isLoadingCatalog Indica si el catálogo está cargando.
- * @param recentAvailable Lista de productos recientes disponibles.
- * @param catalogError Mensaje opcional de error (preferiblemente user-friendly).
- * @param onAdd Acción al pulsar un producto (recibe el id).
- * @param modifier Modificador de Compose para controlar layout.
- */
 @Composable
 internal fun RecentUsedSection(
     isLoadingCatalog: Boolean,

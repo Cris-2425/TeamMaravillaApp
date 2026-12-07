@@ -31,48 +31,6 @@ import com.example.teammaravillaapp.component.ProfileImage
 import com.example.teammaravillaapp.component.resource
 import com.example.teammaravillaapp.model.ProfileOption
 
-/**
- * UI pura de la pantalla de Perfil.
- *
- * Esta función NO:
- * - usa ActivityResult launchers
- * - depende de UCrop
- * - habla con ViewModels
- *
- * Renderiza datos ya resueltos y expone callbacks para que el contenedor decida qué hacer.
- *
- * @param username Nombre visible del usuario. Si es null, se muestra un placeholder.
- * @param isLoggedIn Si es true, se muestra el botón “Cerrar sesión”.
- * @param photoUriString URI en formato String de la imagen de perfil. Si es null/blank, se muestra placeholder.
- * @param showPhotoMenu Controla si el menú contextual de la foto está abierto.
- * @param onShowPhotoMenuChange Callback para abrir/cerrar el menú de foto.
- * @param onPickNewPhoto Acción para seleccionar una nueva foto (el contenedor abrirá el picker).
- * @param onRemovePhoto Acción para eliminar la foto guardada (el contenedor/VM limpiará prefs).
- * @param onLogout Acción para cerrar sesión.
- * @param onNavigate Acción al pulsar una opción del grid.
- * @param onBack Acción para volver atrás (si decides añadir BackButton).
- *
- * @throws IllegalArgumentException No se lanza directamente, pero [onNavigate] debería validar índices/estado
- * si se implementa con mapping externo.
- *
- * @see ProfileOption Opciones disponibles en el perfil.
- *
- * Ejemplo de uso:
- * {@code
- * ProfileContent(
- *   username = "Cristian",
- *   isLoggedIn = true,
- *   photoUriString = null,
- *   showPhotoMenu = false,
- *   onShowPhotoMenuChange = {},
- *   onPickNewPhoto = {},
- *   onRemovePhoto = {},
- *   onLogout = {},
- *   onNavigate = {},
- *   onBack = {}
- * )
- * }
- */
 @Composable
 fun ProfileContent(
     username: String?,

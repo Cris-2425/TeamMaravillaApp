@@ -9,39 +9,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.teammaravillaapp.ui.events.UiEvent
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Pantalla contenedora del historial de listas abiertas recientemente.
- *
- * Responsabilidades:
- * - Obtener el [HistoryViewModel] (Hilt).
- * - Suscribirse a [HistoryViewModel.uiState] como fuente de verdad.
- * - Consumir eventos one-shot ([HistoryViewModel.events]) y reenviarlos a la capa superior.
- * - Delegar el render a [HistoryContent] (UI pura) para facilitar previews y test.
- *
- * @param onBack Callback de navegación hacia atrás.
- * Restricciones:
- * - No debe ser nulo.
- * - Debe ser rápido (se ejecuta en UI thread).
- * @param onOpenList Callback para abrir el detalle de una lista.
- * Restricciones:
- * - No debe ser nulo.
- * - El [String] recibido es el id de la lista (no vacío).
- * @param onUiEvent Consumidor de eventos de UI (snackbars, etc.).
- * Restricciones:
- * - No debe ser nulo.
- *
- * @see HistoryContent Render “presentación” de la pantalla.
- * @see HistoryViewModel Lógica de negocio y orquestación de estado.
- *
- * Ejemplo de uso:
- * {@code
- * History(
- *   onBack = navController::popBackStack,
- *   onOpenList = { id -> navController.navigate("listDetail/$id") },
- *   onUiEvent = { event -> handleUiEvent(event) }
- * )
- * }
- */
 @Composable
 fun History(
     onBack: () -> Unit,

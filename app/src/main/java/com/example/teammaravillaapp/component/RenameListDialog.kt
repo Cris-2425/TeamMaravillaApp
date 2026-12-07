@@ -14,28 +14,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Diálogo para renombrar una lista.
- *
- * Versión "UI pura": el texto del campo se recibe desde el exterior (pantalla/ViewModel),
- * lo que facilita pruebas, evita estado oculto y cumple mejor con la separación de responsabilidades.
- *
- * @param modifier Modificador de Compose para personalizar el layout del diálogo (opcional).
- * @param nameValue Valor actual del campo de texto (controlado desde fuera).
- * @param onNameChange Callback para notificar cambios en el texto del campo.
- * @param onDismiss Acción al cerrar el diálogo (tap fuera o botón cancelar).
- * @param onConfirm Acción al confirmar el renombrado. Se recomienda pasar el valor ya validado/trimmed.
- *
- * Ejemplo de uso:
- * {@code
- * RenameListDialog(
- *   nameValue = uiState.renameText,
- *   onNameChange = viewModel::onRenameTextChange,
- *   onDismiss = viewModel::onRenameDismiss,
- *   onConfirm = { viewModel.onRenameConfirm() }
- * )
- * }
- */
 @Composable
 fun RenameListDialog(
     modifier: Modifier = Modifier,

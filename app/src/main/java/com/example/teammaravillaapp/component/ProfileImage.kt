@@ -23,24 +23,7 @@ import coil.compose.AsyncImage
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Imagen de perfil con soporte para:
- * - URI remota/local (string) mediante Coil
- * - Recurso drawable local
- * - Placeholder textual si no hay imagen disponible
- *
- * @param modifier Modificador para controlar tamaño/posición del contenedor.
- * @param imageRes Drawable local opcional para mostrar como imagen de perfil.
- * @param uriString URI en formato String (por ejemplo, resultado de CameraX o galería).
- *
- * Ejemplo de uso:
- * {@code
- * ProfileImage(
- *   uriString = uiState.profilePhotoUri,
- *   modifier = Modifier.padding(16.dp)
- * )
- * }
- */
+/** La imagen del usuario tiene prioridad sobre el recurso predeterminado. */
 @Composable
 fun ProfileImage(
     modifier: Modifier = Modifier,

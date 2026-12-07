@@ -22,34 +22,6 @@ import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.model.OptionButton
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Barra de navegación inferior principal de la aplicación.
- *
- * Renderiza una [NavigationBar] con las secciones principales (Home, Recetas, Historial, Perfil),
- * marcando como seleccionada la opción indicada por [selectedButton]. Este componente es
- * puramente de presentación: delega la navegación a los callbacks de click.
- *
- * @param modifier Modificador de Compose para personalizar el layout (anchura, padding, etc.).
- * @param selectedButton Opción actualmente seleccionada para reflejar el estado de navegación.
- * @param onHome Acción al pulsar la opción Home.
- * @param onRecipes Acción al pulsar la opción Recetas.
- * @param onHistory Acción al pulsar la opción Historial.
- * @param onProfile Acción al pulsar la opción Perfil.
- *
- * @see NavigationBar
- * @see NavigationBarItem
- *
- * Ejemplo de uso:
- * {@code
- * BottomBar(
- *   selectedButton = uiState.selectedTab,
- *   onHome = { navController.navigate(Screen.Home.route) },
- *   onRecipes = { navController.navigate(Screen.Recipes.route) },
- *   onHistory = { navController.navigate(Screen.History.route) },
- *   onProfile = { navController.navigate(Screen.Profile.route) }
- * )
- * }
- */
 @Composable
 fun BottomBar(
     modifier: Modifier = Modifier,

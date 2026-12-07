@@ -1,6 +1,6 @@
 package com.example.teammaravillaapp.component
 
-/** Detecta parejas de pulsaciones sin retrasar la primera ni conservar gestos entre sesiones. */
+/** Detecta dos pulsaciones sin retrasar la primera ni conservar gestos entre sesiones. */
 internal class HomeTapTracker {
     private var previous: Long? = null
 

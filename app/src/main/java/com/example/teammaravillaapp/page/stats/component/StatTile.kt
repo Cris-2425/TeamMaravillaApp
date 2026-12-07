@@ -15,23 +15,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Tarjeta compacta para mostrar una estadística en formato "título + valor".
- *
- * Componente de presentación usado en la pantalla de estadísticas.
- *
- * @param title Título corto de la métrica (por ejemplo, "Listas creadas").
- * @param value Valor de la métrica (por ejemplo, "12").
- * @param modifier Modificador de Compose para controlar tamaño/posición.
- *
- * Ejemplo de uso:
- * {@code
- * StatTile(
- *   title = stringResource(R.string.stats_lists_created),
- *   value = uiState.listsCreated.toString()
- * )
- * }
- */
 @Composable
 internal fun StatTile(
     title: String,

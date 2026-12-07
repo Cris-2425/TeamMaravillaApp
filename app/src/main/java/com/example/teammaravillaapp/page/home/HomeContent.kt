@@ -50,57 +50,6 @@ import com.example.teammaravillaapp.model.SearchFieldData
 import com.example.teammaravillaapp.ui.theme.LocalForestDark
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Contenido de la pantalla **Home** (presentación pura).
- *
- * Este Composable pinta la UI de Home sin depender de ViewModels ni repositorios.
- * Toda la información entra por parámetros, lo que:
- * - Facilita previews y pruebas.
- * - Permite reutilizar el layout en distintos flujos (por ejemplo, modo demo).
- * - Garantiza separación de responsabilidades (MVVM).
- *
- * Incluye comportamiento de UI local:
- * - Manejo de diálogo de renombrado (estado temporal del texto).
- * - Solicitud de foco al campo de búsqueda (si se solicita desde fuera).
- *
- * @param uiState Estado ya preparado para pintar. No debe ser nulo.
- * @param requestFocusSearch Si es {@code true}, solicita foco en el buscador en cuanto el TextField esté compuesto.
- * @param onFocusSearchConsumed Callback para marcar el foco como consumido y evitar repetición.
- * @param onSearchChange Callback cuando cambia el texto del buscador. Debe aceptar cualquier String (incluido vacío).
- * @param onNavigateCreateList Acción principal para crear una lista.
- * @param onNavigateRecipes Acción rápida para ir a Recetas.
- * @param onNavigateHistory Acción rápida para ir a Historial.
- * @param onOpenList Acción al pulsar una tarjeta de lista. Recibe {@code id} no nulo y no vacío.
- * @param onDelete Acción para solicitar borrado de una lista. Recibe {@code id} no nulo y no vacío.
- * @param onRename Acción para renombrar una lista. Recibe:
- *        - {@code id} no nulo/no vacío
- *        - {@code newName} recomendado ya validado (trim y no blank).
- * @param modifier Modificador Compose para personalizar layout (padding, tamaño, etc.).
- *
- * @throws IllegalArgumentException Puede lanzarse por la capa superior (ViewModel/Repo)
- *         si {@code onRename} recibe un nombre inválido (por ejemplo, vacío o solo espacios).
- *         Este Composable evita confirmación si el texto está en blanco, pero la validación final
- *         debe estar en dominio/datos.
- *
- * @see Home
- * @see HomeUiState
- * @see RenameListDialog
- * @see SwipeRowActions
- *
- * Ejemplo de uso:
- * {@code
- * HomeContent(
- *   uiState = state,
- *   requestFocusSearch = true,
- *   onFocusSearchConsumed = { /* marcar bandera */ },
- *   onSearchChange = { vm.onSearchChange(it) },
- *   onNavigateCreateList = { nav.navigate("createList") },
- *   onOpenList = { id -> nav.navigate("listDetail/$id") },
- *   onDelete = { id -> vm.commitDelete(id) },
- *   onRename = { id, newName -> vm.renameList(id, newName) }
- * )
- * }
- */
 @Composable
 fun HomeContent(
     uiState: HomeUiState,
