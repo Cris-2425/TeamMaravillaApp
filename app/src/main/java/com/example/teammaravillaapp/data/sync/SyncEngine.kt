@@ -49,7 +49,7 @@ class SyncEngine @Inject constructor(private val db: AppDatabase,
             _status.value = if (sessions.accepts(lease)) result else SyncResult.IDLE
             result
         } finally {
-            // Still under mutex: a later execution cannot have published its state yet.
+            // El mutex impide que otra ejecución publique su estado antes de liberar el bloqueo.
             if (_status.value == SyncResult.RUNNING) _status.value = SyncResult.IDLE
         }
     }

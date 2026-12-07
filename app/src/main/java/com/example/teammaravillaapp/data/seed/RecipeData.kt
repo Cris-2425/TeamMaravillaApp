@@ -19,18 +19,6 @@ import com.example.teammaravillaapp.model.Recipe
 import com.example.teammaravillaapp.model.Tomate
 import com.example.teammaravillaapp.model.Yogur
 
-/**
- * Seed local de recetas para Room (modo offline / demo).
- *
- * Uso:
- * - Se utiliza para poblar la base de datos local en el primer arranque si está vacía.
- * - No debe consumirse directamente desde UI:
- *   la UI debería observar repositorios (Room) para mantener un flujo reactivo.
- *
- * Contrato:
- * - [Recipe.productIds] deben ser IDs válidos del catálogo (los de [ProductData.byId]).
- * - Las imágenes se resuelven por [Recipe.imageRes] cuando no hay backend de imágenes/URLs.
- */
 object RecipeData {
 
     val recipes = listOf(

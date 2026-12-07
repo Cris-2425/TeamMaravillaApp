@@ -18,27 +18,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Item de FAQ desplegable (acordeón) con pregunta y respuesta.
- *
- * Al pulsar sobre la pregunta se alterna el estado expandido/colapsado.
- * Se usa [rememberSaveable] para conservar el estado en recomposiciones fuertes
- * (por ejemplo rotación), lo que mejora UX y cumple buenas prácticas.
- *
- * @param question Texto de la pregunta. Restricciones: no nulo, preferiblemente no vacío.
- * @param answer Texto de la respuesta. Restricciones: no nulo (puede ser largo).
- *
- * @throws IllegalStateException No se lanza directamente, pero si se usase dentro de una
- * jerarquía que no permite estado guardable podría requerir ajustes (poco común).
- *
- * Ejemplo de uso:
- * {@code
- * FaqItem(
- *   question = "¿Cómo creo una lista?",
- *   answer = "Pulsa en 'Nueva lista'..."
- * )
- * }
- */
 @Composable
 internal fun FaqItem(question: String, answer: String) {
     val expanded = rememberSaveable { mutableStateOf(false) }

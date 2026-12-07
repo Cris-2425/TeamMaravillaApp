@@ -19,26 +19,7 @@ import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.model.SearchFieldData
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Campo de búsqueda reutilizable.
- *
- * Renderiza un `OutlinedTextField` configurado para búsqueda. Si [onSearch] no es nulo,
- * el teclado mostrará la acción "Search" y la ejecutará al pulsarla.
- *
- * @param searchData Datos del campo (valor actual y placeholder).
- * @param modifier Modificador de Compose para controlar el layout.
- * @param onValueChange Callback que notifica cambios en el texto.
- * @param onSearch Acción opcional al disparar la búsqueda desde el teclado.
- *
- * Ejemplo de uso:
- * {@code
- * SearchField(
- *   searchData = uiState.search,
- *   onValueChange = viewModel::onSearchTextChange,
- *   onSearch = viewModel::onSearch
- * )
- * }
- */
+/** Si se proporciona onSearch, la acción del teclado ejecuta la búsqueda. */
 @Composable
 fun SearchField(
     searchData: SearchFieldData,

@@ -26,33 +26,6 @@ import com.example.teammaravillaapp.component.ProductBubble
 import com.example.teammaravillaapp.model.Product
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Sección de búsqueda para añadir productos a la lista.
- *
- * - Muestra un campo de texto con botón de limpiar.
- * - Si [query] no está vacío, renderiza un panel con:
- *   - estado cargando,
- *   - “sin resultados”,
- *   - o los resultados como burbujas clicables.
- *
- * @param query Texto actual de búsqueda.
- * @param isLoadingCatalog Indica si el catálogo está cargando.
- * @param searchResults Resultados actuales de búsqueda.
- * @param onQueryChanged Callback al cambiar el texto.
- * @param onAddFromSearch Acción al pulsar un resultado (recibe el id del producto).
- * @param modifier Modificador de Compose para controlar layout.
- *
- * Ejemplo de uso:
- * {@code
- * SearchSection(
- *   query = uiState.query,
- *   isLoadingCatalog = uiState.isLoadingCatalog,
- *   searchResults = uiState.searchResults,
- *   onQueryChanged = viewModel::onQueryChanged,
- *   onAddFromSearch = viewModel::onAddFromSearch
- * )
- * }
- */
 @Composable
 internal fun SearchSection(
     query: String,

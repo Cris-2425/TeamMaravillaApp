@@ -17,27 +17,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Opción seleccionable para elegir un tipo de vista (por ejemplo: Lista / Cuadrícula).
- *
- * Componente de presentación: el estado [selected] viene de fuera y la interacción se delega a [onClick].
- *
- * @param modifier Modificador de Compose para controlar layout.
- * @param title Título de la opción.
- * @param desc Descripción breve de la opción.
- * @param selected Indica si esta opción es la seleccionada actualmente.
- * @param onClick Acción al pulsar la fila o el radio.
- *
- * Ejemplo de uso:
- * {@code
- * ViewTypeOption(
- *   title = stringResource(R.string.view_type_list),
- *   desc = stringResource(R.string.view_type_list_desc),
- *   selected = uiState.viewType == ViewType.LIST,
- *   onClick = { viewModel.onViewTypeSelected(ViewType.LIST) }
- * )
- * }
- */
 @Composable
 fun ViewTypeOption(
     modifier: Modifier = Modifier,

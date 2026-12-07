@@ -29,28 +29,6 @@ import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Tarjeta individual de un fondo seleccionable.
- *
- * Se utiliza dentro de una cuadrícula de selección. Si [selected] es `true`,
- * se muestra un borde resaltado y un icono de confirmación.
- *
- * @param modifier Modificador para ajustar tamaño, padding y comportamiento de layout.
- * @param selected Indica si esta opción está seleccionada.
- * @param title Texto visible sobre la tarjeta (por ejemplo, el nombre del fondo).
- * @param imageRes Recurso drawable a mostrar como imagen de fondo.
- * @param onClick Acción a ejecutar cuando el usuario pulsa la tarjeta.
- *
- * Ejemplo de uso:
- * {@code
- * BackgroundTile(
- *   selected = uiState.selectedBackground == bg,
- *   title = bg.name,
- *   imageRes = ListBackgrounds.getBackgroundRes(bg),
- *   onClick = { viewModel.onBackgroundSelected(bg) }
- * )
- * }
- */
 @Composable
 fun BackgroundTile(
     modifier: Modifier = Modifier,

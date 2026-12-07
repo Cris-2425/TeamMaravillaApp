@@ -19,26 +19,6 @@ import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.model.ProductCategory
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Chip informativo que muestra las categorías activas en el filtro de la pantalla de detalle de lista.
- *
- * - Si no hay categorías seleccionadas, no se renderiza (evita un chip "vacío").
- * - Permite cambiar el filtro o limpiarlo mediante botones.
- *
- * @param selectedCategories Conjunto de categorías seleccionadas actualmente.
- * @param onChange Acción al pulsar "Cambiar" (abre selector de categorías).
- * @param onClear Acción al pulsar "Quitar" (limpia el filtro).
- * @param modifier Modificador de Compose para controlar layout y padding externo.
- *
- * Ejemplo de uso:
- * {@code
- * ActiveFilterChip(
- *   selectedCategories = uiState.selectedCategories,
- *   onChange = viewModel::onOpenCategoryFilter,
- *   onClear = viewModel::onClearCategoryFilter
- * )
- * }
- */
 @Composable
 internal fun ActiveFilterChip(
     selectedCategories: Set<ProductCategory>,

@@ -21,44 +21,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Cabecera del detalle de lista: título + menú de opciones (More).
- *
- * Componente de presentación: no gestiona estado interno del menú, lo recibe por parámetro
- * ([menuExpanded]) y lo modifica mediante [onMenuExpandedChange] (state hoisting).
- *
- * @param title Título de la lista.
- * @param isCategoryFilterActive Indica si hay filtro por categorías activo (habilita "limpiar filtro").
- * @param anyChecked Indica si hay productos marcados (habilita "eliminar marcados" y "desmarcar").
- * @param canClear Indica si la lista puede vaciarse (habilita "vaciar lista").
- * @param menuExpanded Estado del desplegable del menú.
- * @param onMenuExpandedChange Callback para abrir/cerrar el menú.
- * @param onOpenCategoryFilter Abre el selector de categorías.
- * @param onClearCategoryFilter Limpia el filtro por categorías.
- * @param onRemoveChecked Elimina los elementos marcados.
- * @param onUncheckAll Desmarca todos los elementos.
- * @param onOpenClearListConfirm Abre el diálogo de confirmación para vaciar la lista.
- * @param onOpenListViewTypes Abre el selector de tipo de vista.
- * @param modifier Modificador de Compose para controlar layout.
- *
- * Ejemplo de uso:
- * {@code
- * ListDetailHeader(
- *   title = uiState.title,
- *   isCategoryFilterActive = uiState.selectedCategories.isNotEmpty(),
- *   anyChecked = uiState.items.any { it.checked },
- *   canClear = uiState.items.isNotEmpty(),
- *   menuExpanded = uiState.menuExpanded,
- *   onMenuExpandedChange = viewModel::onMenuExpandedChange,
- *   onOpenCategoryFilter = viewModel::onOpenCategoryFilter,
- *   onClearCategoryFilter = viewModel::onClearCategoryFilter,
- *   onRemoveChecked = viewModel::onRemoveChecked,
- *   onUncheckAll = viewModel::onUncheckAll,
- *   onOpenClearListConfirm = viewModel::onOpenClearListConfirm,
- *   onOpenListViewTypes = viewModel::onOpenListViewTypes
- * )
- * }
- */
 @Composable
 internal fun ListDetailHeader(
     title: String,
@@ -165,7 +127,7 @@ private fun ListDetailHeaderPreview() {
                 isCategoryFilterActive = true,
                 anyChecked = true,
                 canClear = true,
-                menuExpanded = true, // para ver el menú en preview
+                menuExpanded = true,
                 onMenuExpandedChange = {},
                 onOpenCategoryFilter = {},
                 onClearCategoryFilter = {},

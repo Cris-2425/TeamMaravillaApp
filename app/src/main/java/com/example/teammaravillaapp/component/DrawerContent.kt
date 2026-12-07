@@ -16,19 +16,6 @@ import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Contenido del menú lateral (drawer).
- *
- * Muestra un saludo al usuario y accesos directos a secciones frecuentes.
- * Este componente no contiene lógica de negocio: delega la interacción al exterior mediante callbacks.
- *
- * @param username Nombre a mostrar en el saludo. Si está vacío, se usa un fallback.
- * @param modifier Modificador de Compose para controlar layout, tamaño o padding del contenedor.
- * @param onMyRecipes Acción al pulsar “Mis recetas”.
- * @param onShare Acción al pulsar “Compartir lista”.
- * @param onSettings Acción al pulsar “Ajustes”.
- * @param onLogout Acción al pulsar “Cerrar sesión”.
- */
 @Composable
 fun DrawerContent(
     username: String?,

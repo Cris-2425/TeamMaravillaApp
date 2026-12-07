@@ -33,33 +33,6 @@ import com.example.teammaravillaapp.data.seed.ListBackgrounds
 import com.example.teammaravillaapp.data.seed.SuggestedListData
 import com.example.teammaravillaapp.model.ListBackground
 
-/**
- * UI pura de la pantalla **CreateList**.
- *
- * Motivo:
- * - Facilita Previews (rúbrica).
- * - Evita dependencias a Hilt/Nav.
- * - Permite reutilización y testing.
- *
- * @param uiState Estado actual a renderizar.
- * @param onBack Acción de cancelar/volver.
- * @param onNameChange Callback al cambiar el nombre.
- * @param onBackgroundSelect Callback al seleccionar fondo.
- * @param onSuggestedPick Callback al elegir una sugerida (nombre + ids).
- * @param onSave Acción al guardar.
- *
- * Ejemplo:
- * {@code
- * CreateListContent(
- *   uiState = state,
- *   onBack = { nav.popBackStack() },
- *   onNameChange = vm::onNameChange,
- *   onBackgroundSelect = vm::onBackgroundSelect,
- *   onSuggestedPick = vm::onSuggestedPicked,
- *   onSave = { vm.save { ... } }
- * )
- * }
- */
 @Composable
 fun CreateListContent(
     uiState: CreateListUiState,

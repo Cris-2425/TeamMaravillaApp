@@ -16,25 +16,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Fila seleccionable para elegir un modo de tema (por ejemplo: Claro / Oscuro / Sistema).
- *
- * Componente de presentación: el estado [selected] viene de fuera y la interacción se delega a [onClick].
- *
- * @param modifier Modificador de Compose para controlar layout.
- * @param title Texto mostrado como etiqueta.
- * @param selected Indica si la opción está seleccionada.
- * @param onClick Acción al pulsar la fila o el radio.
- *
- * Ejemplo de uso:
- * {@code
- * ThemeModeRow(
- *   title = stringResource(R.string.theme_mode_dark),
- *   selected = uiState.themeMode == ThemeMode.DARK,
- *   onClick = { viewModel.onThemeModeSelected(ThemeMode.DARK) }
- * )
- * }
- */
 @Composable
 fun ThemeModeRow(
     modifier: Modifier = Modifier,

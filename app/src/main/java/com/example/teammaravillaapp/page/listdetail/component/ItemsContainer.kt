@@ -19,32 +19,6 @@ import com.example.teammaravillaapp.model.ProductCategory
 import com.example.teammaravillaapp.page.listdetail.ListItemUi
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Contenedor visual para renderizar los items de una lista en el detalle.
- *
- * Ajusta padding y separación vertical en función del [viewType] y delega el renderizado
- * de cada fila a [ListItemRow].
- *
- * @param viewType Tipo de vista actual (burbujas, lista o compacto).
- * @param items Lista de items a mostrar.
- * @param onToggleChecked Acción al marcar/desmarcar un item (recibe el id de producto).
- * @param onRemove Acción al eliminar un item (recibe el id de producto).
- * @param onDec Acción al decrementar cantidad (recibe el id de producto).
- * @param onInc Acción al incrementar cantidad (recibe el id de producto).
- * @param modifier Modificador de Compose para controlar layout.
- *
- * Ejemplo de uso:
- * {@code
- * ItemsContainer(
- *   viewType = uiState.viewType,
- *   items = uiState.items,
- *   onToggleChecked = viewModel::onToggleChecked,
- *   onRemove = viewModel::onRemoveItem,
- *   onDec = viewModel::onDecQty,
- *   onInc = viewModel::onIncQty
- * )
- * }
- */
 @Composable
 internal fun ItemsContainer(
     viewType: ListViewType,

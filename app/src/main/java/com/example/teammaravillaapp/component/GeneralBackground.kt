@@ -22,7 +22,7 @@ import coil.compose.AsyncImage
 import com.example.teammaravillaapp.ui.theme.LocalForestDark
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/** Static section artwork with a contrast scrim; saved list backgrounds keep their original resource. */
+/** Aplica un fondo a las secciones sin sustituir el fondo elegido para cada lista. */
 @Composable
 fun GeneralBackground(
     modifier: Modifier = Modifier,
@@ -38,7 +38,7 @@ fun GeneralBackground(
     val backgroundRes = bgRes ?: ForestScene.HOME.resource()
     val isForest = ForestScene.entries.any { it.day == backgroundRes || it.night == backgroundRes }
     val dark = LocalForestDark.current
-    // Keep saved list artwork visible; bright images need more contrast in the dark theme.
+    // Los fondos claros necesitan más contraste en modo oscuro.
     val minimumScrim = when {
         !isForest && dark -> 0.60f
         !isForest -> 0.32f

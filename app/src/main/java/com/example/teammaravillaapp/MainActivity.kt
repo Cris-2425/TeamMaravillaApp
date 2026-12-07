@@ -21,28 +21,6 @@ import com.example.teammaravillaapp.ui.app.ThemeViewModel
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 import dagger.hilt.android.AndroidEntryPoint
 
-/**
- * Actividad principal (entry point) de TeamMaravillaApp.
- *
- * Responsabilidades:
- * - Instalar el SplashScreen del sistema.
- * - Resolver el modo de tema (System/Light/Dark) a partir de [ThemeViewModel].
- * - Montar el árbol Compose principal: Theme -> NavController -> [TeamMaravillaNavHost].
- *
- * Decisiones de arquitectura:
- * - El tema se controla en Activity (nivel superior) para aplicarse a toda la app.
- * - El flujo de navegación y la lógica de sesión se delegan al NavHost + SessionViewModel.
- * - No se declara Scaffold aquí; el scaffold global vive dentro de [TeamMaravillaNavHost]/MainScaffold.
- *
- * @see TeamMaravillaNavHost Grafo de navegación principal.
- * @see ThemeViewModel Preferencias de tema.
- * @see SessionViewModel Estado global de sesión.
- *
- * Ejemplo de uso:
- * {@code
- * // Se ejecuta automáticamente por el sistema Android como launcher activity.
- * }
- */
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 

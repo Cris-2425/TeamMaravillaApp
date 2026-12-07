@@ -13,33 +13,6 @@ import com.example.teammaravillaapp.ui.events.UiEvent
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 import kotlinx.coroutines.flow.collectLatest
 
-/**
- * Contenedor de la pantalla de detalle de receta.
- *
- * Responsabilidades:
- * - Recolectar estado desde [RecipesDetailViewModel].
- * - Escuchar eventos one-shot y reenviarlos a [onUiEvent].
- * - Delegar el render de UI a [RecipesDetailContent].
- *
- * @param onBack Navegación hacia atrás.
- * Restricciones: no nulo.
- * @param onAddToShoppingList Acción al pulsar “Añadir ingredientes”.
- * Restricciones:
- * - Debe aceptar un id de receta válido (>0).
- * @param onUiEvent Consumidor de eventos one-shot (snackbars).
- * @param vm ViewModel inyectado por Hilt (override permitido en tests).
- *
- * @see RecipesDetailContent Presentación pura.
- *
- * Ejemplo de uso:
- * {@code
- * RecipesDetail(
- *   onBack = navController::popBackStack,
- *   onAddToShoppingList = { recipeId -> ... },
- *   onUiEvent = { event -> ... }
- * )
- * }
- */
 @Composable
 fun RecipesDetail(
     onBack: () -> Unit,

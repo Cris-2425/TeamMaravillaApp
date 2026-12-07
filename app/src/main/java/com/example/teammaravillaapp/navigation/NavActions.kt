@@ -4,18 +4,8 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.NavOptionsBuilder
 
-/**
- * Conjunto de acciones de navegación tipadas para centralizar rutas y opciones.
- *
- * Objetivos:
- * - Evitar strings sueltos por la UI.
- * - Unificar patrones de navegación (singleTop, restoreState, popUpTo).
- *
- * @param navController Controlador de navegación.
- */
 class NavActions(private val navController: NavHostController) {
 
-    // -------- Helpers --------
 
     private fun navigate(route: String, builder: (NavOptionsBuilder.() -> Unit)? = null) {
         navController.navigate(route) { builder?.invoke(this) }
@@ -23,7 +13,6 @@ class NavActions(private val navController: NavHostController) {
 
     fun up(): Boolean = navController.navigateUp()
 
-    // -------- Top level --------
 
     fun toLogin() = navigate(NavRoute.Login.route) {
         val startId = navController.graph.findStartDestination().id
@@ -31,7 +20,6 @@ class NavActions(private val navController: NavHostController) {
         launchSingleTop = true
     }
 
-    // -------- Main flow --------
 
     fun toCreateList() = navigate(NavRoute.CreateList.route)
 
@@ -56,7 +44,6 @@ class NavActions(private val navController: NavHostController) {
 
     fun toRegister() = navigate(NavRoute.Register.route) { launchSingleTop = true }
 
-    // -------- SingleTop helpers --------
 
     fun toListDetailAndRemove(routeToPop: String, listId: String) =
         navigate(NavRoute.ListDetail.createRoute(listId)) {
@@ -64,7 +51,6 @@ class NavActions(private val navController: NavHostController) {
             launchSingleTop = true
         }
 
-    // -------- Tabs: singleTop + restoreState --------
 
     fun toHomeSingleTop() = navigate(NavRoute.Home.route) {
         popUpTo(NavRoute.Home.route) { saveState = true }

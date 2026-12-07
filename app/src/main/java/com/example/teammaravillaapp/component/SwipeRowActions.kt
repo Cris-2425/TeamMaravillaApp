@@ -16,31 +16,7 @@ import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Contenedor de fila con acciones por gesto swipe (editar / borrar).
- *
- * - Swipe StartToEnd (izquierda → derecha): dispara [onEdit] sin descartar la fila.
- * - Swipe EndToStart (derecha → izquierda): dispara [onDelete] y permite descartar la fila.
- *
- * Nota: se usa [rowKey] para poder resetear el estado del swipe si cambia el item (por recomposición/undo).
- *
- * @param modifier Modificador de Compose para controlar layout.
- * @param rowKey Identificador estable del item (id de la lista, producto, etc.) para resetear el estado del swipe.
- * @param onDelete Acción de borrar (EndToStart).
- * @param onEdit Acción de editar/renombrar (StartToEnd).
- * @param content Contenido visual de la fila.
- *
- * Ejemplo de uso:
- * {@code
- * SwipeRowActions(
- *   rowKey = list.id.toString(),
- *   onDelete = { viewModel.onDelete(list.id) },
- *   onEdit = { viewModel.onRenameStart(list.id) }
- * ) {
- *   ListCard(...)
- * }
- * }
- */
+/** Deslizar a la derecha edita sin descartar la fila; a la izquierda elimina. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SwipeRowActions(
@@ -57,11 +33,11 @@ fun SwipeRowActions(
             when (value) {
                 SwipeToDismissBoxValue.StartToEnd -> {
                     onEdit()
-                    false // no descartamos la fila
+                    false
                 }
                 SwipeToDismissBoxValue.EndToStart -> {
                     onDelete()
-                    true // descartamos la fila
+                    true
                 }
                 else -> false
             }

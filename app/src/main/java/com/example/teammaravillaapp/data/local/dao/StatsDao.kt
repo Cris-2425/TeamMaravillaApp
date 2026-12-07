@@ -3,12 +3,6 @@ package com.example.teammaravillaapp.data.local.dao
 import androidx.room.Dao
 import androidx.room.Query
 
-/**
- * DAO para estadísticas y métricas de la base de datos local.
- *
- * Proporciona conteos de listas, productos, recetas, favoritos y items,
- * además de consultas específicas como top productos y recientes.
- */
 @Dao
 interface StatsDao {
     @Query("""SELECT COUNT(*) FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1)
@@ -25,7 +19,6 @@ interface StatsDao {
 """)
     suspend fun countFavorites(): Int
 
-    // --- Items ---
     @Query("""SELECT COUNT(*) FROM list_items WHERE listId IN (SELECT id FROM user_lists WHERE ownerId = (SELECT userId FROM active_account WHERE id = 1))
 """)
     suspend fun countItems(): Int
@@ -56,12 +49,6 @@ interface StatsDao {
     suspend fun topProducts(): List<TopProductRow>
 }
 
-/**
- * DTO para representar un producto más utilizado en las listas.
- *
- * @property name Nombre del producto.
- * @property times Veces que el producto aparece en listas.
- */
 data class TopProductRow(
     val name: String,
     val times: Int

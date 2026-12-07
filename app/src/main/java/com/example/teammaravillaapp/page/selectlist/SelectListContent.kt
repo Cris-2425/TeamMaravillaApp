@@ -29,35 +29,6 @@ import com.example.teammaravillaapp.component.GeneralBackground
 import com.example.teammaravillaapp.component.Title
 import com.example.teammaravillaapp.component.resource
 
-/**
- * UI pura de la pantalla “Seleccionar lista”.
- *
- * Esta función:
- * - Renderiza el [SelectListUiState].
- * - Expone callbacks sin depender de ViewModels, Hilt o repositorios.
- *
- * @param uiState Estado de UI ya resuelto.
- * @param onBack Acción para volver atrás.
- * @param onCreateList Acción para navegar a “Crear lista” cuando no existen listas.
- * @param onListClick Acción al seleccionar una lista. Recibe el id.
- * Restricciones:
- * - La UI deshabilita el click cuando uiState.isSaving=true para evitar dobles envíos.
- *
- * @throws IllegalStateException No se lanza directamente, pero si uiState.recipe es null cuando
- * isRecipeNotFound=false e isLoading=false, el render no tiene datos suficientes.
- *
- * @see SelectListUiState
- *
- * Ejemplo de uso:
- * {@code
- * SelectListContent(
- *   uiState = state,
- *   onBack = {},
- *   onCreateList = {},
- *   onListClick = { id -> ... }
- * )
- * }
- */
 @Composable
 fun SelectListContent(
     uiState: SelectListUiState,

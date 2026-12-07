@@ -24,44 +24,6 @@ import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.component.ViewTypeOption
 import com.example.teammaravillaapp.model.ListViewType
 
-/**
- * Render “UI pura” para la selección del tipo de vista de una lista.
- *
- * Esta función NO:
- * - accede a ViewModel
- * - recolecta Flows
- * - lanza efectos
- *
- * Solo consume [ListViewTypesUiState] y emite acciones mediante callbacks.
- *
- * @param uiState Estado de UI (loading + selección actual).
- * Restricciones:
- * - No nulo.
- * - Si [ListViewTypesUiState.isLoading] es true, el botón Guardar debe deshabilitarse.
- * @param onCancel Acción de cancelar/cerrar sin guardar.
- * @param onSelect Acción para seleccionar un tipo de vista.
- * Restricciones:
- * - Recibe un [ListViewType] válido (enum).
- * @param onSave Acción de guardar cambios.
- * Restricciones:
- * - Debe persistir la preferencia en una capa superior (VM/UseCase).
- *
- * @throws IllegalStateException No se lanza directamente aquí, pero se recomienda que [onSave]
- * no se ejecute cuando [uiState.isLoading] sea true (la UI ya lo evita con `enabled`).
- *
- * @see ListViewTypesUiState Modelo de estado.
- * @see ViewTypeOption Componente de opción seleccionable.
- *
- * Ejemplo de uso:
- * {@code
- * ListViewTypesContent(
- *   uiState = uiState,
- *   onCancel = navController::popBackStack,
- *   onSelect = vm::onSelect,
- *   onSave = { vm.onSave { navController.popBackStack() } }
- * )
- * }
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ListViewTypesContent(

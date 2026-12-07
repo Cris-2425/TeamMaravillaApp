@@ -36,52 +36,6 @@ import com.example.teammaravillaapp.page.splash.SplashScreen
 import com.example.teammaravillaapp.page.stats.Stats
 import com.example.teammaravillaapp.ui.app.MainScaffold
 
-/**
- * NavHost principal de TeamMaravillaApp.
- *
- * Responsabilidades:
- * - Declarar el grafo de navegación (destinos y argumentos).
- * - Conectar navegación con el estado global de sesión (mediante [SessionViewModel]).
- * - Aplicar un “efecto de arranque” (Splash → Login/Home) con [SessionNavEffect].
- * - Envolver el contenido en [MainScaffold] para topBar/drawer/snackbars homogéneos.
- *
- * Consideraciones importantes:
- * - El estado [SessionState] NO debería mezclar “sesión actual” con “auto-login”.
- *   La decisión de auto-login por `rememberMe` se recomienda aplicarla en [SessionNavEffect]
- *   o en un “AppEntry/SplashViewModel”, no en el `sessionState`.
- *
- * @param navController Controlador de navegación usado por el grafo.
- * Restricciones:
- * - No nulo.
- * - Debe ser el mismo que usa el Scaffold principal.
- * @param sessionViewModel ViewModel que expone [SessionState] para decidir redirecciones.
- * Restricciones:
- * - No nulo.
- * - Debe vivir a nivel “app” (no por-screen), para evitar resets.
- * @param modifier Modificador externo para el scaffold/host.
- * @param startDestination Ruta inicial del grafo. Por defecto inicia en Splash.
- * Restricciones:
- * - Debe existir en el grafo declarado.
- *
- * @throws IllegalArgumentException Si se configura un [startDestination] que no existe en el grafo.
- * @throws IllegalStateException Puede ocurrir en runtime si se navega a un destino con argumentos inválidos
- * (por ejemplo, ids faltantes o de tipo incorrecto) y el destino asume que existen.
- *
- * @see NavRoute Definición de rutas y argumentos.
- * @see SessionNavEffect Redirección Splash → Login/Home en función de la sesión.
- * @see MainScaffold Contenedor UI global (snackbar, topBar, etc.).
- *
- * Ejemplo de uso:
- * {@code
- * val navController = rememberNavController()
- * val sessionVm: SessionViewModel = hiltViewModel()
- *
- * TeamMaravillaNavHost(
- *   navController = navController,
- *   sessionViewModel = sessionVm
- * )
- * }
- */
 @Composable
 fun TeamMaravillaNavHost(
     navController: NavHostController,

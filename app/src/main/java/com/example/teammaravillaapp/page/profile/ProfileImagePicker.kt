@@ -47,7 +47,7 @@ internal fun rememberProfileImagePickers(
             result.resultCode == Activity.RESULT_OK && data != null -> {
                 val output = UCrop.getOutput(data)
                 if (output != null && output.toString() == destination) {
-                    destination = null // Ownership of this temporary passes to saveUri.
+                    destination = null // saveUri se encarga de este archivo temporal.
                     onCropped(output.toString())
                 } else { discard(); onCropError() }
             }

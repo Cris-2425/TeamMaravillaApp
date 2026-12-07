@@ -26,31 +26,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * TopAppBar reutilizable con botón de menú, búsqueda y menú de “más opciones”.
- *
- * Componente de presentación: delega las acciones al exterior mediante callbacks.
- * Mantiene únicamente estado de UI interno para controlar el desplegable del menú.
- *
- * @param modifier Modificador de Compose para controlar layout.
- * @param title Título mostrado en la barra.
- * @param showLogo Si es `true`, muestra el logo junto al título (usando [Title]).
- * @param onMenuClick Acción al pulsar el icono de menú.
- * @param onSearchClick Acción al pulsar el icono de búsqueda.
- * @param onOpenSettings Acción al seleccionar “Ajustes”.
- * @param onOpenHelp Acción al seleccionar “Ayuda”.
- * @param onOpenStats Acción al seleccionar “Estadísticas”.
- *
- * Ejemplo de uso:
- * {@code
- * TopBar(
- *   title = stringResource(R.string.app_title),
- *   showLogo = true,
- *   onMenuClick = { drawerState.open() },
- *   onSearchClick = { navController.navigate(Screen.Search.route) }
- * )
- * }
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TopBar(

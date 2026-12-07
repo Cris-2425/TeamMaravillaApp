@@ -16,26 +16,6 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
-/**
- * Módulo de Hilt que vincula las interfaces de repositorios con sus implementaciones concretas.
- *
- * Este módulo usa `@Binds` para que Hilt pueda inyectar automáticamente las dependencias
- * de repositorios en toda la aplicación, siguiendo los principios de Clean Architecture:
- *
- *  - Las capas superiores dependen de interfaces (abstracciones) y no de implementaciones concretas.
- *  - Cada repositorio se declara como singleton para asegurar consistencia de datos y eficiencia.
- *
- * Repositorios incluidos:
- *  - `ProductRepository` -> `DefaultProductRepository`
- *  - `ListsRepository` -> `DefaultListsRepository`
- *  - `RecipesRepository` -> `DefaultRecipesRepository`
- *  - `UsersRepository` -> `DefaultUsersRepository`
- *  - `FavoritesRepository` -> `DefaultFavoritesRepository`
-
- *
- * Uso:
- *  - Los repositorios se inyectan en los casos de uso o ViewModels mediante `@Inject`.
- */
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class RepositoryModule {

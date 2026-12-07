@@ -27,7 +27,7 @@ class DefaultUsersRepository @Inject constructor(private val sessionStore: Sessi
         validate(username, password, true)
         if (!AuthValidation.validEmail(email)) throw AuthFailure(AuthProblem.VALIDATION)
         remote { remoteAuth.register(AuthValidation.username(username), email.trim().lowercase(Locale.ROOT), password) }
-        // Register devuelve usuario, NO token. Se pide login explícito tras crear la cuenta.
+        // El registro no devuelve un token; requiere iniciar sesión.
         true
     }
     override suspend fun logout() = mutex.withLock { sessionStore.clearSession() }

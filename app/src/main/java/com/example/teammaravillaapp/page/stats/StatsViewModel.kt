@@ -17,27 +17,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 
-/**
- * ViewModel de estadísticas.
- *
- * Responsabilidades:
- * - Cargar un snapshot agregado de estadísticas mediante [StatsRepository].
- * - Exponer el estado como [StateFlow] para la UI.
- * - Emitir eventos one-shot (snackbar) ante errores recuperables.
- *
- * @param repository Fuente de datos de estadísticas (DB/local).
- * Restricciones:
- * - No nulo.
- *
- * @see StatsRepository
- * @see StatsUiState
- *
- * Ejemplo de uso:
- * {@code
- * val vm: StatsViewModel = hiltViewModel()
- * val state by vm.uiState.collectAsStateWithLifecycle()
- * }
- */
 @HiltViewModel
 class StatsViewModel @Inject constructor(
     private val repository: StatsRepository

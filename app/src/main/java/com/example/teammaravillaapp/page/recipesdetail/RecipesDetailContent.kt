@@ -41,7 +41,6 @@ import com.example.teammaravillaapp.component.GeneralBackground
 import com.example.teammaravillaapp.component.ProductBubble
 import com.example.teammaravillaapp.component.resource
 
-/** Presentación del detalle; todas las acciones se delegan a los callbacks existentes. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun RecipesDetailContent(

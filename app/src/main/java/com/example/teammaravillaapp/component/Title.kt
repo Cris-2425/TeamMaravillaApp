@@ -19,21 +19,6 @@ import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.ui.theme.LocalForestDark
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Título reutilizable con opción de mostrar el logo de la app.
- *
- * @param texto Texto del título a mostrar.
- * @param modifier Modificador de Compose para controlar layout.
- * @param showLogo Indica si se debe mostrar el logo a la izquierda del texto.
- *
- * Ejemplo de uso:
- * {@code
- * Title(
- *   texto = stringResource(R.string.app_title),
- *   showLogo = true
- * )
- * }
- */
 @Composable
 fun Title(
     texto: String,

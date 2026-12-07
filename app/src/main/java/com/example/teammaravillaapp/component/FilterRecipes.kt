@@ -14,26 +14,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Chip de filtro seleccionable para la pantalla de recetas.
- *
- * Este componente es puramente de presentación: no gestiona estado interno.
- * El estado de selección se recibe mediante [selected] y la interacción se delega a [onClick].
- *
- * @param modifier Modificador de Compose para controlar padding, tamaño o posición.
- * @param text Texto que se muestra en el chip. Recomendado: corto para evitar truncados.
- * @param selected Indica si el chip está seleccionado (aplica estilos de énfasis).
- * @param onClick Acción a ejecutar cuando el usuario pulsa el chip.
- *
- * Ejemplo de uso:
- * {@code
- * FilterRecipes(
- *   text = stringResource(R.string.recipes_filter_favorites),
- *   selected = uiState.onlyFavorites,
- *   onClick = { viewModel.onToggleFavorites() }
- * )
- * }
- */
 @Composable
 fun FilterRecipes(
     modifier: Modifier = Modifier,

@@ -16,24 +16,6 @@ import com.example.teammaravillaapp.ui.events.UiEvent
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 import kotlinx.coroutines.flow.collectLatest
 
-/**
- * Pantalla de detalle de lista (ListDetail).
- *
- * **Contenedor ligero**:
- * - Obtiene el [ListDetailViewModel] con Hilt.
- * - Recoge el [ListDetailUiState] con lifecycle.
- * - Escucha eventos one-shot ([UiEvent]) y los delega hacia arriba.
- *
- * La UI real (presentación) se renderiza en [ListDetailContent], que es un composable “puro”
- * (recibe estado + callbacks y no conoce ViewModel).
- *
- * Esto cumple la rúbrica de “separar componentes de presentación de componentes contenedores”
- * sin introducir nombres que puedan confundirse con el `route` del NavHost.
- *
- * @param onOpenCategoryFilter Navegación para abrir el selector de categorías.
- * @param onOpenListViewTypes Navegación para abrir el selector de tipo de vista.
- * @param onUiEvent Callback para eventos de un solo uso (snackbars, etc.).
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ListDetail(

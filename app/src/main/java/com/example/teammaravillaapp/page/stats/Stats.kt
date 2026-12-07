@@ -8,38 +8,6 @@ import com.example.teammaravillaapp.ui.events.UiEvent
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 
-/**
- * Pantalla contenedora de Estadísticas.
- *
- * Responsabilidades:
- * - Obtener el [StatsViewModel] (Hilt) y recolectar su estado.
- * - Escuchar eventos one-shot (snackbars) y reenviarlos a [onUiEvent].
- * - Delegar el render a [StatsContent] (presentación pura).
- *
- * Motivo:
- * - Separar dependencias Android/DI de la UI pura, permitiendo previews y tests.
- *
- * @param onBack Callback de navegación hacia atrás.
- * Restricciones:
- * - No nulo.
- * - Debe ser rápido (se ejecuta en el hilo de UI).
- * @param onUiEvent Consumidor de eventos de UI one-shot (snackbars).
- * Restricciones:
- * - No nulo.
- * - Se recomienda que sea idempotente.
- * @param vm ViewModel inyectado por Hilt. Se permite override para tests/inyección manual.
- *
- * @see StatsContent UI pura.
- * @see StatsViewModel Lógica de carga y refresco.
- *
- * Ejemplo de uso:
- * {@code
- * StatsScreen(
- *   onBack = navController::popBackStack,
- *   onUiEvent = { event -> handleUiEvent(event) }
- * )
- * }
- */
 @Composable
 fun Stats(
     onBack: () -> Unit,

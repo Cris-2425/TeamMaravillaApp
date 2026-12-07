@@ -27,31 +27,6 @@ import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.model.ProductCategory
 
-/**
- * UI pura de la pantalla **CategoryFilter**.
- *
- * Motivo:
- * - Facilita previews.
- * - Evita dependencias a Hilt/Nav.
- * - Separa presentación (Compose) de lógica (ViewModel).
- *
- * @param uiState Estado actual de la pantalla. No debe ser nulo.
- * @param onSave Acción al pulsar Guardar. Se asume que persiste fuera (VM) o navega.
- * @param onCancel Acción al pulsar Cancelar.
- * @param onToggleAll Alterna seleccionar todo / limpiar todo.
- * @param onToggle Alterna una categoría individual.
- *
- * Ejemplo de uso:
- * {@code
- * CategoryFilterContent(
- *   uiState = state,
- *   onSave = { vm.onSave { nav.popBackStack() } },
- *   onCancel = { nav.popBackStack() },
- *   onToggleAll = vm::onToggleAll,
- *   onToggle = vm::onToggle
- * )
- * }
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CategoryFilterContent(

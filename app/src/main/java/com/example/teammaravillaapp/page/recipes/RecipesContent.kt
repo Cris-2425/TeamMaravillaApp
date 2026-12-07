@@ -34,44 +34,6 @@ import com.example.teammaravillaapp.model.Recipe
 import com.example.teammaravillaapp.model.RecipeWithIngredients
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * UI pura de la pantalla de Recetas.
- *
- * Esta función NO:
- * - conoce ViewModels ni repositorios
- * - lanza side effects
- * - accede a navegación directamente (solo callbacks)
- *
- * Renderiza:
- * - título dinámico (Todas / Mis recetas)
- * - filtros (All vs Mine)
- * - estados: loading / empty / lista de recetas
- *
- * @param uiState Estado de UI ya resuelto. Restricciones: no nulo.
- * @param onShowAll Acción al seleccionar el filtro “Todas”. Restricciones: no nulo.
- * @param onShowMine Acción al seleccionar el filtro “Mis recetas”. Restricciones: no nulo.
- * @param onToggleFavorite Acción para alternar favorito. Recibe id de receta. Restricciones: id > 0 recomendado.
- * @param onRecipeClick Acción al pulsar una receta. Recibe id de receta. Restricciones: id > 0 recomendado.
- * @param onBack Acción para volver (si decides pintar botón). Restricciones: no nulo.
- *
- * @throws IllegalArgumentException No se lanza directamente, pero los callbacks deberían validar ids si vienen
- * de una fuente externa no confiable.
- *
- * @see RecipesUiState Modelo de estado de pantalla.
- * @see RecipeCard Card de receta.
- *
- * Ejemplo de uso:
- * {@code
- * RecipesContent(
- *   uiState = state,
- *   onShowAll = { vm.setShowMine(false) },
- *   onShowMine = { vm.setShowMine(true) },
- *   onToggleFavorite = { id -> vm.toggleFavorite(id) },
- *   onRecipeClick = { id -> navController.navigate("recipe/$id") },
- *   onBack = { navController.popBackStack() }
- * )
- * }
- */
 @Composable
 fun RecipesContent(
     uiState: RecipesUiState,
@@ -206,19 +168,6 @@ private fun PreviewRecipesContent_WithItems() {
     }
 }
 
-/**
- * Helper de preview (solo UI): crea un [RecipeWithIngredients] mínimo y consistente con tu modelo [Recipe].
- *
- * Motivo: permitir @Preview sin depender de Hilt/Room/Retrofit.
- *
- * @param id Identificador de la receta. Restricciones: debe ser > 0.
- * @return Una instancia de [RecipeWithIngredients] con receta e ingredientes falsos (de preview).
- *
- * Ejemplo de uso:
- * {@code
- * val item = fakeRecipeWithIngredients(1)
- * }
- */
 private fun fakeRecipeWithIngredients(id: Int): RecipeWithIngredients {
     val ingredients = listOf(
         Product(

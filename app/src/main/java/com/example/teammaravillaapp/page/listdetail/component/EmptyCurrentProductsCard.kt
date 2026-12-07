@@ -16,11 +16,6 @@ import androidx.compose.ui.unit.dp
 import com.example.teammaravillaapp.R
 import com.example.teammaravillaapp.ui.theme.TeamMaravillaAppTheme
 
-/**
- * Tarjeta informativa que se muestra cuando la lista aún no tiene productos.
- *
- * @param modifier Modificador de Compose para controlar layout.
- */
 @Composable
 internal fun EmptyCurrentProductsCard(
     modifier: Modifier = Modifier

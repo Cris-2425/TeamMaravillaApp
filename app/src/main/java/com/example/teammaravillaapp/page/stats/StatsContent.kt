@@ -30,43 +30,6 @@ import com.example.teammaravillaapp.page.stats.component.StatTile
 import com.example.teammaravillaapp.page.stats.component.TopProductRow
 import kotlinx.coroutines.flow.StateFlow
 
-/**
- * UI pura de la pantalla de Estadísticas.
- *
- * Esta función NO:
- * - Inyecta ViewModels
- * - Ejecuta lógica de carga
- * - Emite eventos one-shot
- *
- * Únicamente renderiza el [StatsUiState] y expone callbacks para acciones de usuario.
- *
- * @param uiState Flujo de estado observable con los datos de estadísticas.
- * Restricciones:
- * - No nulo.
- * - Debe emitir un estado inicial razonable para evitar pantallas vacías.
- * @param onRetry Acción del usuario para reintentar la carga cuando hay error.
- * Restricciones:
- * - No nulo.
- * - Debe ser segura ante múltiples llamadas (idempotente o con control de concurrencia).
- * @param onBack Acción de navegación hacia atrás (opcional si no hay botón visible).
- * Restricciones:
- * - No nulo.
- *
- * @throws IllegalStateException No se lanza directamente. Si [uiState] emite valores inconsistentes
- * (por ejemplo, isLoading=false y error!=null pero sin texto), el UI podría mostrar información incompleta.
- *
- * @see Stats Contenedor.
- * @see StatsViewModel Fuente del estado.
- *
- * Ejemplo de uso:
- * {@code
- * StatsContent(
- *   uiState = vm.uiState,
- *   onRetry = vm::refresh,
- *   onBack = { navController.popBackStack() }
- * )
- * }
- */
 @Composable
 fun StatsContent(
     uiState: StateFlow<StatsUiState>,
