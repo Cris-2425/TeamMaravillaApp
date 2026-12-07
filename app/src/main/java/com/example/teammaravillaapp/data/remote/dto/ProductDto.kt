@@ -1,7 +1,5 @@
 package com.example.teammaravillaapp.data.remote.dto
 
-import com.example.teammaravillaapp.model.Product
-import com.example.teammaravillaapp.model.ProductCategory
 
 /**
  * DTO que representa un producto desde la API.

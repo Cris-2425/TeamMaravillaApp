@@ -5,8 +5,6 @@ import com.example.teammaravillaapp.data.remote.datasource.products.RemoteProduc
 import com.example.teammaravillaapp.data.seed.ProductData
 import com.example.teammaravillaapp.di.ApplicationScope
 import com.example.teammaravillaapp.model.Product
-import com.example.teammaravillaapp.model.ProductCategory
-import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException
@@ -16,7 +14,6 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import retrofit2.HttpException
 
 /**
  * Implementación por defecto de [ProductRepository] con estrategia **offline-first**.

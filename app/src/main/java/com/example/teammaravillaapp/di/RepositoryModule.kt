@@ -1,7 +1,5 @@
 package com.example.teammaravillaapp.di
 
-import com.example.teammaravillaapp.data.local.prefs.repository.UserPrefsRepository
-import com.example.teammaravillaapp.data.local.prefs.repository.UserPrefsRepositoryImpl
 import com.example.teammaravillaapp.data.repository.favorites.DefaultFavoritesRepository
 import com.example.teammaravillaapp.data.repository.favorites.FavoritesRepository
 import com.example.teammaravillaapp.data.repository.lists.DefaultListsRepository
@@ -33,7 +31,7 @@ import javax.inject.Singleton
  *  - `RecipesRepository` -> `DefaultRecipesRepository`
  *  - `UsersRepository` -> `DefaultUsersRepository`
  *  - `FavoritesRepository` -> `DefaultFavoritesRepository`
- *  - `UserPrefsRepository` -> `UserPrefsRepositoryImpl`
+
  *
  * Uso:
  *  - Los repositorios se inyectan en los casos de uso o ViewModels mediante `@Inject`.
@@ -72,9 +70,4 @@ abstract class RepositoryModule {
         impl: DefaultFavoritesRepository
     ): FavoritesRepository
 
-    @Binds
-    @Singleton
-    abstract fun bindUserPrefsRepository(
-        impl: UserPrefsRepositoryImpl
-    ): UserPrefsRepository
 }

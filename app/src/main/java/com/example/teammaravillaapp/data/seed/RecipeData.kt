@@ -92,14 +92,4 @@ object RecipeData {
         )
     )
 
-    /**
-     * Busca una receta por id dentro del seed.
-     *
-     * Útil para herramientas de seed o tests locales.
-     *
-     * @param id Id de receta.
-     * @return La receta si existe; null si no está en el seed.
-     */
-    fun getRecipeById(id: Int): Recipe? =
-        recipes.firstOrNull { it.id == id }
 }

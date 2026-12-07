@@ -18,15 +18,6 @@ import kotlinx.coroutines.Dispatchers
 annotation class IoDispatcher
 
 /**
- * Qualifier para identificar el [CoroutineDispatcher] por defecto.
- *
- * Uso: cálculos intensivos de CPU que no deben bloquear el hilo principal.
- */
-@Qualifier
-@Retention(AnnotationRetention.BINARY)
-annotation class DefaultDispatcher
-
-/**
  * Módulo de Hilt que provee [CoroutineDispatcher] específicos para distintos tipos de trabajo.
  *
  * Responsibilities:
@@ -44,10 +35,4 @@ object DispatchersModule {
     @IoDispatcher
     fun provideIoDispatcher(): CoroutineDispatcher = Dispatchers.IO
 
-    /**
-     * Provee [Dispatchers.Default] para trabajos de CPU intensivos.
-     */
-    @Provides
-    @DefaultDispatcher
-    fun provideDefaultDispatcher(): CoroutineDispatcher = Dispatchers.Default
 }

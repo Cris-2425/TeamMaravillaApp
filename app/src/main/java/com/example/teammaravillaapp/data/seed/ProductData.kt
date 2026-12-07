@@ -170,13 +170,6 @@ object ProductData {
     )
 
     /**
-     * Índice por id para acceso O(1).
-     *
-     * Útil cuando tienes `productIds` y necesitas obtener el [Product] completo.
-     */
-    val byId: Map<String, Product> = allProducts.associateBy { it.id }
-
-    /**
      * Índice por nombre exacto.
      *
      * Nota:
@@ -186,14 +179,6 @@ object ProductData {
     val byName: Map<String, Product> = allProducts.associateBy { it.name }
 
     /**
-     * Obtiene un [Product] por id.
-     *
-     * @throws IllegalArgumentException si el id no existe en el catálogo.
-     */
-    fun productById(id: String): Product =
-        requireNotNull(byId[id]) { "No existe el id: '$id' en la lista de productos." }
-
-    /**
      * Obtiene un [Product] por nombre exacto.
      *
      * @throws IllegalArgumentException si el nombre no existe en el catálogo.
@@ -201,26 +186,4 @@ object ProductData {
     fun product(name: String): Product =
         requireNotNull(byName[name]) { "No existe el nombre: '$name' en la lista de productos." }
 
-    /**
-     * Productos agrupados por categoría.
-     *
-     * Útil para pantallas de catálogo o filtros.
-     */
-    val byCategory: Map<ProductCategory, List<Product>> =
-        allProducts.groupBy { it.category }
-
-    /**
-     * Lista curada de productos “recientes” para sugerencias rápidas.
-     *
-     * Nota:
-     * - No es un histórico real; es una selección fija.
-     */
-    val recentUsed: List<Product> = listOf(
-        product("Harina"),
-        product("Yogur"),
-        product("Atún"),
-        product("Queso"),
-        product("Lechuga"),
-        product("Café")
-    )
 }

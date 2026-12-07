@@ -150,21 +150,6 @@ fun ProductImage(
     }
 }
 
-/**
- * Muestras de uso para KDoc.
- */
-@Suppress("unused")
-private object ProductImageSamples {
-    @Composable
-    fun Basic() {
-        ProductImage(
-            name = "Manzana",
-            imageUrl = "https://example.com/images/apple.png",
-            imageRes = null
-        )
-    }
-}
-
 @Preview(showBackground = true)
 @Composable
 private fun ProductImagePreview() {

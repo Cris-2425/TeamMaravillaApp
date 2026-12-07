@@ -24,7 +24,6 @@ interface ListsRepository {
     /** Union within the owner transaction; false means the list no longer exists. */
     suspend fun addProductIds(id: String, productIds: List<String>): Boolean
 
-
     /**
      * Flujo reactivo de listas de usuario.
      *
@@ -201,13 +200,4 @@ interface ListsRepository {
 data class ListProgress(
     val checkedCount: Int,
     val totalCount: Int
-) {
-
-    /**
-     * Progreso normalizado entre 0 y 1.
-     */
-    val percent: Float
-        get() =
-            if (totalCount <= 0) 0f
-            else checkedCount.toFloat() / totalCount.toFloat()
-}
+)

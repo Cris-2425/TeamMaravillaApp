@@ -36,25 +36,6 @@ fun String?.toProductCategoryOrDefault(): ProductCategory {
 }
 
 /**
- * Convierte un [ProductCategory] a su valor correspondiente en la API.
- *
- * - Útil para enviar datos al backend.
- */
-fun ProductCategory.apiValue(): String = when (this) {
-    ProductCategory.FRUITS -> "fruits"
-    ProductCategory.VEGETABLES -> "vegetables"
-    ProductCategory.DAIRY -> "dairy"
-    ProductCategory.BAKERY -> "bakery"
-    ProductCategory.MEAT -> "meat"
-    ProductCategory.FISH -> "fish"
-    ProductCategory.DRINKS -> "drinks"
-    ProductCategory.PASTA -> "pasta"
-    ProductCategory.RICE -> "rice"
-    ProductCategory.CLEANING -> "cleaning"
-    ProductCategory.OTHER -> "other"
-}
-
-/**
  * Normaliza la clave de categoría para comparación robusta.
  *
  * - Trim y lowercase.

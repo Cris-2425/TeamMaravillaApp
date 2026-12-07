@@ -1,12 +1,9 @@
 package com.example.teammaravillaapp.data.local.mapper
 
 import com.example.teammaravillaapp.data.local.entity.ListEntity
-import com.example.teammaravillaapp.data.local.entity.ListItemEntity
 import com.example.teammaravillaapp.data.local.entity.ListWithItemsRoom
 import com.example.teammaravillaapp.model.ListBackground
-import com.example.teammaravillaapp.model.ListItemSnapshot
 import com.example.teammaravillaapp.model.UserList
-import com.example.teammaravillaapp.model.UserListSnapshot
 
 /**
  * Convierte un [UserList] de la capa de dominio a [ListEntity] para persistencia en Room.
@@ -43,30 +40,6 @@ fun ListEntity.toDomain(productIds: List<String>): UserList =
 fun ListWithItemsRoom.toDomain(): UserList =
     list.toDomain(
         productIds = items.sortedBy { it.position }.map { it.productId }
-    )
-
-/**
- * Convierte un [ListWithItemsRoom] a [UserListSnapshot] para UI o snapshots inmutables.
- */
-fun ListWithItemsRoom.toSnapshot(): UserListSnapshot =
-    UserListSnapshot(
-        id = list.id,
-        name = list.name,
-        background = list.background.toListBackgroundOrDefault(),
-        createdAt = list.createdAt,
-        items = items.sortedBy { it.position }.map { it.toSnapshot() }
-    )
-
-/**
- * Convierte un [ListItemEntity] a [ListItemSnapshot] para snapshots de UI.
- */
-fun ListItemEntity.toSnapshot(): ListItemSnapshot =
-    ListItemSnapshot(
-        productId = productId,
-        addedAt = addedAt,
-        position = position,
-        checked = checked,
-        quantity = quantity
     )
 
 /**
