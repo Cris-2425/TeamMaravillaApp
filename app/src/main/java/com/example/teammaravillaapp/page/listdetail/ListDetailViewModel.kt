@@ -57,7 +57,6 @@ class ListDetailViewModel @Inject constructor(
             viewModelScope.launch { recentListsPrefs.push(id) }
         }
 
-        // Refrescar sin interrumpir el uso del catálogo local.
         viewModelScope.launch {
             when (val res = refreshCatalog.executeBestEffort()) {
                 is UiResult.Error -> _events.tryEmit(UiEvent.ShowSnackbar(res.messageResId))

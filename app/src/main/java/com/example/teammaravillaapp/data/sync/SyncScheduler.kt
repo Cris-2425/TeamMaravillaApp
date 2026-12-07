@@ -43,7 +43,6 @@ class SyncScheduler @Inject constructor(@param:ApplicationContext private val co
         }
     }
     fun enqueue(owner: String) {
-        // La cola WorkManager solo contiene el UUID; la credencial se vincula al ejecutar.
         val request = OneTimeWorkRequestBuilder<SyncWorker>().setConstraints(network)
             .setInputData(workDataOf("owner" to owner))
             .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS).build()

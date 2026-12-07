@@ -188,7 +188,7 @@ Con un emulador o dispositivo de pruebas conectado:
 
 Las pruebas cubren la gestión de sesión, la persistencia, las migraciones de Room, la sincronización, las peticiones HTTP y distintos componentes de la interfaz.
 
-### Resultados (6 de diciembre de 2026)
+### Resultados de las pruebas
 
 | Validación | Ejecutadas | Fallos | Omitidas | Evidencia |
 | --- | ---: | ---: | ---: | --- |
@@ -201,6 +201,7 @@ Las pruebas de Android se ejecutaron en Windows con Gradle 8.13 y un emulador Pi
 
 El análisis con `lintDebug` finalizó con 0 errores y 284 advertencias, relacionadas, entre otras cuestiones, con recursos sin utilizar, dependencias, recursos gráficos y el uso de HTTP en `debug`. [Informe de Lint](docs/michicesta/evidencias/android-lint.webp).
 
+El 7 de diciembre se repitieron las pruebas de Android tras eliminar código en desuso. La compilación y las pruebas finalizaron correctamente. El análisis estático registró 292 advertencias y ningún error.
 Las pruebas del servidor se ejecutaron contra una base de datos MySQL en un entorno Docker independiente.
 
 Evidencias adicionales: [contenedores Docker](docs/michicesta/evidencias/docker.webp) y [Swagger UI](docs/michicesta/evidencias/swagger.webp).

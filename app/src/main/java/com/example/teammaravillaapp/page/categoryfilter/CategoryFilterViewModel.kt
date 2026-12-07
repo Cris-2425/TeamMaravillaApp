@@ -29,7 +29,6 @@ class CategoryFilterViewModel @Inject constructor(
     val events: SharedFlow<UiEvent> = _events.asSharedFlow()
 
     init {
-        // Carga reactiva del estado guardado en DataStore.
         viewModelScope.launch {
             prefs.observeSelected().collect { saved ->
                 _uiState.update { it.copy(isLoading = false, selected = saved) }

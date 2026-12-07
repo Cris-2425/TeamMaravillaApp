@@ -130,7 +130,6 @@ class HelpManualActivity : ComponentActivity() {
             } catch (_: Exception) {
                 Toast.makeText(this@HelpManualActivity, R.string.manual_load_failed, Toast.LENGTH_LONG).show()
             } finally {
-                // Solo se recicla un bitmap que todavía no se ha mostrado.
                 rendered?.bitmap?.recycle()
             }
         }
